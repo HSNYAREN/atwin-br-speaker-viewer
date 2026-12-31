@@ -218,7 +218,7 @@
       "ripple_50_250_dB": 5.9,
       "GD_peak_ms": 7.91,
       "vp_at_10W_4ohm_ms": 1.78,
-      "mass_kg_per_cabinet": 43.2
+      "mass_kg_per_cabinet": 43.3
     },
     "delta_50cm_minus_45cm": {
       "RoomEst_f3_hz": -2.4,
@@ -230,7 +230,7 @@
       "ripple_50_250_dB": -1.5,
       "GD_peak_ms": -0.17,
       "vp_ms": -1.46,
-      "mass_kg": 4.3
+      "mass_kg": 4.4
     },
     "optimization_sweep_summary": [
       {
@@ -362,10 +362,10 @@
     ]
   },
   "mass_kg_per_cabinet": {
-    "birch_wood_kg": 38.7,
+    "birch_wood_kg": 38.8,
     "drivers_2x_kg": 2.86,
     "hardware_damping_kg": 1.6,
-    "total_kg": 43.2
+    "total_kg": 43.3
   },
   "panel_boxes_mm": {
     "feet_Z": [
@@ -461,7 +461,7 @@
       ],
       "Y": [
         18.0,
-        482.0
+        500.0
       ],
       "Z": [
         45.0,
@@ -475,7 +475,7 @@
       ],
       "Y": [
         18.0,
-        482.0
+        500.0
       ],
       "Z": [
         1478.0,
@@ -718,6 +718,7 @@
         ]
       }
     ],
+    "side_panel_note": "Full 482 mm deep rabbets/dados at Top (Z=1478..1496) and Bottom (Z=45..63) meeting vertical Rear dado (Z=63..1478) cleanly.",
     "terminal_cup": {
       "X_center": 0.0,
       "Y": [
@@ -763,13 +764,13 @@
     },
     {
       "part_id": "P4_TOP_BOT",
-      "name": "Top & Bottom Panels (Dadoed)",
+      "name": "Top & Bottom Panels (Dadoed, Flush to Rear Y=500)",
       "qty_per_cabinet": 2,
       "qty_per_pair": 4,
       "cut_width_mm": 256.0,
-      "cut_height_mm": 464.0,
+      "cut_height_mm": 482.0,
       "thickness_mm": 18.0,
-      "notes": "X=-128..+128, Y=18..482; Bottom Z=45..63, Top Z=1478..1496"
+      "notes": "X=-128..+128, Y=18..500 (482.0 mm deep, flush with Rear_Panel outer face & sides!); Bottom Z=45..63, Top Z=1478..1496"
     },
     {
       "part_id": "P5_CENTER_DIV",
