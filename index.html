@@ -1233,7 +1233,7 @@
       <div class="brand-mark">ML</div>
       <div class="brand-text">
         <span class="brand-title">A-Twin U-Katlı Labirent</span>
-        <span class="brand-sub">Folded MLTL · 18 mm Huş Kontrplak · Önden Portlu</span>
+        <span class="brand-sub">Folded MLTL · 18 mm Huş Kontrplak · Düz 90° Kenar</span>
       </div>
     </div>
 
@@ -1266,7 +1266,7 @@
       <div class="hud-specs" id="hud-specs">
         <div class="hud-specs-title">
           <span>A-Twin U-Katlı MLTL · 50 cm</span>
-          <span class="hud-specs-pill">223/223 · α=0.20</span>
+          <span class="hud-specs-pill">223/223 · Düz 90°</span>
         </div>
         <div class="hud-grid">
           <div class="hud-kv"><span class="hud-k">Yol L:</span><span class="hud-v">2.650 m</span></div>
@@ -1502,7 +1502,7 @@
               <tr>
                 <td>Dış Ölçüler (G × D × Y, baza dahil)</td>
                 <td>280 × 450 × 1396 mm</td>
-                <td class="mono">280 × 500 × 1496 mm</td>
+                <td class="mono">280 × 500 × 1496 mm (Düz 90° Kenar)</td>
                 <td>+50 D / +100 Y</td>
               </tr>
               <tr>
@@ -1672,21 +1672,21 @@
       {
         title: '3D Montaj & Katı Model Dosyaları',
         items: [
-          { name: 'Tam Montaj COLLADA (SketchUp / Blender)', file: 'ATwin_FoldedMLTL_18mmBirch.dae', fmt: 'dae', size: '1.54 MB' },
-          { name: 'Tam Montaj Mesh (STL)', file: 'ATwin_FoldedMLTL_18mmBirch.stl', fmt: 'stl', size: '1.16 MB' }
+          { name: 'Tam Montaj COLLADA (SketchUp / Blender)', file: 'ATwin_FoldedMLTL_18mmBirch.dae', fmt: 'dae', size: '1.52 MB' },
+          { name: 'Tam Montaj Mesh (STL)', file: 'ATwin_FoldedMLTL_18mmBirch.stl', fmt: 'stl', size: '1.15 MB' }
         ]
       },
       {
         title: 'AutoCAD Mimari Kesit & CNC Kesim Paftaları (DXF)',
         items: [
-          { name: 'Mimari Görünüşler & Kesit A-A / B-B / C-C', file: 'ATwin_FoldedMLTL_Architectural_Views.dxf', fmt: 'dxf', size: '100.4 KB' },
-          { name: 'CNC Nesting — Çift Kabin (3 Plaka, 38 Parça)', file: 'ATwin_FoldedMLTL_CNC_Nesting_Pair.dxf', fmt: 'dxf', size: '121.8 KB' }
+          { name: 'Mimari Görünüşler & Kesit A-A / B-B / C-C', file: 'ATwin_FoldedMLTL_Architectural_Views.dxf', fmt: 'dxf', size: '99.3 KB' },
+          { name: 'CNC Nesting — Çift Kabin (3 Plaka, 38 Parça)', file: 'ATwin_FoldedMLTL_CNC_Nesting_Pair.dxf', fmt: 'dxf', size: '121.2 KB' }
         ]
       },
       {
         title: 'Ana Mühendislik Verisi (JSON)',
         items: [
-          { name: 'A-Twin Folded MLTL Master Spec (50 cm v2)', file: 'atwin_folded_mltl_master.json', fmt: 'json', size: '19.8 KB' }
+          { name: 'A-Twin Folded MLTL Master Spec (50 cm · Düz 90°)', file: 'atwin_folded_mltl_master.json', fmt: 'json', size: '20.2 KB' }
         ]
       }
     ];
@@ -1800,7 +1800,7 @@
     const birchReflectorTex = makeBirchTexture('#dfa962', '#8f5e24', 1.8);
     const birchPlinthTex = makeBirchTexture('#b48856', '#6b4924', 2.5);
 
-    /* ── Creased Normals Builder (sharp 90° edges, smooth cones/R18/feet) ── */
+    /* ── Creased Normals Builder (sharp 90° edges, smooth cones/feet) ── */
     function computeCreasedNormals(geometry, creaseAngleRad = 0.58) {
       const nonIndexed = geometry.index ? geometry.toNonIndexed() : geometry;
       const posAttr = nonIndexed.attributes.position;
@@ -1917,7 +1917,7 @@
       if (
         n.startsWith('Left_Side_Panel') ||
         n.startsWith('Right_Side_Panel') ||
-        n.startsWith('Front_Baffle_R18') ||
+        n.startsWith('Front_Baffle_Flat90') ||
         n.startsWith('Rear_Panel') ||
         n.startsWith('Top_Panel') ||
         n.startsWith('Bottom_Panel')
@@ -2073,7 +2073,7 @@
       if (nodeName.startsWith('Driver_Top_SB20FRPC30') || nodeName.startsWith('Driver_Bot_SB20FRPC30')) {
         return [0, -430, 0];
       }
-      if (nodeName.startsWith('Front_Baffle_R18')) return [0, -240, 0];
+      if (nodeName.startsWith('Front_Baffle_Flat90')) return [0, -240, 0];
       if (nodeName.startsWith('Brace_F')) return [0, -110, 0];
       if (nodeName.startsWith('Port_Roof_Floor')) return [0, -110, -22];
       if (nodeName.startsWith('Reflector_TopFront')) return [0, -90, 125];

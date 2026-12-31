@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461406.6031944444
+2461406.626701389
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461406.6031944444
+2461406.626701389
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-205
+201
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{4BB1A5B0-3304-47C0-8890-3F670062EEF7}
+{4C78A2C2-0487-4278-8E40-E4523FA77B5D}
   9
 $VERSIONGUID
   2
-{1A37D979-E370-4059-8CDE-EAE07CD1BCBA}
+{2FDC0BC7-68D2-417C-878C-2F7DE830B812}
   9
 $EXTNAMES
 290
@@ -1323,9 +1323,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1339,9 +1339,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1961,7 +1961,7 @@ ACAD
   0
 APPID
   5
-202
+1FE
 330
 3
 100
@@ -1975,7 +1975,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-203
+1FF
 330
 3
 100
@@ -14125,61 +14125,9 @@ AcDbText
  73
 2
   0
-LINE
-  5
-194
-330
-17
-100
-AcDbEntity
-  8
-5_DIMENSIONS
-  6
-DASHED
-100
-AcDbLine
- 10
-3333.0
- 20
-15.0
- 30
-0.0
- 11
-3333.0
- 21
-1466.0
- 31
-0.0
-  0
-LINE
-  5
-195
-330
-17
-100
-AcDbEntity
-  8
-5_DIMENSIONS
-  6
-DASHED
-100
-AcDbLine
- 10
-3577.0
- 20
-15.0
- 30
-0.0
- 11
-3577.0
- 21
-1466.0
- 31
-0.0
-  0
 CIRCLE
   5
-196
+194
 330
 17
 100
@@ -14199,7 +14147,7 @@ AcDbCircle
   0
 CIRCLE
   5
-197
+195
 330
 17
 100
@@ -14219,7 +14167,7 @@ AcDbCircle
   0
 CIRCLE
   5
-198
+196
 330
 17
 100
@@ -14239,7 +14187,7 @@ AcDbCircle
   0
 CIRCLE
   5
-199
+197
 330
 17
 100
@@ -14259,7 +14207,7 @@ AcDbCircle
   0
 CIRCLE
   5
-19A
+198
 330
 17
 100
@@ -14279,7 +14227,7 @@ AcDbCircle
   0
 CIRCLE
   5
-19B
+199
 330
 17
 100
@@ -14299,7 +14247,7 @@ AcDbCircle
   0
 CIRCLE
   5
-19C
+19A
 330
 17
 100
@@ -14319,7 +14267,7 @@ AcDbCircle
   0
 CIRCLE
   5
-19D
+19B
 330
 17
 100
@@ -14339,7 +14287,7 @@ AcDbCircle
   0
 CIRCLE
   5
-19E
+19C
 330
 17
 100
@@ -14359,7 +14307,7 @@ AcDbCircle
   0
 CIRCLE
   5
-19F
+19D
 330
 17
 100
@@ -14379,7 +14327,7 @@ AcDbCircle
   0
 TEXT
   5
-1A0
+19E
 330
 17
 100
@@ -14413,7 +14361,7 @@ AcDbText
   0
 TEXT
   5
-1A1
+19F
 330
 17
 100
@@ -14447,7 +14395,7 @@ AcDbText
   0
 TEXT
   5
-1A2
+1A0
 330
 17
 100
@@ -14481,7 +14429,7 @@ AcDbText
   0
 TEXT
   5
-1A3
+1A1
 330
 17
 100
@@ -14515,7 +14463,7 @@ AcDbText
   0
 CIRCLE
   5
-1A4
+1A2
 330
 17
 100
@@ -14535,7 +14483,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1A5
+1A3
 330
 17
 100
@@ -14555,7 +14503,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1A6
+1A4
 330
 17
 100
@@ -14575,7 +14523,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1A7
+1A5
 330
 17
 100
@@ -14595,7 +14543,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1A8
+1A6
 330
 17
 100
@@ -14615,7 +14563,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1A9
+1A7
 330
 17
 100
@@ -14635,7 +14583,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1AA
+1A8
 330
 17
 100
@@ -14655,7 +14603,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1AB
+1A9
 330
 17
 100
@@ -14675,7 +14623,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1AC
+1AA
 330
 17
 100
@@ -14695,7 +14643,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1AD
+1AB
 330
 17
 100
@@ -14715,7 +14663,7 @@ AcDbCircle
   0
 TEXT
   5
-1AE
+1AC
 330
 17
 100
@@ -14749,7 +14697,7 @@ AcDbText
   0
 TEXT
   5
-1AF
+1AD
 330
 17
 100
@@ -14783,7 +14731,7 @@ AcDbText
   0
 TEXT
   5
-1B0
+1AE
 330
 17
 100
@@ -14817,7 +14765,7 @@ AcDbText
   0
 TEXT
   5
-1B1
+1AF
 330
 17
 100
@@ -14851,6 +14799,74 @@ AcDbText
   0
 TEXT
   5
+1B0
+330
+17
+100
+AcDbEntity
+  8
+7_PART_LABELS
+100
+AcDbText
+ 10
+3455.0
+ 20
+1291.09
+ 30
+0.0
+ 40
+9.8
+  1
+P2 FRONT (CAB 1)
+ 72
+1
+ 11
+3455.0
+ 21
+1291.09
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1B1
+330
+17
+100
+AcDbEntity
+  8
+7_PART_LABELS
+100
+AcDbText
+ 10
+3455.0
+ 20
+1277.37
+ 30
+0.0
+ 40
+9.8
+  1
+280x1451 | FLAT 90°
+ 72
+1
+ 11
+3455.0
+ 21
+1277.37
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
 1B2
 330
 17
@@ -14863,19 +14879,19 @@ AcDbText
  10
 3455.0
  20
-1291.37
+1263.6499999999999
  30
 0.0
  40
-10.0
+9.8
   1
-P2 FRONT (CAB 1)
+FLAT 90° EDGES (OPT 1-2 mm EASE)
  72
 1
  11
 3455.0
  21
-1291.37
+1263.6499999999999
  31
 0.0
 100
@@ -14883,7 +14899,7 @@ AcDbText
  73
 2
   0
-TEXT
+LWPOLYLINE
   5
 1B3
 330
@@ -14891,33 +14907,31 @@ TEXT
 100
 AcDbEntity
   8
-7_PART_LABELS
+0_OUTLINE_CUT
 100
-AcDbText
- 10
-3455.0
- 20
-1277.37
- 30
-0.0
- 40
-10.0
-  1
-280x1451 | R18 EDGE
- 72
+AcDbPolyline
+ 90
+4
+ 70
 1
- 11
-3455.0
- 21
-1277.37
- 31
-0.0
-100
-AcDbText
- 73
-2
+ 10
+3613.0
+ 20
+15.0
+ 10
+3893.0
+ 20
+15.0
+ 10
+3893.0
+ 20
+1466.0
+ 10
+3613.0
+ 20
+1466.0
   0
-TEXT
+LWPOLYLINE
   5
 1B4
 330
@@ -14925,72 +14939,6 @@ TEXT
 100
 AcDbEntity
   8
-7_PART_LABELS
-100
-AcDbText
- 10
-3455.0
- 20
-1263.37
- 30
-0.0
- 40
-10.0
-  1
-POST-GLUE R18 FRONT EDGES
- 72
-1
- 11
-3455.0
- 21
-1263.37
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LWPOLYLINE
-  5
-1B5
-330
-17
-100
-AcDbEntity
-  8
-0_OUTLINE_CUT
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-3613.0
- 20
-15.0
- 10
-3893.0
- 20
-15.0
- 10
-3893.0
- 20
-1466.0
- 10
-3613.0
- 20
-1466.0
-  0
-LWPOLYLINE
-  5
-1B6
-330
-17
-100
-AcDbEntity
-  8
 0_OUTLINE_CUT
 100
 AcDbPolyline
@@ -15017,7 +14965,7 @@ AcDbPolyline
   0
 TEXT
   5
-1B7
+1B5
 330
 17
 100
@@ -15049,61 +14997,9 @@ AcDbText
  73
 2
   0
-LINE
-  5
-1B8
-330
-17
-100
-AcDbEntity
-  8
-5_DIMENSIONS
-  6
-DASHED
-100
-AcDbLine
- 10
-3631.0
- 20
-15.0
- 30
-0.0
- 11
-3631.0
- 21
-1466.0
- 31
-0.0
-  0
-LINE
-  5
-1B9
-330
-17
-100
-AcDbEntity
-  8
-5_DIMENSIONS
-  6
-DASHED
-100
-AcDbLine
- 10
-3875.0
- 20
-15.0
- 30
-0.0
- 11
-3875.0
- 21
-1466.0
- 31
-0.0
-  0
 CIRCLE
   5
-1BA
+1B6
 330
 17
 100
@@ -15123,7 +15019,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1BB
+1B7
 330
 17
 100
@@ -15143,7 +15039,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1BC
+1B8
 330
 17
 100
@@ -15163,7 +15059,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1BD
+1B9
 330
 17
 100
@@ -15183,7 +15079,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1BE
+1BA
 330
 17
 100
@@ -15203,7 +15099,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1BF
+1BB
 330
 17
 100
@@ -15223,7 +15119,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1C0
+1BC
 330
 17
 100
@@ -15243,7 +15139,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1C1
+1BD
 330
 17
 100
@@ -15263,7 +15159,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1C2
+1BE
 330
 17
 100
@@ -15283,7 +15179,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1C3
+1BF
 330
 17
 100
@@ -15303,7 +15199,7 @@ AcDbCircle
   0
 TEXT
   5
-1C4
+1C0
 330
 17
 100
@@ -15337,7 +15233,7 @@ AcDbText
   0
 TEXT
   5
-1C5
+1C1
 330
 17
 100
@@ -15371,7 +15267,7 @@ AcDbText
   0
 TEXT
   5
-1C6
+1C2
 330
 17
 100
@@ -15405,7 +15301,7 @@ AcDbText
   0
 TEXT
   5
-1C7
+1C3
 330
 17
 100
@@ -15439,7 +15335,7 @@ AcDbText
   0
 CIRCLE
   5
-1C8
+1C4
 330
 17
 100
@@ -15459,7 +15355,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1C9
+1C5
 330
 17
 100
@@ -15479,7 +15375,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1CA
+1C6
 330
 17
 100
@@ -15499,7 +15395,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1CB
+1C7
 330
 17
 100
@@ -15519,7 +15415,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1CC
+1C8
 330
 17
 100
@@ -15539,7 +15435,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1CD
+1C9
 330
 17
 100
@@ -15559,7 +15455,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1CE
+1CA
 330
 17
 100
@@ -15579,7 +15475,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1CF
+1CB
 330
 17
 100
@@ -15599,7 +15495,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1D0
+1CC
 330
 17
 100
@@ -15619,7 +15515,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1D1
+1CD
 330
 17
 100
@@ -15639,7 +15535,7 @@ AcDbCircle
   0
 TEXT
   5
-1D2
+1CE
 330
 17
 100
@@ -15673,7 +15569,7 @@ AcDbText
   0
 TEXT
   5
-1D3
+1CF
 330
 17
 100
@@ -15707,7 +15603,7 @@ AcDbText
   0
 TEXT
   5
-1D4
+1D0
 330
 17
 100
@@ -15741,7 +15637,7 @@ AcDbText
   0
 TEXT
   5
-1D5
+1D1
 330
 17
 100
@@ -15775,7 +15671,7 @@ AcDbText
   0
 TEXT
   5
-1D6
+1D2
 330
 17
 100
@@ -15787,11 +15683,11 @@ AcDbText
  10
 3753.0
  20
-1291.37
+1291.09
  30
 0.0
  40
-10.0
+9.8
   1
 P2 FRONT (CAB 2)
  72
@@ -15799,7 +15695,7 @@ P2 FRONT (CAB 2)
  11
 3753.0
  21
-1291.37
+1291.09
  31
 0.0
 100
@@ -15809,7 +15705,7 @@ AcDbText
   0
 TEXT
   5
-1D7
+1D3
 330
 17
 100
@@ -15825,9 +15721,9 @@ AcDbText
  30
 0.0
  40
-10.0
+9.8
   1
-280x1451 | R18 EDGE
+280x1451 | FLAT 90°
  72
 1
  11
@@ -15843,7 +15739,7 @@ AcDbText
   0
 TEXT
   5
-1D8
+1D4
 330
 17
 100
@@ -15855,19 +15751,19 @@ AcDbText
  10
 3753.0
  20
-1263.37
+1263.6499999999999
  30
 0.0
  40
-10.0
+9.8
   1
-POST-GLUE R18 FRONT EDGES
+FLAT 90° EDGES (OPT 1-2 mm EASE)
  72
 1
  11
 3753.0
  21
-1263.37
+1263.6499999999999
  31
 0.0
 100
@@ -15877,7 +15773,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-1D9
+1D5
 330
 17
 100
@@ -15909,7 +15805,7 @@ AcDbPolyline
   0
 CIRCLE
   5
-1DA
+1D6
 330
 17
 100
@@ -15929,7 +15825,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1DB
+1D7
 330
 17
 100
@@ -15951,7 +15847,7 @@ AcDbCircle
   0
 TEXT
   5
-1DC
+1D8
 330
 17
 100
@@ -15985,7 +15881,7 @@ AcDbText
   0
 TEXT
   5
-1DD
+1D9
 330
 17
 100
@@ -16019,7 +15915,7 @@ AcDbText
   0
 TEXT
   5
-1DE
+1DA
 330
 17
 100
@@ -16053,7 +15949,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-1DF
+1DB
 330
 17
 100
@@ -16085,7 +15981,7 @@ AcDbPolyline
   0
 CIRCLE
   5
-1E0
+1DC
 330
 17
 100
@@ -16105,7 +16001,7 @@ AcDbCircle
   0
 CIRCLE
   5
-1E1
+1DD
 330
 17
 100
@@ -16127,7 +16023,7 @@ AcDbCircle
   0
 TEXT
   5
-1E2
+1DE
 330
 17
 100
@@ -16161,7 +16057,7 @@ AcDbText
   0
 TEXT
   5
-1E3
+1DF
 330
 17
 100
@@ -16195,7 +16091,7 @@ AcDbText
   0
 TEXT
   5
-1E4
+1E0
 330
 17
 100
@@ -16229,7 +16125,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-1E5
+1E1
 330
 17
 100
@@ -16261,7 +16157,7 @@ AcDbPolyline
   0
 TEXT
   5
-1E6
+1E2
 330
 17
 100
@@ -16295,7 +16191,7 @@ AcDbText
   0
 TEXT
   5
-1E7
+1E3
 330
 17
 100
@@ -16329,7 +16225,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-1E8
+1E4
 330
 17
 100
@@ -16361,7 +16257,7 @@ AcDbPolyline
   0
 TEXT
   5
-1E9
+1E5
 330
 17
 100
@@ -16395,7 +16291,7 @@ AcDbText
   0
 TEXT
   5
-1EA
+1E6
 330
 17
 100
@@ -16429,7 +16325,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-1EB
+1E7
 330
 17
 100
@@ -16461,7 +16357,7 @@ AcDbPolyline
   0
 TEXT
   5
-1EC
+1E8
 330
 17
 100
@@ -16495,7 +16391,7 @@ AcDbText
   0
 TEXT
   5
-1ED
+1E9
 330
 17
 100
@@ -16529,7 +16425,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-1EE
+1EA
 330
 17
 100
@@ -16561,7 +16457,7 @@ AcDbPolyline
   0
 TEXT
   5
-1EF
+1EB
 330
 17
 100
@@ -16595,7 +16491,7 @@ AcDbText
   0
 TEXT
   5
-1F0
+1EC
 330
 17
 100
@@ -16629,7 +16525,7 @@ AcDbText
   0
 TEXT
   5
-1F1
+1ED
 330
 17
 100
@@ -16661,7 +16557,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-1F2
+1EE
 330
 17
 100
@@ -16693,7 +16589,7 @@ AcDbPolyline
   0
 TEXT
   5
-1F3
+1EF
 330
 17
 100
@@ -16725,7 +16621,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-1F4
+1F0
 330
 17
 100
@@ -16757,7 +16653,7 @@ AcDbPolyline
   0
 TEXT
   5
-1F5
+1F1
 330
 17
 100
@@ -16789,7 +16685,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-1F6
+1F2
 330
 17
 100
@@ -16821,7 +16717,7 @@ AcDbPolyline
   0
 TEXT
   5
-1F7
+1F3
 330
 17
 100
@@ -16853,7 +16749,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-1F8
+1F4
 330
 17
 100
@@ -16885,7 +16781,7 @@ AcDbPolyline
   0
 TEXT
   5
-1F9
+1F5
 330
 17
 100
@@ -16917,7 +16813,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-1FA
+1F6
 330
 17
 100
@@ -16949,7 +16845,7 @@ AcDbPolyline
   0
 TEXT
   5
-1FB
+1F7
 330
 17
 100
@@ -16981,7 +16877,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-1FC
+1F8
 330
 17
 100
@@ -17013,7 +16909,7 @@ AcDbPolyline
   0
 TEXT
   5
-1FD
+1F9
 330
 17
 100
@@ -17045,7 +16941,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-1FE
+1FA
 330
 17
 100
@@ -17077,7 +16973,7 @@ AcDbPolyline
   0
 TEXT
   5
-1FF
+1FB
 330
 17
 100
@@ -17109,7 +17005,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-200
+1FC
 330
 17
 100
@@ -17141,7 +17037,7 @@ AcDbPolyline
   0
 TEXT
   5
-201
+1FD
 330
 17
 100
@@ -18161,7 +18057,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-204
+200
   0
 DICTIONARYVAR
   5
@@ -18173,11 +18069,11 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-31T11:28:36.444099+00:00
+1.4.5 @ 2026-12-31T12:02:27.968240+00:00
   0
 DICTIONARYVAR
   5
-204
+200
 330
 2D
 100
@@ -18185,7 +18081,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-31T11:28:36.464825+00:00
+1.4.5 @ 2026-12-31T12:02:27.988290+00:00
   0
 ENDSEC
   0
