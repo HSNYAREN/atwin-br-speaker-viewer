@@ -1244,7 +1244,7 @@
     </nav>
 
     <div class="topbar-right">
-      <span class="repo-badge">L = 2.534 m · 280×450×1396</span>
+      <span class="repo-badge">L = 2.650 m · 280×500×1496</span>
       <button class="drawer-toggle" id="btn-drawer-toggle" type="button" aria-label="Kontrol Panelini Aç/Kapat">
         <span>Kontroller</span>
       </button>
@@ -1265,16 +1265,16 @@
       <!-- Top-left Specs HUD -->
       <div class="hud-specs" id="hud-specs">
         <div class="hud-specs-title">
-          <span>A-Twin U-Katlı MLTL</span>
-          <span class="hud-specs-pill">Düz Port · L-Birleşim</span>
+          <span>A-Twin U-Katlı MLTL · 50 cm</span>
+          <span class="hud-specs-pill">223/223 · α=0.20</span>
         </div>
         <div class="hud-grid">
-          <div class="hud-kv"><span class="hud-k">Yol L:</span><span class="hud-v">2.534 m</span></div>
-          <div class="hud-kv"><span class="hud-k">S_tünel:</span><span class="hud-v">483.1 cm²</span></div>
-          <div class="hud-kv"><span class="hud-k">Boy:</span><span class="hud-v">1396 mm</span></div>
-          <div class="hud-kv"><span class="hud-k">Kütle:</span><span class="hud-v">38.9 kg</span></div>
-          <div class="hud-kv"><span class="hud-k">Ön Port:</span><span class="hud-v">244×64×234</span></div>
-          <div class="hud-kv"><span class="hud-k">Z_min:</span><span class="hud-v">3.39 Ω</span></div>
+          <div class="hud-kv"><span class="hud-k">Yol L:</span><span class="hud-v">2.650 m</span></div>
+          <div class="hud-kv"><span class="hud-k">S_tünel:</span><span class="hud-v">544.1 cm²</span></div>
+          <div class="hud-kv"><span class="hud-k">Boy:</span><span class="hud-v">1496 mm</span></div>
+          <div class="hud-kv"><span class="hud-k">Kütle:</span><span class="hud-v">43.2 kg</span></div>
+          <div class="hud-kv"><span class="hud-k">Ön Port:</span><span class="hud-v">244×120×259</span></div>
+          <div class="hud-kv"><span class="hud-k">Z_min:</span><span class="hud-v">3.41 Ω</span></div>
         </div>
         <div class="hud-active-cut" id="hud-active-cut"></div>
       </div>
@@ -1283,7 +1283,7 @@
       <div class="hud-legends">
         <div class="hud-legend" id="hud-flow-legend" style="display:none;">
           <span class="dot-flow"></span>
-          <span>U-Katlı Hava Yolu · L = 2.534 m (2× 198 mm)</span>
+          <span>U-Katlı Hava Yolu · L = 2.650 m (2× 223 mm)</span>
         </div>
         <div class="hud-legend" id="hud-ear-legend" style="display:none;">
           <span class="dot-laser"></span>
@@ -1314,10 +1314,12 @@
           <span class="section-label">Mimari Özet (18 mm Huş)</span>
         </div>
         <div class="arch-mini">
-          <div class="arch-chip"><span>Katlanmış Yol</span><strong>L = 2.534 m</strong></div>
-          <div class="arch-chip"><span>Oda f3 / f6</span><strong>30.6 / 22.8 Hz</strong></div>
-          <div class="arch-chip"><span>Mıknatıs → Duvar</span><strong>128.7 mm</strong></div>
-          <div class="arch-chip"><span>GD 40 / Pik</span><strong>7.5 / 8.1 ms</strong></div>
+          <div class="arch-chip"><span>Katlanmış Yol</span><strong>L = 2.650 m</strong></div>
+          <div class="arch-chip"><span>Oda f3 / f6</span><strong>28.2 / 21.3 Hz</strong></div>
+          <div class="arch-chip"><span>Ripple (50–250)</span><strong>5.90 dB (-1.5)</strong></div>
+          <div class="arch-chip"><span>Mıknatıs → Duvar</span><strong>153.7 mm</strong></div>
+          <div class="arch-chip"><span>GD 40 / Pik</span><strong>7.7 / 7.9 ms</strong></div>
+          <div class="arch-chip"><span>Port Hızı @10W</span><strong>1.78 m/s</strong></div>
         </div>
       </section>
 
@@ -1372,13 +1374,13 @@
               <input type="checkbox" id="clip-y-en" />
               <span>Y Derinlik Kesiti</span>
             </label>
-            <span class="clip-val" id="clip-y-val">225 mm</span>
+            <span class="clip-val" id="clip-y-val">250 mm</span>
           </div>
           <div class="slider-wrap">
-            <input type="range" id="clip-y-slider" min="-15" max="465" step="1" value="225" disabled />
+            <input type="range" id="clip-y-slider" min="-15" max="515" step="1" value="250" disabled />
           </div>
           <div class="clip-meta">
-            <span id="clip-y-desc">Tutulan: Y ≥ 225 mm (Arka)</span>
+            <span id="clip-y-desc">Tutulan: Y ≥ 250 mm (Arka)</span>
             <button class="mini-btn" id="clip-y-flip" type="button">Ters Çevir</button>
           </div>
         </div>
@@ -1393,7 +1395,7 @@
             <span class="clip-val" id="clip-z-val">1000 mm</span>
           </div>
           <div class="slider-wrap">
-            <input type="range" id="clip-z-slider" min="0" max="1405" step="2" value="1000" disabled />
+            <input type="range" id="clip-z-slider" min="0" max="1505" step="2" value="1000" disabled />
           </div>
           <div class="clip-meta">
             <span id="clip-z-desc">Tutulan: Z ≤ 1000 mm (Alt)</span>
@@ -1446,7 +1448,7 @@
       </section>
 
       <p class="drawer-note">
-        Koordinat sistemi: CAD'de Z-UP mm (Ön Y=0, Orta duvar Y=216..234, Arka Y=450, Tavan Z=1396). Three.js içinde Rx(-90°) ve 0.001 ölçeğiyle Ön = +Z, Arka = -Z, Yukarı = +Y olarak eşlenir.
+        Koordinat sistemi: CAD'de Z-UP mm (Ön Y=0, Orta duvar Y=241..259, Arka Y=500, Tavan Z=1496). Three.js içinde Rx(-90°) ve 0.001 ölçeğiyle Ön = +Z, Arka = -Z, Yukarı = +Y olarak eşlenir.
       </p>
     </aside>
   </main>
@@ -1491,57 +1493,89 @@
             <thead>
               <tr>
                 <th>Parametre</th>
-                <th>Kilitli Değer (U-Katlı Folded MLTL)</th>
+                <th>45 cm Referans</th>
+                <th>50 cm Kilitli (Final)</th>
+                <th>Fark (Δ)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>Dış Ölçüler (G × D × Y, baza dahil)</td>
-                <td class="mono">280 × 450 × 1396 mm (gövde: 1351 mm)</td>
+                <td>280 × 450 × 1396 mm</td>
+                <td class="mono">280 × 500 × 1496 mm</td>
+                <td>+50 D / +100 Y</td>
               </tr>
               <tr>
                 <td>Baza &amp; Ayak</td>
-                <td class="mono">300 × 470 × 36 mm huş baza + 9 mm pirinç ayak</td>
+                <td>300 × 470 × 36 + 9 mm</td>
+                <td class="mono">300 × 520 × 36 + 9 mm</td>
+                <td>+50 mm derinlik</td>
               </tr>
               <tr>
-                <td>Malzeme &amp; Ön Baffle</td>
-                <td class="mono">18 mm Huş BB/BB (680 kg/m³) · R18 dikey ön kenar</td>
-              </tr>
-              <tr>
-                <td>Sürücüler (1.5-Yol)</td>
-                <td class="mono">2× SB20FRPC30-8 (Z = 1000 / 745 mm, 2.7 mH DCR 0.32 Ω)</td>
-              </tr>
-              <tr>
-                <td>Katlanmış Hava Yolu (L_phys == L_sim)</td>
-                <td class="mono">2.534 m · 2× 198 mm kol (S_leg = 483.12 cm²) · off = 0.2871</td>
+                <td>İç Tünel Kesiti &amp; Yol (L_phys == L_sim)</td>
+                <td>483.1 cm² · 2.534 m</td>
+                <td class="mono">544.1 cm² · 2.650 m</td>
+                <td>+61 cm² / +116 mm</td>
               </tr>
               <tr>
                 <td>Alt Ön Düz Slot Port (L-Birleşim)</td>
-                <td class="mono">244 × 64 × 234 mm (156.16 cm²) · arka dönüş 198 mm</td>
+                <td>244 × 64 × 234 mm</td>
+                <td class="mono">244 × 120 × 259 mm</td>
+                <td>292.8 cm² alan</td>
               </tr>
               <tr>
-                <td>Köşe Yansıtıcıları &amp; İç Gergiler</td>
-                <td class="mono">3× 45° (70×70 mm) · 6× açık kol gergisi (%63.8 açık)</td>
+                <td>Köşe Yansıtıcıları &amp; Mıknatıs Boşluğu</td>
+                <td>3× 70×70 · 128.7 mm</td>
+                <td class="mono">3× 80×80 (45°) · 153.7 mm</td>
+                <td>+25.0 mm boşluk</td>
               </tr>
               <tr>
-                <td>Mıknatıs → Orta Duvar Boşluğu</td>
-                <td class="mono">128.7 mm (Y = 87.3 → 216.0 mm)</td>
+                <td>Oda İçi Tahmini f3 / f6</td>
+                <td>30.6 / 22.8 Hz</td>
+                <td class="mono">28.2 / 21.3 Hz</td>
+                <td>-2.4 / -1.5 Hz</td>
               </tr>
               <tr>
-                <td>Akustik Performans (2×2 Çözücü)</td>
-                <td class="mono">RoomEst f3/f6: 30.6 / 22.8 Hz · 2π: 39.7 / 32.4 Hz · Z_min: 3.39 Ω</td>
+                <td>2π Açık Alan f3 / f6</td>
+                <td>39.7 / 32.4 Hz</td>
+                <td class="mono">37.7 / 30.6 Hz</td>
+                <td>-2.0 / -1.8 Hz</td>
               </tr>
               <tr>
-                <td>Grup Gecikmesi / Port Hızı @10W</td>
-                <td class="mono">GD40/60/pk: 7.46 / 7.39 / 8.08 ms · vp = 3.24 m/s</td>
+                <td>Maks Temiz SPL (35 / 30 Hz @ 1 m 2π)</td>
+                <td>100.8 / 100.3 dB</td>
+                <td class="mono">101.2 / 100.4 dB</td>
+                <td>+0.4 / +0.1 dB</td>
+              </tr>
+              <tr>
+                <td>50–250 Hz Dalgalanma (Ripple)</td>
+                <td>7.40 dB</td>
+                <td class="mono">5.90 dB</td>
+                <td>-1.50 dB (düz!)</td>
+              </tr>
+              <tr>
+                <td>Grup Gecikmesi (GD_pk) / Port Hızı @10W</td>
+                <td>8.08 ms / 3.24 m/s</td>
+                <td class="mono">7.91 ms / 1.78 m/s</td>
+                <td>-0.17 ms / -1.46 m/s</td>
+              </tr>
+              <tr>
+                <td>Minimum Empedans (2.7 mH DCR 0.32 Ω)</td>
+                <td>3.39 Ω</td>
+                <td class="mono">3.41 Ω @ 158 Hz</td>
+                <td>+0.02 Ω</td>
               </tr>
               <tr>
                 <td>Çift Kabin CNC Yerleşimi (3 Plaka)</td>
-                <td class="mono">38 parça · BBox %65.6 · min boşluk 18.0 mm · ~1.38 m² fire artığı</td>
+                <td>38 parça · BBox %65.6</td>
+                <td class="mono">38 parça · BBox %74.1 (min 14 mm)</td>
+                <td>Aynı 3 plaka!</td>
               </tr>
               <tr>
                 <td>Kabin Kütlesi (tek)</td>
-                <td class="mono">38.9 kg (34.5 kg huş kontrplak)</td>
+                <td>38.9 kg</td>
+                <td class="mono">43.2 kg (38.7 kg huş)</td>
+                <td>+4.3 kg</td>
               </tr>
             </tbody>
           </table>
@@ -1576,8 +1610,8 @@
      * -------------------------------------------------------------------------
      * Source GLB (`assets/folded_mltl.glb`) uses Z-UP millimeters:
      *   x_mm ∈ [-150..+150]   (width, left=-X, right=+X)
-     *   y_mm ∈ [-10..+460]    (depth, front baffle Y=0 facing -Y, rear Y=450)
-     *   z_mm ∈ [0..1396]      (height, floor=0, top=1396, top driver=1000)
+     *   y_mm ∈ [-10..+510]    (depth, front baffle Y=0 facing -Y, rear Y=500)
+     *   z_mm ∈ [0..1496]      (height, floor=0, top=1496, top driver=1000)
      *
      * On the speaker root Group we apply:
      *   root.rotation.x = -Math.PI / 2;
@@ -1609,28 +1643,28 @@
      *          normal=(0, +1, 0), constant = -val_mm * 0.001
      * ========================================================================= */
 
-    const CAB_HEIGHT_MM = 1396;
-    const CAB_DEPTH_MM = 450;
+    const CAB_HEIGHT_MM = 1496;
+    const CAB_DEPTH_MM = 500;
 
     const RENDERS_DATA = [
       {
         src: 'assets/renders/render_08_folded_mltl_assembly_and_section.png',
         badge: 'PAFTA 08',
-        title: 'U-Katlı Labirent (Folded MLTL) — 3D Montaj, Cutaway & Kesit',
-        desc: 'Dış 3/4 görünüm, sağ yan açık perspektif, X = 0 düşey kesit (2.534 m yol) ve kilitli teknik tablo.',
+        title: '50 cm U-Katlı Labirent (Folded MLTL) — Montaj, Cutaway & Kesit',
+        desc: 'Dış 3/4 görünüm, sağ yan açık perspektif, X = 0 düşey kesit (2.650 m yol, 223/223 kol) ve 45→50 cm tablosu.',
         wide: true
       },
       {
         src: 'assets/renders/render_09_folded_mltl_cnc_nesting.png',
         badge: 'CNC 09',
-        title: '3 Plaka CNC Yerleşimi — Çift Kabin (38 Parça)',
-        desc: '1250×2500 mm 18 mm huş kontrplak; simetrik P1L/P1R lambo kanalları, %65.6 BBox verimi, 18.0 mm min boşluk.'
+        title: '3 Plaka CNC Yerleşimi — Çift Kabin (38 Parça, 50 cm)',
+        desc: '1250×2500 mm 18 mm huş kontrplak; simetrik P1L/P1R (482×1451) lambo kanalları, %74.1 BBox verimi, 14.0 mm min boşluk.'
       },
       {
         src: 'assets/renders/render_07_br_vs_folded_labyrinth_section.png',
         badge: 'KARŞILAŞTIRMA 07',
         title: 'Kavramsal Kesit: Açık Kutu vs U-Katlı Labirent',
-        desc: 'Aynı dış ayak izi (280×450 mm) içinde klasik açık hacim ile 2.534 m katlanmış hava yolu mimarisi farkı.'
+        desc: 'Klasik açık hacim ile katlanmış uzun hava yolu labirent mimarisinin iç akış prensip karşılaştırması.'
       }
     ];
 
@@ -1645,14 +1679,14 @@
       {
         title: 'AutoCAD Mimari Kesit & CNC Kesim Paftaları (DXF)',
         items: [
-          { name: 'Mimari Görünüşler & Kesit A-A / B-B / C-C', file: 'ATwin_FoldedMLTL_Architectural_Views.dxf', fmt: 'dxf', size: '99.9 KB' },
+          { name: 'Mimari Görünüşler & Kesit A-A / B-B / C-C', file: 'ATwin_FoldedMLTL_Architectural_Views.dxf', fmt: 'dxf', size: '100.4 KB' },
           { name: 'CNC Nesting — Çift Kabin (3 Plaka, 38 Parça)', file: 'ATwin_FoldedMLTL_CNC_Nesting_Pair.dxf', fmt: 'dxf', size: '121.8 KB' }
         ]
       },
       {
         title: 'Ana Mühendislik Verisi (JSON)',
         items: [
-          { name: 'A-Twin Folded MLTL Master Spec', file: 'atwin_folded_mltl_master.json', fmt: 'json', size: '14.2 KB' }
+          { name: 'A-Twin Folded MLTL Master Spec (50 cm v2)', file: 'atwin_folded_mltl_master.json', fmt: 'json', size: '19.8 KB' }
         ]
       }
     ];
@@ -2092,7 +2126,7 @@
       0.02,
       30
     );
-    camera.position.set(1.48, 1.18, 1.98);
+    camera.position.set(1.58, 1.24, 2.12);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -2100,7 +2134,7 @@
     controls.minDistance = 0.32;
     controls.maxDistance = 8.0;
     controls.maxPolarAngle = Math.PI * 0.495;
-    controls.target.set(0, 0.68, -0.225);
+    controls.target.set(0, 0.74, -0.25);
     controls.update();
 
     /* Warm Studio 3-Point + Hemisphere Lighting */
@@ -2189,11 +2223,11 @@
       airflowGroup.add(group);
     }
 
-    // Front leg up -> top U-turn back -> rear leg down -> bottom straight port exit out front!
-    addFlowArrow([0, 142, 235], [0, 142, 1185], 0x38bdf8);
-    addFlowArrow([0, 142, 1272], [0, 330, 1272], 0x7dd3fc);
-    addFlowArrow([0, 332, 1215], [0, 332, 145], 0x34d399);
-    addFlowArrow([0, 332, 95], [0, -60, 95], 0x34d399);
+    // Front leg up (Y=146 mm) -> top U-turn back (Z=1366 mm) -> rear leg down (Y=370 mm) -> bottom front slot port (Z=123 mm)
+    addFlowArrow([0, 146, 265], [0, 146, 1275], 0x38bdf8);
+    addFlowArrow([0, 146, 1366], [0, 370, 1366], 0x7dd3fc);
+    addFlowArrow([0, 370, 1310], [0, 370, 170], 0x34d399);
+    addFlowArrow([0, 370, 123], [0, -65, 123], 0x34d399);
     airflowGroup.visible = false;
     scene.add(airflowGroup);
 
@@ -2220,10 +2254,10 @@
       return mesh;
     }
 
-    const helperX = createClipHelper(0.68, 1.58, 0x38bdf8);
+    const helperX = createClipHelper(0.74, 1.68, 0x38bdf8);
     helperX.rotation.y = Math.PI / 2;
-    const helperY = createClipHelper(0.56, 1.58, 0xf59e0b);
-    const helperZ = createClipHelper(0.56, 0.68, 0x34d399);
+    const helperY = createClipHelper(0.56, 1.68, 0xf59e0b);
+    const helperZ = createClipHelper(0.56, 0.74, 0x34d399);
     helperZ.rotation.x = -Math.PI / 2;
     helperGroup.add(helperX, helperY, helperZ);
 
@@ -2238,7 +2272,7 @@
       showGrid: true,
       clips: {
         x: { enabled: false, value: 0, flip: false },
-        y: { enabled: false, value: 225, flip: false },
+        y: { enabled: false, value: 250, flip: false },
         z: { enabled: false, value: 1000, flip: false }
       }
     };
@@ -2312,22 +2346,22 @@
 
       switch (camKey) {
         case 'front':
-          return { pos: [0, midY + 0.03, 2.25], target: [0, midY, midZ] };
+          return { pos: [0, midY + 0.03, 2.38], target: [0, midY, midZ] };
         case 'side':
-          return { pos: [2.25, midY + 0.03, midZ], target: [0, midY, midZ] };
+          return { pos: [2.42, midY + 0.03, midZ], target: [0, midY, midZ] };
         case 'rear':
-          return { pos: [0, midY + 0.03, -2.55], target: [0, midY, midZ] };
+          return { pos: [0, midY + 0.03, -2.72], target: [0, midY, midZ] };
         case 'top':
-          return { pos: [0, h + 1.38, midZ + 0.14], target: [0, midY, midZ] };
+          return { pos: [0, h + 1.45, midZ + 0.14], target: [0, midY, midZ] };
         case 'tunnel':
-          return { pos: [0.92, 0.42, 0.48], target: [0, 0.24, -0.20] };
+          return { pos: [0.98, 0.45, 0.50], target: [0, 0.26, -0.22] };
         case 'uturn_view':
-          return { pos: [0.82, 1.24, 0.08], target: [0, 1.23, -0.22] };
+          return { pos: [0.88, 1.34, 0.06], target: [0, 1.34, -0.25] };
         case 'port_view':
-          return { pos: [0.76, 0.20, 0.08], target: [0, 0.13, -0.22] };
+          return { pos: [0.80, 0.23, 0.10], target: [0, 0.14, -0.24] };
         case 'iso':
         default:
-          return { pos: [1.48, h * 0.84, 1.98], target: [0, midY * 0.98, midZ] };
+          return { pos: [1.58, h * 0.83, 2.12], target: [0, midY * 0.98, midZ] };
       }
     }
 
@@ -2516,7 +2550,7 @@
     function applyPreset(presetKey) {
       state.preset = presetKey;
       state.clips.x = { enabled: false, value: 0, flip: false };
-      state.clips.y = { enabled: false, value: 225, flip: false };
+      state.clips.y = { enabled: false, value: 250, flip: false };
       state.clips.z = { enabled: false, value: 1000, flip: false };
 
       if (presetKey === 'exterior') {
@@ -2524,19 +2558,19 @@
         applyCameraKey('iso');
       } else if (presetKey === 'cutaway') {
         applySceneState();
-        animateCameraTo([1.68, 0.80, 1.05], [0, 0.68, -0.225]);
+        animateCameraTo([1.82, 0.84, 1.12], [0, 0.74, -0.25]);
       } else if (presetKey === 'center_x') {
         state.clips.x.enabled = true;
         state.clips.x.value = 0;
         state.clips.x.flip = false;
         applySceneState();
-        animateCameraTo([1.72, 0.72, 0.25], [0, 0.68, -0.225]);
+        animateCameraTo([1.86, 0.76, 0.26], [0, 0.74, -0.25]);
       } else if (presetKey === 'plan_z') {
         state.clips.z.enabled = true;
         state.clips.z.value = 1000;
         state.clips.z.flip = false;
         applySceneState();
-        animateCameraTo([0.48, 1.92, 0.76], [0, 0.88, -0.225]);
+        animateCameraTo([0.52, 2.02, 0.80], [0, 0.90, -0.25]);
       } else if (presetKey === 'uturn_cut') {
         state.clips.x.enabled = true;
         state.clips.x.value = 0;
@@ -2553,7 +2587,7 @@
         animateCameraTo(pp.pos, pp.target);
       } else if (presetKey === 'xray') {
         applySceneState();
-        animateCameraTo([1.32, 0.92, 1.65], [0, 0.68, -0.225]);
+        animateCameraTo([1.42, 0.98, 1.78], [0, 0.74, -0.25]);
       }
     }
 
@@ -2613,7 +2647,7 @@
 
     document.getElementById('btn-reset-clips').addEventListener('click', () => {
       state.clips.x = { enabled: false, value: 0, flip: false };
-      state.clips.y = { enabled: false, value: 225, flip: false };
+      state.clips.y = { enabled: false, value: 250, flip: false };
       state.clips.z = { enabled: false, value: 1000, flip: false };
       if (state.preset !== 'cutaway' && state.preset !== 'xray') {
         state.preset = 'exterior';
