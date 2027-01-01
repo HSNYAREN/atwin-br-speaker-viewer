@@ -1228,7 +1228,7 @@
         </div>
         <div class="hud-legend" id="hud-ear-legend" style="display:none;">
           <span class="dot-laser"></span>
-          <span id="hud-ear-text">Sürücü Ekseni · Z = 1128 mm</span>
+          <span id="hud-ear-text">Sürücü Ekseni · Z = 1096 mm</span>
         </div>
       </div>
 
@@ -1266,7 +1266,7 @@
           <button class="opt-btn active" data-preset="exterior" type="button"><span>Dış Görünüm</span></button>
           <button class="opt-btn" data-preset="cutaway" type="button"><span id="preset-cutaway-lbl">İç Yan Açık</span></button>
           <button class="opt-btn" data-preset="center_x" type="button"><span id="preset-cx-lbl">Düşey Kesit X</span></button>
-          <button class="opt-btn" data-preset="plan_z" type="button"><span id="preset-pz-lbl">Plan Z=1128</span></button>
+          <button class="opt-btn" data-preset="plan_z" type="button"><span id="preset-pz-lbl">Plan Z=1096</span></button>
           <button class="opt-btn" data-preset="upper_cut" type="button"><span id="preset-up-lbl">Üst Oda &amp; Dönüş</span></button>
           <button class="opt-btn" data-preset="lower_cut" type="button"><span id="preset-lo-lbl">Alt Port &amp; XO</span></button>
           <button class="opt-btn span-2" data-preset="xray" type="button">
@@ -1326,13 +1326,13 @@
               <input type="checkbox" id="clip-z-en" />
               <span>Z Yükseklik Kesiti</span>
             </label>
-            <span class="clip-val" id="clip-z-val">1128 mm</span>
+            <span class="clip-val" id="clip-z-val">1096 mm</span>
           </div>
           <div class="slider-wrap">
-            <input type="range" id="clip-z-slider" min="0" max="1230" step="2" value="1128" disabled />
+            <input type="range" id="clip-z-slider" min="0" max="1230" step="2" value="1096" disabled />
           </div>
           <div class="clip-meta">
-            <span id="clip-z-desc">Tutulan: Z ≤ 1128 mm (Alt)</span>
+            <span id="clip-z-desc">Tutulan: Z ≤ 1096 mm (Alt)</span>
             <button class="mini-btn" id="clip-z-flip" type="button">Ters Çevir</button>
           </div>
         </div>
@@ -1364,11 +1364,15 @@
           <span class="section-label">Sahne Yardımcıları</span>
         </div>
         <label class="toggle-row">
+          <span>Gerçekçi Baltık Huş (13-Kat Kenar)</span>
+          <input type="checkbox" id="toggle-birch-pbr" checked />
+        </label>
+        <label class="toggle-row">
           <span>İç Hava Yolu Okları</span>
           <input type="checkbox" id="toggle-airflow" />
         </label>
         <label class="toggle-row">
-          <span id="earbar-label">Sürücü Ekseni Barı (Z = 1128 mm)</span>
+          <span id="earbar-label">Sürücü Ekseni Barı (Z = 1096 mm)</span>
           <input type="checkbox" id="toggle-earbar" />
         </label>
         <label class="toggle-row">
@@ -1441,17 +1445,17 @@
               <tr>
                 <td>Sürücü Dizilimi (Ayna Çift SOL/SAĞ)</td>
                 <td class="mono">SB16FRPC25-7 + SB20PFCR30-8</td>
-                <td>Üst ön SB16 (Z=1128, +3.5 mm üst dudak), dış yan SB20 (Y=286, Z=574)</td>
+                <td>Üst ön SB16 (Z=1096, 36 mm üst pay / +35.5 mm dudak), dış yan SB20 (Y=286, Z=553)</td>
               </tr>
               <tr>
                 <td>Üst Kapalı Kutu (SB16)</td>
-                <td class="mono">10.12 L</td>
-                <td>fc = 88.7 Hz · Qtc = 0.927 · sızdırmaz ara bölme (Z=1036..1054)</td>
+                <td class="mono">12.97 L</td>
+                <td>fc = 81.0 Hz · Qtc = 0.847 · sızdırmaz ara bölme P7 (Z=996..1014)</td>
               </tr>
               <tr>
                 <td>Alt Konik U-MLTL (SB20 · Seçenek P2)</td>
-                <td class="mono">67.91 L (min 67.74 L)</td>
-                <td>Rear Leg 1 (240 mm, 441.6 cm²) → Front Leg 2 (130 mm, 239.2 cm²), 1.85:1</td>
+                <td class="mono">65.19 L (min 65.02 L)</td>
+                <td>Rear Leg 1 (240 mm, 441.6 cm²) → Front Leg 2 (130 mm, 239.2 cm²), P8=848 mm</td>
               </tr>
               <tr>
                 <td>Alt Ön Düz Slot Port</td>
@@ -1460,18 +1464,18 @@
               </tr>
               <tr>
                 <td>Oda İçi Bas &amp; 3D Oda Düzlüğü</td>
-                <td class="ok">31.2 / 24.4 Hz · std 1.77 dB</td>
-                <td>2π: 45.3 / 33.1 Hz · 33° Y40 pp = 7.5 dB · GD_pk = 11.9 ms · vp10 = 5.1 m/s</td>
+                <td class="ok">31.5 / 25.0 Hz · std 1.73 dB</td>
+                <td>2π: 44.8 / 33.3 Hz · dip 2.6 dB · pp = 7.2 dB · GD_pk = 12.1 ms · vp10 = 5.1 m/s</td>
               </tr>
               <tr>
                 <td>Pasif Filtre (XO-B4★ · 4 Parça)</td>
                 <td class="ok">Zmin = 4.26 Ω @ 1448 Hz</td>
-                <td>100 µF + 22 Ω (SB16) · 5.6 mH + 47 µF ters faz (SB20) · HK 3390 UYUMLU</td>
+                <td>100 µF + 22 Ω (SB16) · 5.6 mH + 47 µF ters faz (SB20) · rip(60–1k)=4.1 dB</td>
               </tr>
               <tr>
                 <td>CNC Yerleşimi &amp; Kütle</td>
-                <td class="mono">2 Plaka · 27.60 kg/kabin</td>
-                <td>26 parça · %65.1 BBox (S1 %80.7 / S2 %49.5) · 24.35 kg huş/kabin</td>
+                <td class="mono">2 Plaka · 27.50 kg/kabin</td>
+                <td>26 parça · %64.9 BBox (S1 %80.2 / S2 %49.5) · 24.25 kg huş/kabin</td>
               </tr>
               <tr>
                 <td>Çift Kabin Bütçesi (KDV %20 Dahil)</td>
@@ -1587,96 +1591,96 @@
         hudPill: 'SOL · Ayna Çift',
         hudStats: [
           ['Ölçü', '220×424×1220'],
-          ['Kütle', '27.60 kg'],
-          ['Üst Kutu', '10.12 L'],
-          ['U-MLTL', '67.91 L'],
-          ['Oda Bas', '31.2/24.4 Hz'],
+          ['Kütle', '27.50 kg'],
+          ['Üst Kutu', '12.97 L'],
+          ['U-MLTL', '65.19 L'],
+          ['Oda Bas', '31.5/25.0 Hz'],
           ['Z_min', '4.26 Ω']
         ],
-        summaryLabel: 'S3 Alt 3B Özet (SOL Kabin)',
+        summaryLabel: 'S3 Alt 3B Özet (SOL · Rev 2)',
         summaryChips: [
-          ['Sürücüler', 'SB16 + SB20'],
-          ['3D Oda std', '1.77 dB'],
+          ['Üst Pay (SB16)', '36 mm (+35.5)'],
+          ['3D Oda std', '1.73 dB'],
           ['Alt Port', '184×35×90'],
           ['XO-B4★', '4.26 Ω (SAFE)'],
-          ['2 Plaka', '26 parça (%65.1)'],
+          ['2 Plaka', '26 parça (%64.9)'],
           ['Çift Bütçe', '27.4–33.2k TL']
         ],
         presetLabels: {
           cutaway: 'İç Yan Açık',
           center_x: 'Kesit X=110',
-          plan_z: 'Plan Z=1128',
+          plan_z: 'Plan Z=1096',
           upper_cut: 'Üst Oda & Dönüş',
           lower_cut: 'Alt Port & XO',
           detailCam: 'Port & XO'
         },
-        earZ: 1128,
-        earLabel: 'SB16 Ekseni Barı (Z = 1128 mm)',
-        earText: 'SB16FRPC25-7 Ekseni · Z = 1128 mm (+3.5 mm üst dudak)',
+        earZ: 1096,
+        earLabel: 'SB16 Ekseni Barı (Z = 1096 mm)',
+        earText: 'SB16FRPC25-7 Ekseni · Z = 1096 mm (36 mm üst pay / +35.5 mm dudak)',
         flowText: 'Konik U-MLTL: Rear Leg 1 (240) → Üst U (130) → Front Leg 2 (130) → Port',
         explodeNote: 'U-bölme duvarı (P8) merkezde sabit kalır',
         coordNote: 'CAD Z-UP mm (SOL: X=0..220, Y=0..424, Z=0..1220). Three.js Rx(-90°) ile Ön=+Z, Arka=-Z, Yukarı=+Y. Kutu sınırları (Box3) otomatik hesaplanır.',
-        defaultClip: { x: 110, y: 212, z: 1128 },
+        defaultClip: { x: 110, y: 212, z: 1096 },
         arrows: [
-          // Option P2 Tapered U-MLTL: SB20 drives Rear Leg 1 (Y=286) UP -> Top U-turn (Z=971) -> Front Leg 2 (Y=82) DOWN -> floor slot port (Z=35.5)
-          { s: [110, 286, 595], e: [110, 286, 945], c: 0x38bdf8 },
-          { s: [110, 286, 971], e: [110, 82, 971], c: 0x7dd3fc },
-          { s: [110, 82, 940], e: [110, 82, 92], c: 0x34d399 },
+          // Option P2 Tapered U-MLTL (Rev 2): SB20 Z=553 -> Rear Leg 1 (Y=286) UP -> Top U-turn (Z=931, [866..996]) -> Front Leg 2 (Y=82) DOWN -> slot port (Z=35.5)
+          { s: [110, 286, 570], e: [110, 286, 905], c: 0x38bdf8 },
+          { s: [110, 286, 931], e: [110, 82, 931], c: 0x7dd3fc },
+          { s: [110, 82, 900], e: [110, 82, 92], c: 0x34d399 },
           { s: [110, 118, 36], e: [110, -52, 36], c: 0x34d399 }
         ],
         hideOnCutaway: (n) => n.startsWith('P2_SIDE_INNER'),
         isOuterShell: (n) => /^(P1_SIDE_OUTER|P2_SIDE_INNER|P3_FRONT_Flat90|P4_REAR|P5_TOP|P6_BOT)/.test(n),
         detailView: { pos: [0.58, 0.25, 0.42], target: [0.11, 0.14, -0.22] },
-        upperView: { pos: [0.56, 1.06, 0.02], target: [0.11, 1.04, -0.20] },
+        upperView: { pos: [0.56, 1.02, 0.02], target: [0.11, 1.00, -0.20] },
         lowerView: { pos: [0.62, 0.18, -0.05], target: [0.11, 0.11, -0.18] }
       },
       s3_pair: {
         key: 's3_pair',
         url: 'assets/s3_alt3b_pair.glb',
         topbarSub: 'Salon S3 Alt 3B · SOL + SAĞ Ayna Çift',
-        topbarBadge: '2× 27.60 kg · Dışa Bakan SB20',
+        topbarBadge: '2× 27.50 kg · Dışa Bakan SB20',
         hudTitle: 'Salon S3 FAST — Çift',
         hudPill: 'SOL + SAĞ · 2 Plaka',
         hudStats: [
           ['Tek Ölçü', '220×424×1220'],
           ['SB20 Yüz', 'SOL -X / SAĞ +X'],
-          ['Üst Kutu', '10.12 L'],
-          ['U-MLTL', '67.91 L'],
-          ['Oda Bas', '31.2/24.4 Hz'],
+          ['Üst Kutu', '12.97 L'],
+          ['U-MLTL', '65.19 L'],
+          ['Oda Bas', '31.5/25.0 Hz'],
           ['Bütçe', '27.4–33.2k TL']
         ],
         summaryLabel: 'S3 Alt 3B Özet (Ayna Çift)',
         summaryChips: [
           ['Sürücüler', '2× SB16 + 2× SB20'],
-          ['3D Oda std', '1.77 dB'],
+          ['3D Oda std', '1.73 dB'],
           ['XO-B4★', '4.26 Ω (HK 3390)'],
           ['CNC Plaka', '2× 1250×2500'],
-          ['Toplam Parça', '26 (%65.1 BBox)'],
-          ['Kütle / Adet', '27.60 kg']
+          ['Toplam Parça', '26 (%64.9 BBox)'],
+          ['Kütle / Adet', '27.50 kg']
         ],
         presetLabels: {
           cutaway: 'Sağ Yan Açık',
           center_x: 'Kesit X=0',
-          plan_z: 'Plan Z=1128',
+          plan_z: 'Plan Z=1096',
           upper_cut: 'Üst Oda & Dönüş',
           lower_cut: 'Alt Port & XO',
           detailCam: 'Yan SB20'
         },
-        earZ: 1128,
-        earLabel: 'SB16 Ekseni Barı (Z = 1128 mm)',
-        earText: 'Ortak SB16FRPC25-7 Ekseni · Z = 1128 mm',
+        earZ: 1096,
+        earLabel: 'SB16 Ekseni Barı (Z = 1096 mm)',
+        earText: 'Ortak SB16FRPC25-7 Ekseni · Z = 1096 mm (36 mm üst pay)',
         flowText: 'Çift Konik U-MLTL: SOL (X=-210) & SAĞ (X=+210)',
         explodeNote: 'U-bölme duvarları merkezde sabit kalır',
-        coordNote: 'CAD Z-UP mm (PAIR: X=-324..+324, Y=-3..436, Z=0..1220). Dışa bakan SB20 sürücüler X=-321.6 / +321.6 mm.',
-        defaultClip: { x: 0, y: 212, z: 1128 },
+        coordNote: 'CAD Z-UP mm (PAIR: X=-324..+324, Y=-3..436, Z=0..1220). Dışa bakan SB20 sürücüler X=-321.6 / +321.6 mm, Z=553 mm.',
+        defaultClip: { x: 0, y: 212, z: 1096 },
         arrows: [
-          { s: [-210, 286, 595], e: [-210, 286, 945], c: 0x38bdf8 },
-          { s: [-210, 286, 971], e: [-210, 82, 971], c: 0x7dd3fc },
-          { s: [-210, 82, 940], e: [-210, 82, 92], c: 0x34d399 },
+          { s: [-210, 286, 570], e: [-210, 286, 905], c: 0x38bdf8 },
+          { s: [-210, 286, 931], e: [-210, 82, 931], c: 0x7dd3fc },
+          { s: [-210, 82, 900], e: [-210, 82, 92], c: 0x34d399 },
           { s: [-210, 118, 36], e: [-210, -52, 36], c: 0x34d399 },
-          { s: [210, 286, 595], e: [210, 286, 945], c: 0x38bdf8 },
-          { s: [210, 286, 971], e: [210, 82, 971], c: 0x7dd3fc },
-          { s: [210, 82, 940], e: [210, 82, 92], c: 0x34d399 },
+          { s: [210, 286, 570], e: [210, 286, 905], c: 0x38bdf8 },
+          { s: [210, 286, 931], e: [210, 82, 931], c: 0x7dd3fc },
+          { s: [210, 82, 900], e: [210, 82, 92], c: 0x34d399 },
           { s: [210, 118, 36], e: [210, -52, 36], c: 0x34d399 }
         ],
         hideOnCutaway: (n) => n.startsWith('SAG_P1_SIDE_OUTER'),
@@ -1743,15 +1747,15 @@
       {
         src: 'assets/renders/render_s3_03_alt3b_assembly_and_section.png',
         badge: 'PAFTA S3-03',
-        title: 'Salon S3 Alt 3B — Ayna Çift, Dış Yan & Konik U-MLTL Kesit',
-        desc: 'SOL/SAĞ dışa bakan SB20, düz 90° ön yüz (+3.5 mm SB16 üst dudak), 10.12 L kapalı oda, 67.91 L konik U-MLTL ve 27.60 kg/kabin.',
+        title: 'Salon S3 Alt 3B — Ayna Çift, Dış Yan & Konik U-MLTL Kesit (Rev 2)',
+        desc: 'SOL/SAĞ dışa bakan SB20 (Z=553), düz 90° ön yüz (36 mm üst pay / +35.5 mm dudak), 12.97 L kapalı oda, 65.19 L konik U-MLTL ve 27.50 kg/kabin.',
         wide: true
       },
       {
         src: 'assets/renders/render_s3_04_alt3b_cnc_nesting_2sheets.png',
         badge: 'CNC S3-04',
-        title: '2 Plaka CNC Yerleşimi — Çift Kabin (26 Parça)',
-        desc: '1250×2500 mm 18 mm huş; S1 10 parça (%80.7, 16 mm boşluk), S2 16 parça (%49.5, 20 mm boşluk, ~0.68 m² spare).',
+        title: '2 Plaka CNC Yerleşimi — Çift Kabin (26 Parça · Rev 2)',
+        desc: '1250×2500 mm 18 mm huş; S1 10 parça (%80.2, 16 mm boşluk), S2 16 parça (%49.5, 20 mm boşluk, ~0.68 m² spare).',
         wide: true
       }
     ];
@@ -1781,13 +1785,13 @@
     const ALL_RENDERS = [...RENDERS_S3, ...RENDERS_ATWIN];
 
     const DOWNLOADS_S3 = [
-      { name: 'Çift Kabin COLLADA (SOL + SAĞ)', file: 'S3_Alt3B_18mmBirch_PAIR.dae', fmt: 'dae', size: '2.16 MB' },
+      { name: 'Çift Kabin COLLADA (SOL + SAĞ)', file: 'S3_Alt3B_18mmBirch_PAIR.dae', fmt: 'dae', size: '2.17 MB' },
       { name: 'Tek Kabin COLLADA (SOL)', file: 'S3_Alt3B_18mmBirch_LEFT.dae', fmt: 'dae', size: '1.07 MB' },
-      { name: 'Tek Kabin Mesh (SOL · STL)', file: 'S3_Alt3B_18mmBirch_LEFT.stl', fmt: 'stl', size: '822.2 KB' },
-      { name: 'Tek Kabin Mesh (SAĞ · STL)', file: 'S3_Alt3B_18mmBirch_RIGHT.stl', fmt: 'stl', size: '822.2 KB' },
-      { name: 'Mimari Görünüşler & Kesit (DXF)', file: 'S3_Alt3B_Architectural_Views.dxf', fmt: 'dxf', size: '66.2 KB' },
+      { name: 'Tek Kabin Mesh (SOL · STL)', file: 'S3_Alt3B_18mmBirch_LEFT.stl', fmt: 'stl', size: '824.5 KB' },
+      { name: 'Tek Kabin Mesh (SAĞ · STL)', file: 'S3_Alt3B_18mmBirch_RIGHT.stl', fmt: 'stl', size: '824.5 KB' },
+      { name: 'Mimari Görünüşler & Kesit (DXF)', file: 'S3_Alt3B_Architectural_Views.dxf', fmt: 'dxf', size: '68.2 KB' },
       { name: '2 Plaka CNC Nesting — Çift (DXF)', file: 'S3_Alt3B_CNC_Nesting_Pair_2Sheets.dxf', fmt: 'dxf', size: '84.4 KB' },
-      { name: 'S3 Alt 3B Master Spec (JSON)', file: 's3_alt3b_master.json', fmt: 'json', size: '20.2 KB' }
+      { name: 'S3 Alt 3B Master Spec (JSON · Rev 2)', file: 's3_alt3b_master.json', fmt: 'json', size: '20.5 KB' }
     ];
 
     const DOWNLOADS_ATWIN = [
@@ -1864,71 +1868,262 @@
     document.getElementById('lb-next').addEventListener('click', () => showLightboxImage(lbIndex + 1));
     lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
 
-    /* ── Procedural Baltic Birch PBR Textures ── */
-    function makeBirchTexture(baseHex, grainHex, warmShift) {
-      const c = document.createElement('canvas');
-      c.width = 512;
-      c.height = 512;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = baseHex;
-      ctx.fillRect(0, 0, 512, 512);
-      for (let i = 0; i < 240; i++) {
-        const y = (i / 240) * 512 + (Math.sin(i * 1.7) * 2.5);
-        const h = 0.8 + ((i * 37) % 10) * 0.22;
-        const alpha = 0.03 + ((i * 19) % 10) * 0.008;
-        ctx.fillStyle = grainHex;
-        ctx.globalAlpha = alpha;
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        for (let x = 0; x <= 512; x += 64) {
-          ctx.lineTo(x, y + Math.sin(x * 0.012 + i * 0.31) * (3 + warmShift));
-        }
-        ctx.lineTo(512, y + h);
-        ctx.lineTo(0, y + h);
-        ctx.closePath();
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-      const tex = new THREE.CanvasTexture(c);
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.repeat.set(1.5, 1.5);
-      return tex;
+    /* ── Photorealistic Offline Procedural Baltic Birch PBR (1024 Face + 512 13-Ply Edge) ── */
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
     }
 
-    const birchFaceTex = makeBirchTexture('#d8b88a', '#9c7344', 3.0);
-    const birchInternalTex = makeBirchTexture('#c99d66', '#83592c', 2.2);
-    const birchReflectorTex = makeBirchTexture('#dfa962', '#8f5e24', 1.8);
-    const birchPlinthTex = makeBirchTexture('#b48856', '#6b4924', 2.5);
+    function makeBirchFacePBR(tone = 'face', maxAniso = 8) {
+      const W = 1024, H = 1024;
+      const rand = mulberry32(tone === 'internal' ? 2027 : (tone === 'plinth' ? 3041 : 1013));
 
-    /* ── Creased Normals Builder (sharp 90° edges, smooth cones/feet) ── */
-    function computeCreasedNormals(geometry, creaseAngleRad = 0.58) {
-      const nonIndexed = geometry.index ? geometry.toNonIndexed() : geometry;
-      const posAttr = nonIndexed.attributes.position;
+      const albC = document.createElement('canvas'); albC.width = W; albC.height = H;
+      const bmpC = document.createElement('canvas'); bmpC.width = W; bmpC.height = H;
+      const rghC = document.createElement('canvas'); rghC.width = W; rghC.height = H;
+      const aCtx = albC.getContext('2d');
+      const bCtx = bmpC.getContext('2d');
+      const rCtx = rghC.getContext('2d');
+
+      // Base warm-pale Nordic Baltic birch tone
+      const grad = aCtx.createLinearGradient(0, 0, W, 0);
+      if (tone === 'plinth') {
+        grad.addColorStop(0.0, '#c7a477'); grad.addColorStop(0.35, '#b89162');
+        grad.addColorStop(0.7, '#c29c6e'); grad.addColorStop(1.0, '#c7a477');
+      } else if (tone === 'internal') {
+        grad.addColorStop(0.0, '#d8bc90'); grad.addColorStop(0.45, '#cca977');
+        grad.addColorStop(0.8, '#d4b486'); grad.addColorStop(1.0, '#d8bc90');
+      } else {
+        grad.addColorStop(0.0, '#e3cca6'); grad.addColorStop(0.32, '#d8ba8c');
+        grad.addColorStop(0.65, '#cca674'); grad.addColorStop(1.0, '#e3cca6');
+      }
+      aCtx.fillStyle = grad;
+      aCtx.fillRect(0, 0, W, H);
+      bCtx.fillStyle = 'rgb(128,128,128)';
+      bCtx.fillRect(0, 0, W, H);
+      // Satin-oiled wood roughness base (~0.50 -> 128)
+      rCtx.fillStyle = 'rgb(128,128,128)';
+      rCtx.fillRect(0, 0, W, H);
+
+      // Soft rotary-cut cathedral waves (vertical birch grain)
+      const bandCount = 96;
+      for (let i = 0; i < bandCount; i++) {
+        const bx = (i / bandCount) * W;
+        const bw = 6 + rand() * 20;
+        const dark = rand() > 0.45;
+        const alpha = 0.025 + rand() * 0.045;
+        const freq = 0.004 + rand() * 0.006;
+        const amp = 4 + rand() * 14;
+        const ph = rand() * Math.PI * 2;
+
+        aCtx.fillStyle = dark ? '#9a7144' : '#f1dfc0';
+        aCtx.globalAlpha = alpha;
+        bCtx.fillStyle = dark ? 'rgb(104,104,104)' : 'rgb(148,148,148)';
+        bCtx.globalAlpha = alpha * 1.4;
+        rCtx.fillStyle = dark ? 'rgb(154,154,154)' : 'rgb(110,110,110)';
+        rCtx.globalAlpha = alpha * 1.8;
+
+        aCtx.beginPath(); bCtx.beginPath(); rCtx.beginPath();
+        for (let y = 0; y <= H; y += 32) {
+          const dx = Math.sin(y * freq + ph) * amp;
+          if (y === 0) { aCtx.moveTo(bx + dx, y); bCtx.moveTo(bx + dx, y); rCtx.moveTo(bx + dx, y); }
+          else { aCtx.lineTo(bx + dx, y); bCtx.lineTo(bx + dx, y); rCtx.lineTo(bx + dx, y); }
+        }
+        for (let y = H; y >= 0; y -= 32) {
+          const dx = Math.sin(y * freq + ph) * amp + bw;
+          aCtx.lineTo(bx + dx, y); bCtx.lineTo(bx + dx, y); rCtx.lineTo(bx + dx, y);
+        }
+        aCtx.closePath(); aCtx.fill();
+        bCtx.closePath(); bCtx.fill();
+        rCtx.closePath(); rCtx.fill();
+      }
+
+      // Delicate vertical hairline wood fibers
+      for (let i = 0; i < 1100; i++) {
+        const x = rand() * W;
+        const y0 = rand() * H;
+        const len = 80 + rand() * 340;
+        const w = 0.6 + rand() * 1.3;
+        const isDark = rand() > 0.35;
+        const a = 0.03 + rand() * 0.075;
+        aCtx.strokeStyle = isDark ? '#7d5932' : '#f4e6cc';
+        aCtx.lineWidth = w;
+        aCtx.globalAlpha = a;
+        aCtx.beginPath();
+        aCtx.moveTo(x, y0);
+        aCtx.quadraticCurveTo(x + (rand() - 0.5) * 6, y0 + len * 0.5, x + (rand() - 0.5) * 4, y0 + len);
+        aCtx.stroke();
+
+        bCtx.strokeStyle = isDark ? 'rgb(96,96,96)' : 'rgb(156,156,156)';
+        bCtx.lineWidth = w;
+        bCtx.globalAlpha = a * 1.3;
+        bCtx.beginPath();
+        bCtx.moveTo(x, y0);
+        bCtx.lineTo(x + (rand() - 0.5) * 4, y0 + len);
+        bCtx.stroke();
+
+        rCtx.strokeStyle = isDark ? 'rgb(158,158,158)' : 'rgb(107,107,107)';
+        rCtx.lineWidth = w;
+        rCtx.globalAlpha = a * 1.6;
+        rCtx.beginPath();
+        rCtx.moveTo(x, y0);
+        rCtx.lineTo(x + (rand() - 0.5) * 4, y0 + len);
+        rCtx.stroke();
+      }
+
+      // Characteristic fine Baltic birch medullary flecks
+      for (let i = 0; i < 240; i++) {
+        const fx = rand() * W;
+        const fy = rand() * H;
+        const fw = 1.2 + rand() * 2.2;
+        const fh = 8 + rand() * 22;
+        aCtx.fillStyle = rand() > 0.25 ? '#9c7448' : '#73512f';
+        aCtx.globalAlpha = 0.09 + rand() * 0.09;
+        aCtx.fillRect(fx, fy, fw, fh);
+        rCtx.fillStyle = 'rgb(156,156,156)';
+        rCtx.globalAlpha = 0.25;
+        rCtx.fillRect(fx, fy, fw, fh);
+      }
+
+      aCtx.globalAlpha = bCtx.globalAlpha = rCtx.globalAlpha = 1;
+
+      const map = new THREE.CanvasTexture(albC);
+      map.colorSpace = THREE.SRGBColorSpace;
+      map.wrapS = map.wrapT = THREE.RepeatWrapping;
+      map.anisotropy = maxAniso;
+
+      const bumpMap = new THREE.CanvasTexture(bmpC);
+      bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
+      bumpMap.anisotropy = maxAniso;
+
+      const roughnessMap = new THREE.CanvasTexture(rghC);
+      roughnessMap.wrapS = roughnessMap.wrapT = THREE.RepeatWrapping;
+      roughnessMap.anisotropy = maxAniso;
+
+      return { map, bumpMap, roughnessMap };
+    }
+
+    function makeBirchEdge13PlyPBR(maxAniso = 8) {
+      const W = 512, H = 512;
+      const rand = mulberry32(7717);
+      const albC = document.createElement('canvas'); albC.width = W; albC.height = H;
+      const bmpC = document.createElement('canvas'); bmpC.width = W; bmpC.height = H;
+      const aCtx = albC.getContext('2d');
+      const bCtx = bmpC.getContext('2d');
+
+      const PLIES = 13;
+      const plyH = H / PLIES;
+
+      for (let p = 0; p < PLIES; p++) {
+        const y0 = p * plyH;
+        const isPale = (p % 2 === 0);
+        const col = isPale
+          ? (rand() > 0.5 ? '#e7d2ad' : '#dec498')
+          : (rand() > 0.5 ? '#c49b6a' : '#b78d5b');
+        aCtx.fillStyle = col;
+        aCtx.fillRect(0, y0, W, plyH + 0.5);
+
+        bCtx.fillStyle = isPale ? 'rgb(142,142,142)' : 'rgb(112,112,112)';
+        bCtx.fillRect(0, y0, W, plyH + 0.5);
+
+        // Fine end-grain variation within each birch ply
+        for (let s = 0; s < 36; s++) {
+          const sx = rand() * W;
+          const sw = 6 + rand() * 28;
+          const sy = y0 + 2 + rand() * (plyH - 4);
+          aCtx.fillStyle = isPale ? '#cfa97a' : '#8f693e';
+          aCtx.globalAlpha = 0.08 + rand() * 0.14;
+          aCtx.fillRect(sx, sy, sw, 1.5 + rand() * 2.2);
+          bCtx.fillStyle = 'rgb(98,98,98)';
+          bCtx.globalAlpha = 0.22;
+          bCtx.fillRect(sx, sy, sw, 1.5);
+        }
+        aCtx.globalAlpha = 1;
+        bCtx.globalAlpha = 1;
+
+        // Crisp dark phenolic glue seam between plies
+        if (p > 0) {
+          aCtx.fillStyle = '#684726';
+          aCtx.globalAlpha = 0.88;
+          aCtx.fillRect(0, y0 - 1.2, W, 2.4);
+          aCtx.globalAlpha = 1;
+
+          bCtx.fillStyle = 'rgb(70,70,70)';
+          bCtx.fillRect(0, y0 - 1.2, W, 2.4);
+        }
+      }
+
+      const map = new THREE.CanvasTexture(albC);
+      map.colorSpace = THREE.SRGBColorSpace;
+      map.wrapS = THREE.RepeatWrapping;
+      map.wrapT = THREE.ClampToEdgeWrapping;
+      map.anisotropy = maxAniso;
+
+      const bumpMap = new THREE.CanvasTexture(bmpC);
+      bumpMap.wrapS = THREE.RepeatWrapping;
+      bumpMap.wrapT = THREE.ClampToEdgeWrapping;
+      bumpMap.anisotropy = maxAniso;
+
+      return { map, bumpMap };
+    }
+
+    function makeSimpleBirchColor(baseHex, grainHex) {
+      const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = baseHex; ctx.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 80; i++) {
+        ctx.fillStyle = grainHex;
+        ctx.globalAlpha = 0.04;
+        ctx.fillRect((i / 80) * 256, 0, 1.5, 256);
+      }
+      ctx.globalAlpha = 1;
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      return t;
+    }
+
+    // Textures initialized right after renderer creation so maxAnisotropy is known
+    let birchFacePBR, birchInternalPBR, birchPlinthPBR, birchEdge13PBR;
+    let simpleBirchFaceTex, simpleBirchInternalTex, simpleBirchPlinthTex;
+
+    /* ── Panel Geometry Builder: Optional 2-Group Face vs 13-Ply Edge Split + Creased Normals ── */
+    function buildPanelGeometry(geometry, splitBirchEdge = false, creaseAngleRad = 0.58) {
+      const nonIdx = geometry.index ? geometry.toNonIndexed() : geometry.clone();
+      const posAttr = nonIdx.attributes.position;
       const count = posAttr.count;
       const triCount = Math.floor(count / 3);
       const cosLimit = Math.cos(creaseAngleRad);
 
       const faceNormals = new Float32Array(triCount * 3);
-      const vA = new THREE.Vector3();
-      const vB = new THREE.Vector3();
-      const vC = new THREE.Vector3();
-      const cb = new THREE.Vector3();
-      const ab = new THREE.Vector3();
+      const vA = new THREE.Vector3(), vB = new THREE.Vector3(), vC = new THREE.Vector3();
+      const cb = new THREE.Vector3(), ab = new THREE.Vector3();
+
+      let minX = Infinity, minY = Infinity, minZ = Infinity;
+      let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+      for (let i = 0; i < count; i++) {
+        const px = posAttr.getX(i), py = posAttr.getY(i), pz = posAttr.getZ(i);
+        if (px < minX) minX = px; if (px > maxX) maxX = px;
+        if (py < minY) minY = py; if (py > maxY) maxY = py;
+        if (pz < minZ) minZ = pz; if (pz > maxZ) maxZ = pz;
+      }
 
       for (let t = 0; t < triCount; t++) {
         const i = t * 3;
         vA.fromBufferAttribute(posAttr, i);
         vB.fromBufferAttribute(posAttr, i + 1);
         vC.fromBufferAttribute(posAttr, i + 2);
-        cb.subVectors(vC, vB);
-        ab.subVectors(vA, vB);
+        cb.subVectors(vC, vB); ab.subVectors(vA, vB);
         cb.cross(ab).normalize();
-        faceNormals[i] = cb.x;
-        faceNormals[i + 1] = cb.y;
-        faceNormals[i + 2] = cb.z;
+        faceNormals[i] = cb.x; faceNormals[i + 1] = cb.y; faceNormals[i + 2] = cb.z;
       }
 
+      // Compute vertex-position hash for smooth creased normals
       const buckets = new Map();
       const keys = new Array(count);
       for (let i = 0; i < count; i++) {
@@ -1939,50 +2134,105 @@
         list.push(Math.floor(i / 3));
       }
 
-      const normals = new Float32Array(count * 3);
+      const rawNormals = new Float32Array(count * 3);
       for (let i = 0; i < count; i++) {
         const tSelf = Math.floor(i / 3);
-        const nx0 = faceNormals[tSelf * 3];
-        const ny0 = faceNormals[tSelf * 3 + 1];
-        const nz0 = faceNormals[tSelf * 3 + 2];
+        const nx0 = faceNormals[tSelf * 3], ny0 = faceNormals[tSelf * 3 + 1], nz0 = faceNormals[tSelf * 3 + 2];
         let sx = 0, sy = 0, sz = 0;
         const adj = buckets.get(keys[i]);
         for (let j = 0; j < adj.length; j++) {
           const tAdj = adj[j];
-          const nx = faceNormals[tAdj * 3];
-          const ny = faceNormals[tAdj * 3 + 1];
-          const nz = faceNormals[tAdj * 3 + 2];
-          if (nx * nx0 + ny * ny0 + nz * nz0 >= cosLimit) {
-            sx += nx; sy += ny; sz += nz;
-          }
+          const nx = faceNormals[tAdj * 3], ny = faceNormals[tAdj * 3 + 1], nz = faceNormals[tAdj * 3 + 2];
+          if (nx * nx0 + ny * ny0 + nz * nz0 >= cosLimit) { sx += nx; sy += ny; sz += nz; }
         }
         const len = Math.hypot(sx, sy, sz) || 1;
-        normals[i * 3] = sx / len;
-        normals[i * 3 + 1] = sy / len;
-        normals[i * 3 + 2] = sz / len;
+        rawNormals[i * 3] = sx / len; rawNormals[i * 3 + 1] = sy / len; rawNormals[i * 3 + 2] = sz / len;
       }
 
-      nonIndexed.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
-      if (nonIndexed.attributes.color) nonIndexed.deleteAttribute('color');
-      if (!nonIndexed.attributes.uv) {
+      // Detect thin 18 mm axis for 2-material-group birch face/edge split
+      const dims = [maxX - minX, maxY - minY, maxZ - minZ];
+      const mins = [minX, minY, minZ];
+      let thinAxis = 0;
+      if (dims[1] < dims[thinAxis]) thinAxis = 1;
+      if (dims[2] < dims[thinAxis]) thinAxis = 2;
+      const canSplit = splitBirchEdge && dims[thinAxis] >= 6 && dims[thinAxis] <= 28;
+
+      if (!canSplit) {
+        nonIdx.setAttribute('normal', new THREE.BufferAttribute(rawNormals, 3));
+        if (nonIdx.attributes.color) nonIdx.deleteAttribute('color');
         const uvs = new Float32Array(count * 2);
         for (let i = 0; i < count; i++) {
-          const ax = Math.abs(normals[i * 3]);
-          const ay = Math.abs(normals[i * 3 + 1]);
-          const az = Math.abs(normals[i * 3 + 2]);
-          const px = posAttr.getX(i);
-          const py = posAttr.getY(i);
-          const pz = posAttr.getZ(i);
-          let u, v;
-          if (ax >= ay && ax >= az) { u = py / 450; v = pz / 900; }
-          else if (ay >= ax && ay >= az) { u = px / 300; v = pz / 900; }
-          else { u = px / 300; v = py / 450; }
-          uvs[i * 2] = u;
-          uvs[i * 2 + 1] = v;
+          const ax = Math.abs(rawNormals[i * 3]), ay = Math.abs(rawNormals[i * 3 + 1]), az = Math.abs(rawNormals[i * 3 + 2]);
+          const px = posAttr.getX(i), py = posAttr.getY(i), pz = posAttr.getZ(i);
+          if (ax >= ay && ax >= az) { uvs[i * 2] = py / 460; uvs[i * 2 + 1] = pz / 950; }
+          else if (ay >= ax && ay >= az) { uvs[i * 2] = px / 460; uvs[i * 2 + 1] = pz / 950; }
+          else { uvs[i * 2] = px / 460; uvs[i * 2 + 1] = py / 460; }
         }
-        nonIndexed.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+        nonIdx.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+        return { geo: nonIdx, isSplit: false };
       }
-      return nonIndexed;
+
+      // Partition triangles: Group 0 = broad veneer faces, Group 1 = 18 mm cut edges / rabbets / cutouts
+      const faceTris = [];
+      const edgeTris = [];
+      for (let t = 0; t < triCount; t++) {
+        const fnThin = Math.abs(faceNormals[t * 3 + thinAxis]);
+        if (fnThin > 0.72) faceTris.push(t);
+        else edgeTris.push(t);
+      }
+
+      const orderedPos = new Float32Array(count * 3);
+      const orderedNrm = new Float32Array(count * 3);
+      const orderedUv = new Float32Array(count * 2);
+      const tMin = mins[thinAxis];
+      const tSpan = Math.max(dims[thinAxis], 1);
+
+      let outVert = 0;
+      const writeTri = (t, isEdge) => {
+        for (let k = 0; k < 3; k++) {
+          const srcV = t * 3 + k;
+          const px = posAttr.getX(srcV), py = posAttr.getY(srcV), pz = posAttr.getZ(srcV);
+          const coords = [px, py, pz];
+          orderedPos[outVert * 3] = px;
+          orderedPos[outVert * 3 + 1] = py;
+          orderedPos[outVert * 3 + 2] = pz;
+          orderedNrm[outVert * 3] = rawNormals[srcV * 3];
+          orderedNrm[outVert * 3 + 1] = rawNormals[srcV * 3 + 1];
+          orderedNrm[outVert * 3 + 2] = rawNormals[srcV * 3 + 2];
+
+          let u, v;
+          if (!isEdge) {
+            // Broad veneer face: vertical grain aligned along Z whenever panel stands vertically
+            if (thinAxis === 0) { u = py / 460; v = pz / 920; }      // Side panels (X thin)
+            else if (thinAxis === 1) { u = px / 460; v = pz / 920; } // Front/Rear/Divider (Y thin)
+            else { u = px / 460; v = py / 460; }                     // Top/Bot/Shelf/Plinth (Z thin)
+          } else {
+            // 13-ply laminated edge: V runs EXACTLY across the 18 mm thickness (0..1)
+            v = Math.max(0, Math.min(1, (coords[thinAxis] - tMin) / tSpan));
+            const fn = [Math.abs(faceNormals[t * 3]), Math.abs(faceNormals[t * 3 + 1]), Math.abs(faceNormals[t * 3 + 2])];
+            if (thinAxis === 0) u = (fn[1] >= fn[2] ? pz : py) / 260;
+            else if (thinAxis === 1) u = (fn[0] >= fn[2] ? pz : px) / 260;
+            else u = (fn[0] >= fn[1] ? py : px) / 260;
+          }
+          orderedUv[outVert * 2] = u;
+          orderedUv[outVert * 2 + 1] = v;
+          outVert++;
+        }
+      };
+
+      faceTris.forEach((t) => writeTri(t, false));
+      edgeTris.forEach((t) => writeTri(t, true));
+
+      const outGeo = new THREE.BufferGeometry();
+      outGeo.setAttribute('position', new THREE.BufferAttribute(orderedPos, 3));
+      outGeo.setAttribute('normal', new THREE.BufferAttribute(orderedNrm, 3));
+      outGeo.setAttribute('uv', new THREE.BufferAttribute(orderedUv, 2));
+      outGeo.clearGroups();
+      if (faceTris.length > 0) outGeo.addGroup(0, faceTris.length * 3, 0);
+      if (edgeTris.length > 0) outGeo.addGroup(faceTris.length * 3, edgeTris.length * 3, 1);
+      nonIdx.dispose();
+
+      return { geo: outGeo, isSplit: true };
     }
 
     /* ── Unified Material Palette (S3 Alt 3B SOL/SAG + A-Twin MLTL) ── */
@@ -1990,17 +2240,8 @@
       return nodeName.replace(/^(SOL|SAG)_/, '');
     }
 
-    function createMaterialForNode(nodeName, clipPlanes, isOuterFn) {
+    function classifyBirchTone(nodeName) {
       const n = stripPairPrefix(nodeName);
-      const isOuterWall = isOuterFn(nodeName);
-      let mat;
-
-      const baseOpts = {
-        side: THREE.DoubleSide,
-        clipShadows: true,
-        clippingPlanes: clipPlanes
-      };
-
       if (
         n.startsWith('Left_Side_Panel') || n.startsWith('Right_Side_Panel') ||
         n.startsWith('Front_Baffle_Flat90') || n.startsWith('Rear_Panel') ||
@@ -2009,49 +2250,103 @@
         n.startsWith('P3_FRONT_Flat90') || n.startsWith('P4_REAR') ||
         n.startsWith('P5_TOP') || n.startsWith('P6_BOT') ||
         n.includes('P11_XO_HATCH')
-      ) {
-        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xffffff, map: birchFaceTex, roughness: 0.62, metalness: 0.02 });
-      } else if (n.startsWith('Plinth_Layer_')) {
-        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xe8d0ad, map: birchPlinthTex, roughness: 0.52, metalness: 0.04 });
-      } else if (
+      ) return { tone: 'face', splitEdge: true };
+      if (n.startsWith('Plinth_Layer_')) return { tone: 'plinth', splitEdge: true };
+      if (
         n.startsWith('Labyrinth_Center_Wall') || n.startsWith('Port_Roof_Floor') ||
-        n.startsWith('P7_CHAMBER_FLOOR') || n.startsWith('P8_UDIV') || n.startsWith('P9_PORT_SHELF')
-      ) {
-        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xf4dcba, map: birchInternalTex, roughness: 0.64, metalness: 0.02 });
-      } else if (n.startsWith('Reflector_')) {
-        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xf7cfa0, map: birchReflectorTex, roughness: 0.56, metalness: 0.03 });
-      } else if (n.startsWith('Brace_') || n.startsWith('P10_BRACE_R1') || n.startsWith('P12_HATCH_RING') || n.startsWith('P13_TIE_RIB_L2')) {
-        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xeed8b8, map: birchInternalTex, roughness: 0.72, metalness: 0.01 });
-      } else if (n.includes('Brass') || n.includes('Feet_Brass')) {
-        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xd4a644, roughness: 0.28, metalness: 0.88 });
+        n.startsWith('P7_CHAMBER_FLOOR') || n.startsWith('P8_UDIV') || n.startsWith('P9_PORT_SHELF') ||
+        n.startsWith('Brace_') || n.startsWith('P10_BRACE_R1') ||
+        n.startsWith('P12_HATCH_RING') || n.startsWith('P13_TIE_RIB_L2')
+      ) return { tone: 'internal', splitEdge: true };
+      if (n.startsWith('Reflector_')) return { tone: 'internal', splitEdge: false };
+      return null;
+    }
+
+    function createMaterialsForNode(nodeName, clipPlanes, isOuterFn) {
+      const n = stripPairPrefix(nodeName);
+      const isOuterWall = isOuterFn(nodeName);
+      const birchInfo = classifyBirchTone(nodeName);
+
+      const baseOpts = {
+        side: THREE.DoubleSide,
+        clipShadows: true,
+        clippingPlanes: clipPlanes
+      };
+
+      if (birchInfo) {
+        const pbr = birchInfo.tone === 'plinth' ? birchPlinthPBR : (birchInfo.tone === 'internal' ? birchInternalPBR : birchFacePBR);
+        const simpleTex = birchInfo.tone === 'plinth' ? simpleBirchPlinthTex : (birchInfo.tone === 'internal' ? simpleBirchInternalTex : simpleBirchFaceTex);
+
+        const faceMat = new THREE.MeshStandardMaterial({
+          ...baseOpts,
+          color: 0xffffff,
+          map: pbr.map,
+          bumpMap: pbr.bumpMap,
+          bumpScale: 0.0022,
+          roughnessMap: pbr.roughnessMap,
+          roughness: 1.0,
+          metalness: 0.02
+        });
+        faceMat.userData = { isOuterWall, nodeName };
+
+        const edgeMat = new THREE.MeshStandardMaterial({
+          ...baseOpts,
+          color: 0xffffff,
+          map: birchEdge13PBR.map,
+          bumpMap: birchEdge13PBR.bumpMap,
+          bumpScale: 0.0030,
+          roughness: 0.68,
+          metalness: 0.02
+        });
+        edgeMat.userData = { isOuterWall, nodeName };
+
+        const simpleMat = new THREE.MeshStandardMaterial({
+          ...baseOpts,
+          color: birchInfo.tone === 'plinth' ? 0xd9bf96 : (birchInfo.tone === 'internal' ? 0xe6cda6 : 0xf0dbb7),
+          map: simpleTex,
+          roughness: 0.60,
+          metalness: 0.02
+        });
+        simpleMat.userData = { isOuterWall, nodeName };
+
+        return {
+          isBirch: true,
+          splitEdge: birchInfo.splitEdge,
+          pbrMats: birchInfo.splitEdge ? [faceMat, edgeMat] : faceMat,
+          simpleMat,
+          allMats: birchInfo.splitEdge ? [faceMat, edgeMat, simpleMat] : [faceMat, simpleMat]
+        };
+      }
+
+      let mat;
+      if (n.includes('Brass') || n.includes('Feet_Brass')) {
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xd9ab48, roughness: 0.25, metalness: 0.90 });
       } else if (n.includes('Copper')) {
-        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xd26a36, roughness: 0.28, metalness: 0.88 });
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xd46c37, roughness: 0.26, metalness: 0.90 });
       } else if (n.includes('IronCore')) {
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x525a66, roughness: 0.42, metalness: 0.86 });
       } else if (n.includes('Caps_100uF_47uF')) {
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x265694, roughness: 0.44, metalness: 0.14 });
       } else if (n.includes('Res_22Ohm_20W')) {
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xe5e7eb, roughness: 0.78, metalness: 0.04 });
-      } else if (n.includes('Res_Standoffs')) {
-        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xc2c8d2, roughness: 0.34, metalness: 0.88 });
-      } else if (n.includes('M4_Bolts') || n.includes('Terminals')) {
+      } else if (n.includes('Res_Standoffs') || n.includes('M4_Bolts') || n.includes('Terminals')) {
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xc2c8d2, roughness: 0.30, metalness: 0.90 });
       } else if (n.includes('SteelPlates')) {
-        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x3b414c, roughness: 0.38, metalness: 0.82 });
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x3b414c, roughness: 0.36, metalness: 0.84 });
       } else if (n.includes('Magnet')) {
-        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x262930, roughness: 0.58, metalness: 0.35 });
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x23262d, roughness: 0.62, metalness: 0.32 });
       } else if (n.includes('PhasePlug')) {
-        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x2e323c, roughness: 0.30, metalness: 0.65 });
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x282c34, roughness: 0.28, metalness: 0.68 });
       } else if (n.includes('DustCap')) {
-        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x24262b, roughness: 0.82, metalness: 0.04 });
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x202227, roughness: 0.88, metalness: 0.03 });
       } else if (n.includes('Surround') || n.includes('Rubber') || n.includes('Binding_Post_Black') || n.includes('BindingPost_Black')) {
-        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x181a1f, roughness: 0.86, metalness: 0.04 });
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x16181c, roughness: 0.84, metalness: 0.03 });
       } else if (n.includes('Whizzer')) {
-        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x56514b, roughness: 0.88, metalness: 0.02 });
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x4f4a44, roughness: 0.92, metalness: 0.01 });
       } else if (n.includes('Cone')) {
-        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x3d3a36, roughness: 0.86, metalness: 0.04 });
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x36332f, roughness: 0.90, metalness: 0.02 });
       } else if (n.includes('Flange_Basket') || n.includes('Terminal_Cup_Plate')) {
-        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x1f2228, roughness: 0.44, metalness: 0.58 });
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x1c1f24, roughness: 0.42, metalness: 0.62 });
       } else if (n.includes('Binding_Post_Red') || n.includes('BindingPost_Red')) {
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xc22a2d, roughness: 0.40, metalness: 0.12 });
       } else if (n.includes('Crossover_PCB')) {
@@ -2061,9 +2356,8 @@
       } else {
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x9aa2b0, roughness: 0.55, metalness: 0.15 });
       }
-
       mat.userData = { isOuterWall, nodeName };
-      return mat;
+      return { isBirch: false, splitEdge: false, pbrMats: mat, simpleMat: mat, allMats: [mat] };
     }
 
     /* ── Exploded View Assembly Offsets (GLB Z-UP mm coordinates) ── */
@@ -2117,11 +2411,21 @@
     renderer.setSize(container.clientWidth || window.innerWidth, container.clientHeight || window.innerHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.08;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.localClippingEnabled = true;
     container.appendChild(renderer.domElement);
+
+    // Initialize high-res procedural Baltic birch textures with maximum GPU anisotropy
+    const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy() || 4, 16);
+    birchFacePBR = makeBirchFacePBR('face', maxAniso);
+    birchInternalPBR = makeBirchFacePBR('internal', maxAniso);
+    birchPlinthPBR = makeBirchFacePBR('plinth', maxAniso);
+    birchEdge13PBR = makeBirchEdge13PlyPBR(maxAniso);
+    simpleBirchFaceTex = makeSimpleBirchColor('#dcc093', '#a67f4d');
+    simpleBirchInternalTex = makeSimpleBirchColor('#cfa977', '#8f6638');
+    simpleBirchPlinthTex = makeSimpleBirchColor('#b78f5c', '#734f2a');
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x0f131a);
@@ -2132,7 +2436,7 @@
     scene.environment = pmrem.fromScene(roomEnv, 0.04).texture;
     roomEnv.dispose();
     pmrem.dispose();
-    scene.environmentIntensity = 0.58;
+    scene.environmentIntensity = 0.68;
 
     const camera = new THREE.PerspectiveCamera(36, (container.clientWidth || 1) / (container.clientHeight || 1), 0.02, 30);
     camera.position.set(1.3, 1.05, 1.75);
@@ -2145,10 +2449,10 @@
     controls.maxPolarAngle = Math.PI * 0.495;
     controls.update();
 
-    /* Warm Studio 3-Point + Hemisphere Lighting */
-    scene.add(new THREE.HemisphereLight(0xf6efe6, 0x1c2432, 0.85));
+    /* Warm Architectural Studio 3-Point + Hemisphere Lighting */
+    scene.add(new THREE.HemisphereLight(0xf9f3ea, 0x1c2432, 0.88));
 
-    const keyLight = new THREE.DirectionalLight(0xfff1dc, 1.92);
+    const keyLight = new THREE.DirectionalLight(0xfff3e0, 2.02);
     keyLight.position.set(2.4, 3.6, 3.0);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
@@ -2163,11 +2467,11 @@
     keyLight.shadow.normalBias = 0.015;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xb5d3f8, 0.95);
+    const rimLight = new THREE.DirectionalLight(0xc2daf8, 1.02);
     rimLight.position.set(-2.5, 2.2, -2.6);
     scene.add(rimLight);
 
-    const fillLight = new THREE.DirectionalLight(0xffead2, 0.52);
+    const fillLight = new THREE.DirectionalLight(0xffedd6, 0.55);
     fillLight.position.set(-2.2, 1.1, 2.4);
     scene.add(fillLight);
 
@@ -2279,6 +2583,7 @@
       preset: 'exterior',
       explode: 0,
       showHelpers: true,
+      birchPBR: true,
       airflowManual: null,
       showEarBar: false,
       autoRotate: false,
@@ -2286,7 +2591,7 @@
       clips: {
         x: { enabled: false, value: 110, flip: false },
         y: { enabled: false, value: 212, flip: false },
-        z: { enabled: false, value: 1128, flip: false }
+        z: { enabled: false, value: 1096, flip: false }
       }
     };
 
@@ -2313,16 +2618,23 @@
       root.traverse((obj) => {
         if (!obj.isMesh) return;
         const name = obj.name || (obj.parent ? obj.parent.name : '');
+        const matBundle = createMaterialsForNode(name, clipPlanes, modelCfg.isOuterShell);
+
         const oldGeo = obj.geometry;
-        obj.geometry = computeCreasedNormals(oldGeo, 0.58);
+        const built = buildPanelGeometry(oldGeo, matBundle.splitEdge, 0.58);
+        obj.geometry = built.geo;
         if (oldGeo && oldGeo !== obj.geometry) oldGeo.dispose();
 
-        const newMat = createMaterialForNode(name, clipPlanes, modelCfg.isOuterShell);
-        if (obj.material && obj.material !== newMat) {
+        if (obj.material) {
           if (Array.isArray(obj.material)) obj.material.forEach((m) => m.dispose());
           else obj.material.dispose();
         }
-        obj.material = newMat;
+        // Only assign [face, edge] array when geometry actually split into groups
+        obj.userData.pbrMat = built.isSplit ? matBundle.pbrMats : (Array.isArray(matBundle.pbrMats) ? matBundle.pbrMats[0] : matBundle.pbrMats);
+        obj.userData.simpleMat = matBundle.simpleMat;
+        obj.userData.isBirch = matBundle.isBirch;
+        obj.userData.isOuterWall = matBundle.allMats[0].userData.isOuterWall;
+        obj.material = state.birchPBR ? obj.userData.pbrMat : obj.userData.simpleMat;
         obj.castShadow = true;
         obj.receiveShadow = true;
 
@@ -2331,7 +2643,9 @@
         obj.userData.explodeOffsetMm = getExplodeOffsetMm(name);
 
         meshes.push(obj);
-        if (newMat.userData.isOuterWall) outerWallMaterials.push(newMat);
+        if (obj.userData.isOuterWall) {
+          matBundle.allMats.forEach((m) => outerWallMaterials.push(m));
+        }
       });
 
       // Dynamic Box3 bounds in Three.js Y-UP meters & converted back to CAD Z-UP mm
@@ -2602,6 +2916,9 @@
       if (rig) {
         rig.meshes.forEach((m) => {
           m.visible = !(isCutaway && cfg.hideOnCutaway(m.userData.nodeName));
+          if (m.userData.isBirch) {
+            m.material = state.birchPBR ? m.userData.pbrMat : m.userData.simpleMat;
+          }
         });
         rig.outerWallMaterials.forEach((mat) => {
           mat.transparent = isXray;
@@ -2777,6 +3094,7 @@
       applySceneState();
     });
 
+    document.getElementById('toggle-birch-pbr').addEventListener('change', (e) => { state.birchPBR = e.target.checked; applySceneState(); });
     document.getElementById('toggle-helpers').addEventListener('change', (e) => { state.showHelpers = e.target.checked; updateClipping(); });
     document.getElementById('explode-slider').addEventListener('input', (e) => applyExplode(Number(e.target.value)));
     document.getElementById('btn-reset-explode').addEventListener('click', () => applyExplode(0));

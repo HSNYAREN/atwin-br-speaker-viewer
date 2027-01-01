@@ -1,5 +1,6 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
+  "revision": "Rev 2 — Architectural front proportion fix (Z_SB16=1096 mm, 36.0 mm top margin / 1.64x 22 mm side cheeks)",
   "project": "Salon S3 FAST — Alt 3B (Option P2 Tapered Folded U-MLTL, 18 mm Baltic Birch Mirror Pair)",
   "coordinate_convention": {
     "units": "mm",
@@ -21,8 +22,8 @@
       2500.0
     ],
     "sheets_for_pair": 2,
-    "pair_bbox_area_m2": 4.069,
-    "pair_sheet_utilization_pct": 65.1,
+    "pair_bbox_area_m2": 4.0534,
+    "pair_sheet_utilization_pct": 64.9,
     "two_side_panels_length_mm": 2440.0,
     "length_spare_mm": 60.0
   },
@@ -39,12 +40,12 @@
       166.0
     ],
     "Z_bot_in": 18.0,
-    "Z_udiv_top": 906.0,
-    "Z_floor_bot": 1036.0,
-    "Z_floor_top": 1054.0,
+    "Z_udiv_top": 866.0,
+    "Z_floor_bot": 996.0,
+    "Z_floor_top": 1014.0,
     "Z_top_in": 1202.0,
-    "H_top_in": 148.0,
-    "H_leg": 1018.0,
+    "H_top_in": 188.0,
+    "H_leg": 978.0,
     "top_uturn_gap_mm": 130.0,
     "port_width_mm": 184.0,
     "port_height_mm": 35.0,
@@ -66,10 +67,13 @@
       "mass_kg": 0.98,
       "center_X_mm": 110.0,
       "center_Y_mm": 0.0,
-      "center_Z_mm": 1128.0,
+      "center_Z_mm": 1096.0,
       "tnut_clear_X_mm": 25.91,
-      "tnut_clear_Z_top_mm": 7.91,
-      "tnut_clear_Z_bot_mm": 7.91
+      "tnut_clear_Z_top_mm": 39.91,
+      "tnut_clear_Z_bot_mm": 15.91,
+      "top_margin_to_od_mm": 36.0,
+      "top_lip_to_recess_mm": 35.5,
+      "cutout_clear_above_floor_mm": 9.75
     },
     "SB20PFCR30_8": {
       "od_mm": 218.0,
@@ -82,7 +86,7 @@
       "mounting_depth_mm": 82.4,
       "mass_kg": 1.42,
       "center_Y_mm": 286.0,
-      "center_Z_mm": 574.0,
+      "center_Z_mm": 553.0,
       "left_face_X_mm": 0.0,
       "left_normal": "-X",
       "right_face_X_mm": 220.0,
@@ -97,49 +101,49 @@
     "z_min_ohm": 4.26,
     "f_zmin_hz": 1448.0,
     "hk3390_safe": true,
-    "ripple_60_1000_db": 5.1,
-    "sb16_x_pk_mm_at_283v": 0.86,
-    "sb16_f_xpk_hz": 78.0,
-    "sb16_p_xmax_w": 12.7
+    "ripple_60_1000_db": 4.1,
+    "sb16_x_pk_mm_at_283v": 0.9,
+    "sb16_f_xpk_hz": 71.0,
+    "sb16_p_xmax_w": 11.4
   },
   "acoustics": {
-    "top_sealed_v_net_L": 10.12,
-    "top_sealed_fc_hz": 88.7,
-    "top_sealed_qtc": 0.927,
-    "bot_umltl_v_req_L": 67.74,
-    "bot_umltl_v_net_L": 67.91,
+    "top_sealed_v_net_L": 12.97,
+    "top_sealed_fc_hz": 81.0,
+    "top_sealed_qtc": 0.847,
+    "bot_umltl_v_req_L": 65.02,
+    "bot_umltl_v_net_L": 65.19,
     "bot_margin_L": 0.17,
     "S1_rear_leg_cm2": 441.6,
     "S2_front_leg_cm2": 239.2,
     "taper_ratio": 1.85,
-    "L_phys_raw_m": 2.091,
-    "L_sim_m": 1.99,
-    "x_d_frac": 0.279,
+    "L_phys_raw_m": 2.011,
+    "L_sim_m": 1.91,
+    "x_d_frac": 0.28,
     "f3_f6_2pi_hz": [
-      45.3,
-      33.1
+      44.8,
+      33.3
     ],
     "f3_f6_room_est_hz": [
-      31.2,
-      24.4
+      31.5,
+      25.0
     ],
     "max_spl_pair_275m_room": {
-      "40Hz": "100.2 dB (Xmax)",
-      "35Hz": "100.2 dB (Xmax)",
-      "30Hz": "100.3 dB (Xmax)"
+      "40Hz": "100.6 dB (Xmax)",
+      "35Hz": "100.7 dB (Xmax)",
+      "30Hz": "100.5 dB (Power)"
     },
-    "ripple_40_250_db": 3.6,
-    "dip_100_260_db": 4.0,
-    "gd_pk_ms": 11.9,
+    "ripple_40_250_db": 3.7,
+    "dip_100_260_db": 2.6,
+    "gd_pk_ms": 12.1,
     "vp_10w_m_s": 5.1,
-    "room_3d_33deg_y40_std_db": 1.77,
-    "room_3d_33deg_y40_pp_db": 7.5
+    "room_3d_33deg_y40_std_db": 1.73,
+    "room_3d_33deg_y40_pp_db": 7.2
   },
   "verification": {
     "flush_outer_edges_covered": "12/12 LEFT, 12/12 RIGHT",
     "front_edge_radius_mm": 0.0,
-    "single_cabinet_wood_kg": 24.35,
-    "single_cabinet_total_kg": 27.6,
+    "single_cabinet_wood_kg": 24.25,
+    "single_cabinet_total_kg": 27.5,
     "panels_per_cabinet": 13,
     "total_panels_pair": 26
   },
@@ -194,7 +198,7 @@
         ]
       },
       "features": [
-        "SB20PFCR30-8 on outer face (-X): center Y=286.0, Z=574.0, cutout Ø188.0, recess Ø219.0×4.75, PCD Ø207.0, 8× Ø4.3 @ 0°",
+        "SB20PFCR30-8 on outer face (-X): center Y=286.0, Z=553.0, cutout Ø188.0, recess Ø219.0×4.75, PCD Ø207.0, 8× Ø4.3 @ 0°",
         "6.0 mm interior rabbets/dados for Top, Bot, Front, Rear, Chamber Floor, U-Divider, Port Shelf, Brace R1"
       ],
       "note": "Outer woofer side panel (SOL, mirror pair!)"
@@ -252,7 +256,7 @@
         ]
       },
       "features": [
-        "SB16FRPC25-7: center X=110.0, Z=1128.0, cutout Ø144.5, recess Ø177.0×5.8 (+3.5 mm solid top lip!), PCD Ø165.0, 4× Ø4.3 @ 45°",
+        "SB16FRPC25-7: center X=110.0, Z=1096.0, cutout Ø144.5, recess Ø177.0×5.8 (+35.5 mm solid top lip / 36.0 mm to OD=176!), PCD Ø165.0, 4× Ø4.3 @ 45°",
         "Full-height front baffle sitting flush above open floor slot port mouth Z=[18, 53] (184×35 mm, ZERO fragile bottom strip!)",
         "Flat sharp 90° vertical edges (ZERO R18 fillet)"
       ],
@@ -361,8 +365,8 @@
           412.0
         ],
         "Z": [
-          1036.0,
-          1054.0
+          996.0,
+          1014.0
         ]
       },
       "features": [
@@ -376,7 +380,7 @@
       "side": "SYM",
       "cut_mm": [
         196.0,
-        888.0
+        848.0
       ],
       "thick_mm": 18.0,
       "bbox_mm": {
@@ -390,11 +394,11 @@
         ],
         "Z": [
           18.0,
-          906.0
+          866.0
         ]
       },
       "features": [
-        "Separates Rear Leg 1 (240 mm) & Front Leg 2 (130 mm); leaves 130 mm top U-turn (Z=906..1036)"
+        "Separates Rear Leg 1 (240 mm) & Front Leg 2 (130 mm); leaves 130 mm top U-turn (Z=866..996)"
       ],
       "note": "Internal Tapered U-MLTL divider (Option P2)"
     },
@@ -564,7 +568,7 @@
         ]
       },
       "features": [
-        "SB20PFCR30-8 on outer face (+X): center Y=286.0, Z=574.0, cutout Ø188.0, recess Ø219.0×4.75, PCD Ø207.0, 8× Ø4.3 @ 0°",
+        "SB20PFCR30-8 on outer face (+X): center Y=286.0, Z=553.0, cutout Ø188.0, recess Ø219.0×4.75, PCD Ø207.0, 8× Ø4.3 @ 0°",
         "6.0 mm interior rabbets/dados for Top, Bot, Front, Rear, Chamber Floor, U-Divider, Port Shelf, Brace R1"
       ],
       "note": "Outer woofer side panel (SAG, mirror pair!)"
@@ -622,7 +626,7 @@
         ]
       },
       "features": [
-        "SB16FRPC25-7: center X=110.0, Z=1128.0, cutout Ø144.5, recess Ø177.0×5.8 (+3.5 mm solid top lip!), PCD Ø165.0, 4× Ø4.3 @ 45°",
+        "SB16FRPC25-7: center X=110.0, Z=1096.0, cutout Ø144.5, recess Ø177.0×5.8 (+35.5 mm solid top lip / 36.0 mm to OD=176!), PCD Ø165.0, 4× Ø4.3 @ 45°",
         "Full-height front baffle sitting flush above open floor slot port mouth Z=[18, 53] (184×35 mm, ZERO fragile bottom strip!)",
         "Flat sharp 90° vertical edges (ZERO R18 fillet)"
       ],
@@ -731,8 +735,8 @@
           412.0
         ],
         "Z": [
-          1036.0,
-          1054.0
+          996.0,
+          1014.0
         ]
       },
       "features": [
@@ -746,7 +750,7 @@
       "side": "SYM",
       "cut_mm": [
         196.0,
-        888.0
+        848.0
       ],
       "thick_mm": 18.0,
       "bbox_mm": {
@@ -760,11 +764,11 @@
         ],
         "Z": [
           18.0,
-          906.0
+          866.0
         ]
       },
       "features": [
-        "Separates Rear Leg 1 (240 mm) & Front Leg 2 (130 mm); leaves 130 mm top U-turn (Z=906..1036)"
+        "Separates Rear Leg 1 (240 mm) & Front Leg 2 (130 mm); leaves 130 mm top U-turn (Z=866..996)"
       ],
       "note": "Internal Tapered U-MLTL divider (Option P2)"
     },
