@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A-Twin U-Katlı Labirent (Folded MLTL) — 3D &amp; Canlı Kesit İnceleyici</title>
-  <meta name="description" content="A-Twin 18 mm Huş Kontrplak, önden portlu U-katlı labirent (Folded MLTL) hoparlör kabini için interaktif 3D model, canlı X/Y/Z kesit, patlatılmış görünüm, 2D CNC pafta galerisi ve CAD indirme merkezi." />
+  <title>Hoparlör CAD &amp; Kesit İnceleyici — Salon S3 Alt 3B &amp; A-Twin MLTL</title>
+  <meta name="description" content="Salon S3 FAST Alt 3B (220×424×1220 mm, 2-plaka ayna çift) ve A-Twin U-Katlı MLTL (280×500×1496 mm) için interaktif 3D model, canlı X/Y/Z kesit, patlatılmış görünüm, 2D CNC paftaları ve CAD indirme merkezi." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -21,10 +21,10 @@
   <style>
     :root {
       --bg-void: #0b0e13;
-      --bg-panel: rgba(16, 20, 27, 0.88);
-      --bg-card: rgba(24, 30, 40, 0.78);
-      --bg-card-hover: rgba(34, 42, 56, 0.92);
-      --bg-input: rgba(11, 14, 19, 0.72);
+      --bg-panel: rgba(16, 20, 27, 0.90);
+      --bg-card: rgba(24, 30, 40, 0.80);
+      --bg-card-hover: rgba(34, 42, 56, 0.94);
+      --bg-input: rgba(11, 14, 19, 0.74);
       --border: rgba(255, 255, 255, 0.085);
       --border-strong: rgba(255, 255, 255, 0.16);
       --text: #f1f5f9;
@@ -36,19 +36,18 @@
       --cyan: #38bdf8;
       --cyan-soft: rgba(56, 189, 248, 0.14);
       --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.14);
       --laser: #ef4444;
       --radius: 10px;
       --radius-sm: 7px;
       --nav-h: 56px;
-      --drawer-w: 332px;
+      --drawer-w: 340px;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -73,9 +72,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 0 18px;
-      background: rgba(11, 14, 19, 0.90);
+      gap: 14px;
+      padding: 0 16px;
+      background: rgba(11, 14, 19, 0.92);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -84,7 +83,7 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       min-width: 0;
     }
 
@@ -97,7 +96,7 @@
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12.5px;
       letter-spacing: -0.04em;
       flex-shrink: 0;
       box-shadow: 0 2px 12px rgba(217, 164, 91, 0.25);
@@ -110,7 +109,7 @@
     }
 
     .brand-title {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.015em;
       white-space: nowrap;
@@ -119,7 +118,7 @@
     }
 
     .brand-sub {
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--text-sec);
       font-family: var(--font-mono);
       white-space: nowrap;
@@ -145,7 +144,7 @@
       font-family: var(--font-sans);
       font-size: 12px;
       font-weight: 500;
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: 6px;
       cursor: pointer;
       transition: all 0.16s ease;
@@ -188,7 +187,7 @@
 
     .repo-badge {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--text-sec);
       padding: 5px 9px;
       border-radius: 6px;
@@ -205,9 +204,7 @@
       overflow: hidden;
     }
 
-    .view-panel.active {
-      display: block;
-    }
+    .view-panel.active { display: block; }
 
     /* ── 3D Viewport ── */
     #view-3d {
@@ -228,8 +225,57 @@
       cursor: grab;
     }
 
-    #canvas-container canvas:active {
-      cursor: grabbing;
+    #canvas-container canvas:active { cursor: grabbing; }
+
+    /* ── Floating 3-Tab Model Switcher inside Viewport ── */
+    .model-bar {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 16;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg-panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      max-width: calc(100% - 28px);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .model-bar::-webkit-scrollbar { display: none; }
+
+    .model-tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-sec);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .model-tab-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .model-tab-btn.active {
+      color: #0b0e13;
+      background: linear-gradient(135deg, #ecc07c 0%, #d9a45b 100%);
+      font-weight: 700;
+      box-shadow: 0 2px 10px rgba(217, 164, 91, 0.30);
     }
 
     /* ── Loading Overlay ── */
@@ -242,9 +288,9 @@
       align-items: center;
       justify-content: center;
       gap: 14px;
-      background: rgba(11, 14, 19, 0.92);
+      background: rgba(11, 14, 19, 0.90);
       backdrop-filter: blur(8px);
-      transition: opacity 0.35s ease, visibility 0.35s ease;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
     }
 
     #loader-overlay.hidden {
@@ -262,9 +308,7 @@
       animation: spin 0.85s linear infinite;
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     .loader-title {
       font-size: 14px;
@@ -276,7 +320,7 @@
       font-family: var(--font-mono);
       font-size: 11px;
       color: var(--text-sec);
-      max-width: 420px;
+      max-width: 440px;
       text-align: center;
       padding: 0 20px;
     }
@@ -301,15 +345,15 @@
     .hud-specs {
       position: absolute;
       left: 16px;
-      top: 16px;
+      top: 66px;
       z-index: 12;
       background: var(--bg-panel);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 10px 14px;
-      min-width: 248px;
+      padding: 10px 13px;
+      min-width: 256px;
       box-shadow: var(--shadow);
       pointer-events: auto;
     }
@@ -332,14 +376,15 @@
       color: var(--emerald);
       padding: 2px 6px;
       border-radius: 4px;
-      background: rgba(52, 211, 153, 0.14);
+      background: var(--emerald-soft);
       border: 1px solid rgba(52, 211, 153, 0.30);
+      white-space: nowrap;
     }
 
     .hud-grid {
       display: grid;
       grid-template-columns: repeat(2, auto);
-      column-gap: 18px;
+      column-gap: 16px;
       row-gap: 3px;
       font-family: var(--font-mono);
       font-size: 10.5px;
@@ -347,18 +392,12 @@
 
     .hud-kv {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       white-space: nowrap;
     }
 
-    .hud-k {
-      color: var(--text-muted);
-    }
-
-    .hud-v {
-      color: var(--text);
-      font-weight: 500;
-    }
+    .hud-k { color: var(--text-muted); }
+    .hud-v { color: var(--text); font-weight: 500; }
 
     .hud-active-cut {
       margin-top: 7px;
@@ -370,9 +409,7 @@
       display: none;
     }
 
-    .hud-active-cut.visible {
-      display: block;
-    }
+    .hud-active-cut.visible { display: block; }
 
     .hud-legends {
       position: absolute;
@@ -391,7 +428,7 @@
       gap: 8px;
       padding: 5px 10px;
       border-radius: 6px;
-      background: rgba(11, 14, 19, 0.76);
+      background: rgba(11, 14, 19, 0.78);
       border: 1px solid var(--border);
       font-family: var(--font-mono);
       font-size: 10px;
@@ -435,9 +472,7 @@
       scrollbar-width: none;
     }
 
-    .cam-bar::-webkit-scrollbar {
-      display: none;
-    }
+    .cam-bar::-webkit-scrollbar { display: none; }
 
     .cam-btn {
       appearance: none;
@@ -473,7 +508,7 @@
       font-family: var(--font-mono);
       font-size: 9.5px;
       color: var(--text-muted);
-      background: rgba(11, 14, 19, 0.55);
+      background: rgba(11, 14, 19, 0.58);
       padding: 4px 8px;
       border-radius: 5px;
       pointer-events: none;
@@ -493,15 +528,12 @@
       flex-direction: column;
       overflow-y: auto;
       padding: 14px 14px 28px;
-      gap: 12px;
+      gap: 11px;
       scrollbar-width: thin;
       scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
     }
 
-    .drawer::-webkit-scrollbar {
-      width: 6px;
-    }
-
+    .drawer::-webkit-scrollbar { width: 6px; }
     .drawer::-webkit-scrollbar-thumb {
       background: rgba(255, 255, 255, 0.14);
       border-radius: 99px;
@@ -558,9 +590,7 @@
       transition: all 0.14s ease;
     }
 
-    .opt-btn.span-2 {
-      grid-column: span 2;
-    }
+    .opt-btn.span-2 { grid-column: span 2; }
 
     .opt-btn:hover {
       border-color: var(--border-strong);
@@ -589,9 +619,7 @@
       font-weight: 400;
     }
 
-    .opt-btn.active-cyan small {
-      color: rgba(125, 211, 252, 0.85);
-    }
+    .opt-btn.active-cyan small { color: rgba(125, 211, 252, 0.85); }
 
     .mini-btn {
       appearance: none;
@@ -662,13 +690,11 @@
       font-family: var(--font-mono);
       font-size: 11px;
       color: var(--cyan);
-      min-width: 58px;
+      min-width: 60px;
       text-align: right;
     }
 
-    .clip-row:not(.enabled) .clip-val {
-      color: var(--text-muted);
-    }
+    .clip-row:not(.enabled) .clip-val { color: var(--text-muted); }
 
     .slider-wrap {
       display: flex;
@@ -713,14 +739,8 @@
       cursor: pointer;
     }
 
-    input[type="range"].birch-range::-moz-range-thumb {
-      background: var(--birch);
-    }
-
-    input[type="range"]:disabled {
-      opacity: 0.38;
-      cursor: not-allowed;
-    }
+    input[type="range"].birch-range::-moz-range-thumb { background: var(--birch); }
+    input[type="range"]:disabled { opacity: 0.38; cursor: not-allowed; }
 
     .clip-meta {
       display: flex;
@@ -758,7 +778,7 @@
     }
 
     .arch-chip {
-      background: rgba(11, 14, 19, 0.6);
+      background: rgba(11, 14, 19, 0.62);
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 5px 7px;
@@ -775,6 +795,7 @@
     .arch-chip strong {
       color: var(--birch-bright);
       font-weight: 600;
+      font-size: 10px;
     }
 
     .drawer-note {
@@ -800,7 +821,7 @@
     }
 
     .page-header {
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
@@ -821,6 +842,32 @@
       margin: 0;
       color: var(--text-sec);
       font-size: 12.5px;
+    }
+
+    .group-heading {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--birch-bright);
+      margin: 24px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .group-heading.first { margin-top: 4px; }
+
+    .group-heading .pill-inline {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      text-transform: none;
+      letter-spacing: 0;
     }
 
     .gallery-grid {
@@ -846,9 +893,7 @@
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
     }
 
-    .render-card.wide {
-      grid-column: span 2;
-    }
+    .render-card.wide { grid-column: span 2; }
 
     .render-thumb-wrap {
       aspect-ratio: 16 / 10;
@@ -860,9 +905,7 @@
       justify-content: center;
     }
 
-    .render-card.wide .render-thumb-wrap {
-      aspect-ratio: 16 / 9;
-    }
+    .render-card.wide .render-thumb-wrap { aspect-ratio: 16 / 9; }
 
     .render-thumb-wrap img {
       width: 100%;
@@ -872,9 +915,7 @@
       transition: transform 0.25s ease;
     }
 
-    .render-card:hover .render-thumb-wrap img {
-      transform: scale(1.02);
-    }
+    .render-card:hover .render-thumb-wrap img { transform: scale(1.02); }
 
     .render-badge {
       position: absolute;
@@ -897,16 +938,8 @@
       gap: 4px;
     }
 
-    .render-title {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .render-desc {
-      font-size: 11.5px;
-      color: var(--text-sec);
-    }
+    .render-title { font-size: 13.5px; font-weight: 600; color: var(--text); }
+    .render-desc { font-size: 11.5px; color: var(--text-sec); }
 
     /* ── Lightbox ── */
     .lightbox {
@@ -923,9 +956,7 @@
       gap: 14px;
     }
 
-    .lightbox.open {
-      display: flex;
-    }
+    .lightbox.open { display: flex; }
 
     .lightbox-stage {
       position: relative;
@@ -959,62 +990,22 @@
       transition: all 0.14s ease;
     }
 
-    .lb-btn:hover {
-      border-color: var(--birch);
-      color: var(--birch-bright);
-    }
-
-    .lb-close {
-      position: fixed;
-      top: 18px;
-      right: 20px;
-    }
-
-    .lb-nav {
-      position: fixed;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 18px;
-      padding: 12px 15px;
-    }
-
+    .lb-btn:hover { border-color: var(--birch); color: var(--birch-bright); }
+    .lb-close { position: fixed; top: 18px; right: 20px; }
+    .lb-nav { position: fixed; top: 50%; transform: translateY(-50%); font-size: 18px; padding: 12px 15px; }
     .lb-prev { left: 18px; }
     .lb-next { right: 18px; }
 
-    .lb-caption {
-      text-align: center;
-      max-width: 780px;
-    }
-
-    .lb-caption strong {
-      display: block;
-      font-size: 14px;
-      color: var(--birch-bright);
-    }
-
-    .lb-caption span {
-      font-size: 12px;
-      color: var(--text-sec);
-    }
+    .lb-caption { text-align: center; max-width: 780px; }
+    .lb-caption strong { display: block; font-size: 14px; color: var(--birch-bright); }
+    .lb-caption span { font-size: 12px; color: var(--text-sec); }
 
     /* ── Tab 3: Downloads & Specs Table ── */
-    .dl-group {
-      margin-bottom: 24px;
-    }
-
-    .dl-group-title {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--birch-bright);
-      margin: 0 0 11px;
-    }
-
     .dl-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 12px;
+      margin-bottom: 18px;
     }
 
     .dl-card {
@@ -1041,11 +1032,7 @@
       gap: 3px;
     }
 
-    .dl-name {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text);
-    }
+    .dl-name { font-size: 12.5px; font-weight: 600; color: var(--text); }
 
     .dl-file {
       font-family: var(--font-mono);
@@ -1079,11 +1066,7 @@
     .fmt-tag.dxf { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; }
     .fmt-tag.json { background: rgba(167, 139, 250, 0.16); color: #c4b5fd; }
 
-    .dl-size {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--text-sec);
-    }
+    .dl-size { font-family: var(--font-mono); font-size: 10px; color: var(--text-sec); }
 
     .dl-btn {
       appearance: none;
@@ -1108,7 +1091,7 @@
     }
 
     .spec-table-wrap {
-      margin-top: 28px;
+      margin-top: 24px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -1119,7 +1102,7 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 12px;
-      min-width: 520px;
+      min-width: 560px;
     }
 
     table.spec-table th,
@@ -1137,91 +1120,49 @@
       background: rgba(11, 14, 19, 0.5);
     }
 
-    table.spec-table tr:last-child td {
-      border-bottom: 0;
-    }
-
-    table.spec-table td.mono {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--birch-bright);
-    }
+    table.spec-table tr:last-child td { border-bottom: 0; }
+    table.spec-table td.mono { font-family: var(--font-mono); font-size: 11.5px; color: var(--birch-bright); }
+    table.spec-table td.ok { font-family: var(--font-mono); font-size: 11.5px; color: var(--emerald); }
 
     /* ── Mobile Responsive Drawer ── */
-    @media (max-width: 1024px) {
-      .repo-badge {
-        display: none;
-      }
-      .render-card.wide {
-        grid-column: span 1;
-      }
+    @media (max-width: 1080px) {
+      .repo-badge { display: none; }
+      .render-card.wide { grid-column: span 1; }
     }
 
     @media (max-width: 900px) {
-      .drawer-toggle {
-        display: inline-flex;
-      }
-      .brand-sub {
-        display: none;
-      }
-      .tab-btn {
-        padding: 6px 9px;
-        font-size: 11px;
-      }
-      #canvas-container {
-        inset: 0;
-      }
+      .drawer-toggle { display: inline-flex; }
+      .brand-sub { display: none; }
+      .tab-btn { padding: 6px 9px; font-size: 11px; }
+      #canvas-container { inset: 0; }
       .drawer {
-        width: min(332px, 90vw);
+        width: min(340px, 92vw);
         transform: translateX(100%);
         transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         box-shadow: -12px 0 42px rgba(0, 0, 0, 0.55);
       }
-      .drawer.open {
-        transform: translateX(0);
-      }
-      .hint-orbit {
-        display: none;
-      }
+      .drawer.open { transform: translateX(0); }
+      .hint-orbit { display: none; }
       .hud-specs {
         min-width: 0;
-        max-width: 240px;
+        max-width: 228px;
         padding: 8px 10px;
+        top: 62px;
       }
-      .hud-grid {
-        grid-template-columns: 1fr;
-      }
-      .scroll-view {
-        padding: 18px 14px 48px;
-      }
-      .gallery-grid {
-        grid-template-columns: 1fr;
-      }
+      .hud-grid { grid-template-columns: 1fr; }
+      .scroll-view { padding: 18px 14px 48px; }
+      .gallery-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 600px) {
-      .topbar {
-        padding: 0 10px;
-        gap: 8px;
-      }
-      .brand-title {
-        font-size: 12px;
-      }
-      .tabs {
-        overflow-x: auto;
-        max-width: 58vw;
-        scrollbar-width: none;
-      }
-      .tabs::-webkit-scrollbar {
-        display: none;
-      }
-      .hud-legends {
-        bottom: 62px;
-        left: 10px;
-      }
-      .hud-legend {
-        font-size: 9px;
-      }
+      .topbar { padding: 0 10px; gap: 8px; }
+      .brand-title { font-size: 12px; }
+      .tabs { overflow-x: auto; max-width: 58vw; scrollbar-width: none; }
+      .tabs::-webkit-scrollbar { display: none; }
+      .hud-legends { bottom: 62px; left: 10px; }
+      .hud-legend { font-size: 9px; }
+      .model-bar { top: 10px; }
+      .model-tab-btn { padding: 6px 9px; font-size: 10.5px; }
     }
   </style>
 </head>
@@ -1230,10 +1171,10 @@
   <!-- ── Top Navigation Bar ── -->
   <header class="topbar">
     <div class="brand">
-      <div class="brand-mark">ML</div>
+      <div class="brand-mark">S3</div>
       <div class="brand-text">
-        <span class="brand-title">A-Twin U-Katlı Labirent</span>
-        <span class="brand-sub">Folded MLTL · 18 mm Huş Kontrplak · Düz 90° Kenar</span>
+        <span class="brand-title">Hoparlör 3D &amp; Kesit İnceleyici</span>
+        <span class="brand-sub" id="topbar-sub">Salon S3 Alt 3B · 220×424×1220 · 2 Plaka</span>
       </div>
     </div>
 
@@ -1244,7 +1185,7 @@
     </nav>
 
     <div class="topbar-right">
-      <span class="repo-badge">L = 2.650 m · 280×500×1496</span>
+      <span class="repo-badge" id="topbar-badge">18 mm Huş · Düz 90° Kenar</span>
       <button class="drawer-toggle" id="btn-drawer-toggle" type="button" aria-label="Kontrol Panelini Aç/Kapat">
         <span>Kontroller</span>
       </button>
@@ -1254,28 +1195,28 @@
   <!-- ── Tab 1: 3D & Live Cross-Section Viewer ── -->
   <main class="view-panel active" id="view-3d">
     <div id="canvas-container">
+      <!-- 3-Tab Model Switcher -->
+      <div class="model-bar" role="tablist" aria-label="Model Seçimi">
+        <button class="model-tab-btn active" data-model="s3_left" role="tab" aria-selected="true" type="button">S3 Alt 3B · Tek Kabin &amp; Kesit</button>
+        <button class="model-tab-btn" data-model="s3_pair" role="tab" aria-selected="false" type="button">S3 Alt 3B · SOL + SAĞ Çift</button>
+        <button class="model-tab-btn" data-model="atwin" role="tab" aria-selected="false" type="button">A-Twin (Proje 1 · SB20)</button>
+      </div>
+
       <!-- Loading Overlay -->
       <div id="loader-overlay">
         <div class="spinner"></div>
-        <div class="loader-title" id="loader-title">3D Labirent Modeli Yükleniyor...</div>
+        <div class="loader-title" id="loader-title">3D Model Yükleniyor...</div>
         <div class="loader-bar"><span id="loader-bar-fill"></span></div>
-        <div class="loader-sub" id="loader-sub">assets/folded_mltl.glb hazırlanıyor</div>
+        <div class="loader-sub" id="loader-sub">assets/s3_alt3b_left.glb hazırlanıyor</div>
       </div>
 
-      <!-- Top-left Specs HUD -->
+      <!-- Top-left Specs HUD (dynamically populated per active model) -->
       <div class="hud-specs" id="hud-specs">
         <div class="hud-specs-title">
-          <span>A-Twin U-Katlı MLTL · 50 cm</span>
-          <span class="hud-specs-pill">223/223 · Düz 90°</span>
+          <span id="hud-title">Salon S3 FAST — Alt 3B</span>
+          <span class="hud-specs-pill" id="hud-pill">SOL · Ayna Çift</span>
         </div>
-        <div class="hud-grid">
-          <div class="hud-kv"><span class="hud-k">Yol L:</span><span class="hud-v">2.650 m</span></div>
-          <div class="hud-kv"><span class="hud-k">S_tünel:</span><span class="hud-v">544.1 cm²</span></div>
-          <div class="hud-kv"><span class="hud-k">Boy:</span><span class="hud-v">1496 mm</span></div>
-          <div class="hud-kv"><span class="hud-k">Kütle:</span><span class="hud-v">43.3 kg</span></div>
-          <div class="hud-kv"><span class="hud-k">Ön Port:</span><span class="hud-v">244×120×259</span></div>
-          <div class="hud-kv"><span class="hud-k">Z_min:</span><span class="hud-v">3.41 Ω</span></div>
-        </div>
+        <div class="hud-grid" id="hud-grid"></div>
         <div class="hud-active-cut" id="hud-active-cut"></div>
       </div>
 
@@ -1283,11 +1224,11 @@
       <div class="hud-legends">
         <div class="hud-legend" id="hud-flow-legend" style="display:none;">
           <span class="dot-flow"></span>
-          <span>U-Katlı Hava Yolu · L = 2.650 m (2× 223 mm)</span>
+          <span id="hud-flow-text">Konik U-MLTL Akışı · Rear Leg 1 (240) → Front Leg 2 (130) → Port</span>
         </div>
         <div class="hud-legend" id="hud-ear-legend" style="display:none;">
           <span class="dot-laser"></span>
-          <span>Kulak Hizası Ekseni · Z = 1000 mm</span>
+          <span id="hud-ear-text">Sürücü Ekseni · Z = 1128 mm</span>
         </div>
       </div>
 
@@ -1301,26 +1242,19 @@
         <button class="cam-btn" data-cam="side" type="button">Yan</button>
         <button class="cam-btn" data-cam="rear" type="button">Arka</button>
         <button class="cam-btn" data-cam="top" type="button">Üst</button>
-        <button class="cam-btn" data-cam="tunnel" type="button">Tünel &amp; Port</button>
+        <button class="cam-btn" data-cam="detail" type="button" id="btn-cam-detail">Tünel &amp; Port</button>
       </div>
     </div>
 
     <!-- Collapsible Right Control Drawer -->
     <aside class="drawer" id="control-drawer" aria-label="3D İnceleme Kontrolleri">
 
-      <!-- Quick Spec Summary -->
+      <!-- Dynamic Architecture Summary -->
       <section class="section-card">
         <div class="section-head">
-          <span class="section-label">Mimari Özet (18 mm Huş)</span>
+          <span class="section-label" id="drawer-summary-label">Mimari Özet (18 mm Huş)</span>
         </div>
-        <div class="arch-mini">
-          <div class="arch-chip"><span>Katlanmış Yol</span><strong>L = 2.650 m</strong></div>
-          <div class="arch-chip"><span>Oda f3 / f6</span><strong>28.2 / 21.3 Hz</strong></div>
-          <div class="arch-chip"><span>Ripple (50–250)</span><strong>5.90 dB (-1.5)</strong></div>
-          <div class="arch-chip"><span>Mıknatıs → Duvar</span><strong>153.7 mm</strong></div>
-          <div class="arch-chip"><span>GD 40 / Pik</span><strong>7.7 / 7.9 ms</strong></div>
-          <div class="arch-chip"><span>Port Hızı @10W</span><strong>1.78 m/s</strong></div>
-        </div>
+        <div class="arch-mini" id="drawer-summary-grid"></div>
       </section>
 
       <!-- 1-Click Presets -->
@@ -1330,19 +1264,19 @@
         </div>
         <div class="seg-grid-2">
           <button class="opt-btn active" data-preset="exterior" type="button"><span>Dış Görünüm</span></button>
-          <button class="opt-btn" data-preset="cutaway" type="button"><span>Sağ Yan Açık</span></button>
-          <button class="opt-btn" data-preset="center_x" type="button"><span>Merkez Kesit X=0</span></button>
-          <button class="opt-btn" data-preset="plan_z" type="button"><span>Plan Z=1000</span></button>
-          <button class="opt-btn" data-preset="uturn_cut" type="button"><span>Üst U-Dönüş</span></button>
-          <button class="opt-btn" data-preset="port_cut" type="button"><span>Alt Ön Port</span></button>
+          <button class="opt-btn" data-preset="cutaway" type="button"><span id="preset-cutaway-lbl">İç Yan Açık</span></button>
+          <button class="opt-btn" data-preset="center_x" type="button"><span id="preset-cx-lbl">Düşey Kesit X</span></button>
+          <button class="opt-btn" data-preset="plan_z" type="button"><span id="preset-pz-lbl">Plan Z=1128</span></button>
+          <button class="opt-btn" data-preset="upper_cut" type="button"><span id="preset-up-lbl">Üst Oda &amp; Dönüş</span></button>
+          <button class="opt-btn" data-preset="lower_cut" type="button"><span id="preset-lo-lbl">Alt Port &amp; XO</span></button>
           <button class="opt-btn span-2" data-preset="xray" type="button">
-            <span>Şeffaf X-Ray (İç Duvarlar &amp; Gergiler Katı)</span>
+            <span>Şeffaf X-Ray (İç Duvarlar &amp; Sürücüler Katı)</span>
             <small>0.22</small>
           </button>
         </div>
       </section>
 
-      <!-- Live X/Y/Z Clipping Sliders -->
+      <!-- Live X/Y/Z Clipping Sliders (dynamically bounded via Box3) -->
       <section class="section-card">
         <div class="section-head">
           <span class="section-label">Canlı Kesit Kaydırıcıları</span>
@@ -1356,13 +1290,13 @@
               <input type="checkbox" id="clip-x-en" />
               <span>X Genişlik Kesiti</span>
             </label>
-            <span class="clip-val" id="clip-x-val">0 mm</span>
+            <span class="clip-val" id="clip-x-val">110 mm</span>
           </div>
           <div class="slider-wrap">
-            <input type="range" id="clip-x-slider" min="-155" max="155" step="1" value="0" disabled />
+            <input type="range" id="clip-x-slider" min="-15" max="230" step="1" value="110" disabled />
           </div>
           <div class="clip-meta">
-            <span id="clip-x-desc">Tutulan: X ≤ 0 mm (Sol)</span>
+            <span id="clip-x-desc">Tutulan: X ≤ 110 mm (Sol)</span>
             <button class="mini-btn" id="clip-x-flip" type="button">Ters Çevir</button>
           </div>
         </div>
@@ -1374,13 +1308,13 @@
               <input type="checkbox" id="clip-y-en" />
               <span>Y Derinlik Kesiti</span>
             </label>
-            <span class="clip-val" id="clip-y-val">250 mm</span>
+            <span class="clip-val" id="clip-y-val">212 mm</span>
           </div>
           <div class="slider-wrap">
-            <input type="range" id="clip-y-slider" min="-15" max="515" step="1" value="250" disabled />
+            <input type="range" id="clip-y-slider" min="-15" max="446" step="1" value="212" disabled />
           </div>
           <div class="clip-meta">
-            <span id="clip-y-desc">Tutulan: Y ≥ 250 mm (Arka)</span>
+            <span id="clip-y-desc">Tutulan: Y ≥ 212 mm (Arka)</span>
             <button class="mini-btn" id="clip-y-flip" type="button">Ters Çevir</button>
           </div>
         </div>
@@ -1392,13 +1326,13 @@
               <input type="checkbox" id="clip-z-en" />
               <span>Z Yükseklik Kesiti</span>
             </label>
-            <span class="clip-val" id="clip-z-val">1000 mm</span>
+            <span class="clip-val" id="clip-z-val">1128 mm</span>
           </div>
           <div class="slider-wrap">
-            <input type="range" id="clip-z-slider" min="0" max="1505" step="2" value="1000" disabled />
+            <input type="range" id="clip-z-slider" min="0" max="1230" step="2" value="1128" disabled />
           </div>
           <div class="clip-meta">
-            <span id="clip-z-desc">Tutulan: Z ≤ 1000 mm (Alt)</span>
+            <span id="clip-z-desc">Tutulan: Z ≤ 1128 mm (Alt)</span>
             <button class="mini-btn" id="clip-z-flip" type="button">Ters Çevir</button>
           </div>
         </div>
@@ -1419,7 +1353,7 @@
           <input type="range" class="birch-range" id="explode-slider" min="0" max="100" step="1" value="0" />
         </div>
         <div class="clip-meta">
-          <span>Labirent duvarı merkezde sabit kalır</span>
+          <span id="explode-note">İç bölme duvarı merkezde sabit kalır</span>
           <button class="mini-btn" id="btn-reset-explode" type="button">Topla</button>
         </div>
       </section>
@@ -1430,11 +1364,11 @@
           <span class="section-label">Sahne Yardımcıları</span>
         </div>
         <label class="toggle-row">
-          <span>U-Katlı Hava Yolu Okları</span>
+          <span>İç Hava Yolu Okları</span>
           <input type="checkbox" id="toggle-airflow" />
         </label>
         <label class="toggle-row">
-          <span>Kulak Hizası Barı (Z = 1000 mm)</span>
+          <span id="earbar-label">Sürücü Ekseni Barı (Z = 1128 mm)</span>
           <input type="checkbox" id="toggle-earbar" />
         </label>
         <label class="toggle-row">
@@ -1447,8 +1381,8 @@
         </label>
       </section>
 
-      <p class="drawer-note">
-        Koordinat sistemi: CAD'de Z-UP mm (Ön Y=0, Orta duvar Y=241..259, Arka Y=500, Tavan Z=1496). Three.js içinde Rx(-90°) ve 0.001 ölçeğiyle Ön = +Z, Arka = -Z, Yukarı = +Y olarak eşlenir.
+      <p class="drawer-note" id="drawer-coord-note">
+        Koordinat sistemi: CAD Z-UP mm (SOL: X=0..220, Y=0..424, Z=0..1220). Three.js içinde Rx(-90°) ve 0.001 ölçeğiyle Ön = +Z, Arka = -Z, Yukarı = +Y olarak eşlenir.
       </p>
     </aside>
   </main>
@@ -1462,12 +1396,14 @@
             <h1>2D Kesit &amp; CNC Pafta Galerisi</h1>
             <p>Tam çözünürlükte incelemek için herhangi bir paftaya tıklayın (klavye: ← / → / Esc).</p>
           </div>
-          <span class="repo-badge">3 Teknik Pafta</span>
+          <span class="repo-badge">5 Teknik Pafta · 2 Proje</span>
         </div>
 
-        <div class="gallery-grid" id="gallery-grid">
-          <!-- Populated via JS -->
-        </div>
+        <h2 class="group-heading first">Salon S3 FAST — Alt 3B (220×424×1220 mm) <span class="pill-inline">2 Plaka Ayna Çift · Aktif</span></h2>
+        <div class="gallery-grid" id="gallery-grid-s3"></div>
+
+        <h2 class="group-heading">A-Twin U-Katlı Labirent — Proje 1 (280×500×1496 mm)</h2>
+        <div class="gallery-grid" id="gallery-grid-atwin"></div>
       </div>
     </div>
   </section>
@@ -1479,20 +1415,81 @@
         <div class="page-header">
           <div>
             <h1>CAD, CNC &amp; Teknik Veri İndirme Merkezi</h1>
-            <p>SketchUp / Blender / FreeCAD (.dae), 3D inceleme/baskı (.stl), CNC kesim (.dxf) ve ana JSON verisi.</p>
+            <p>SketchUp / Blender / FreeCAD (.dae), 3D inceleme/baskı (.stl), CNC kesim (.dxf) ve ana JSON verileri.</p>
           </div>
           <span class="repo-badge">Doğrulanmış Dosya Boyutları</span>
         </div>
 
-        <div id="downloads-root">
-          <!-- Populated via JS -->
-        </div>
+        <h2 class="group-heading first">Salon S3 FAST — Alt 3B (220×424×1220 mm) <span class="pill-inline">27,439–33,173 TL / Çift · 2 Plaka</span></h2>
+        <div class="dl-grid" id="dl-grid-s3"></div>
 
         <div class="spec-table-wrap">
           <table class="spec-table">
             <thead>
               <tr>
-                <th>Parametre</th>
+                <th>Parametre (Salon S3 FAST — Alt 3B)</th>
+                <th>Kilitli Değer</th>
+                <th>Açıklama</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Dış Ölçüler (G × D × Y)</td>
+                <td class="mono">220 × 424 × 1220 mm</td>
+                <td>18 mm Huş Kontrplak BB/BB · Düz 90° kenar · 12/12 sıfır kenar</td>
+              </tr>
+              <tr>
+                <td>Sürücü Dizilimi (Ayna Çift SOL/SAĞ)</td>
+                <td class="mono">SB16FRPC25-7 + SB20PFCR30-8</td>
+                <td>Üst ön SB16 (Z=1128, +3.5 mm üst dudak), dış yan SB20 (Y=286, Z=574)</td>
+              </tr>
+              <tr>
+                <td>Üst Kapalı Kutu (SB16)</td>
+                <td class="mono">10.12 L</td>
+                <td>fc = 88.7 Hz · Qtc = 0.927 · sızdırmaz ara bölme (Z=1036..1054)</td>
+              </tr>
+              <tr>
+                <td>Alt Konik U-MLTL (SB20 · Seçenek P2)</td>
+                <td class="mono">67.91 L (min 67.74 L)</td>
+                <td>Rear Leg 1 (240 mm, 441.6 cm²) → Front Leg 2 (130 mm, 239.2 cm²), 1.85:1</td>
+              </tr>
+              <tr>
+                <td>Alt Ön Düz Slot Port</td>
+                <td class="mono">184 × 35 × 90 mm</td>
+                <td>Z = 18..53 mm zemin ağızlı · 58 mm arka dönüş boşluğu · 64.4 cm²</td>
+              </tr>
+              <tr>
+                <td>Oda İçi Bas &amp; 3D Oda Düzlüğü</td>
+                <td class="ok">31.2 / 24.4 Hz · std 1.77 dB</td>
+                <td>2π: 45.3 / 33.1 Hz · 33° Y40 pp = 7.5 dB · GD_pk = 11.9 ms · vp10 = 5.1 m/s</td>
+              </tr>
+              <tr>
+                <td>Pasif Filtre (XO-B4★ · 4 Parça)</td>
+                <td class="ok">Zmin = 4.26 Ω @ 1448 Hz</td>
+                <td>100 µF + 22 Ω (SB16) · 5.6 mH + 47 µF ters faz (SB20) · HK 3390 UYUMLU</td>
+              </tr>
+              <tr>
+                <td>CNC Yerleşimi &amp; Kütle</td>
+                <td class="mono">2 Plaka · 27.60 kg/kabin</td>
+                <td>26 parça · %65.1 BBox (S1 %80.7 / S2 %49.5) · 24.35 kg huş/kabin</td>
+              </tr>
+              <tr>
+                <td>Çift Kabin Bütçesi (KDV %20 Dahil)</td>
+                <td class="mono">27,439 – 33,173 TL</td>
+                <td>Sürücü + 2 plaka huş + CNC + XO-B4★ + donanım &amp; yalıtım</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="group-heading">A-Twin U-Katlı Labirent — Proje 1 (280×500×1496 mm)</h2>
+        <div class="dl-grid" id="dl-grid-atwin"></div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Parametre (A-Twin — Proje 1)</th>
                 <th>45 cm Referans</th>
                 <th>50 cm Kilitli (Final)</th>
                 <th>Fark (Δ)</th>
@@ -1506,76 +1503,28 @@
                 <td>+50 D / +100 Y</td>
               </tr>
               <tr>
-                <td>Baza &amp; Ayak</td>
-                <td>300 × 470 × 36 + 9 mm</td>
-                <td class="mono">300 × 520 × 36 + 9 mm</td>
-                <td>+50 mm derinlik</td>
-              </tr>
-              <tr>
-                <td>İç Tünel Kesiti &amp; Yol (L_phys == L_sim)</td>
+                <td>Sürücü &amp; İç Tünel (L_phys == L_sim)</td>
                 <td>483.1 cm² · 2.534 m</td>
-                <td class="mono">544.1 cm² · 2.650 m</td>
+                <td class="mono">2× SB20FRPC30-8 · 544.1 cm² · 2.650 m</td>
                 <td>+61 cm² / +116 mm</td>
               </tr>
               <tr>
-                <td>Alt Ön Düz Slot Port (L-Birleşim)</td>
-                <td>244 × 64 × 234 mm</td>
-                <td class="mono">244 × 120 × 259 mm</td>
-                <td>292.8 cm² alan</td>
+                <td>Oda İçi f3 / f6 · Ripple (50–250 Hz)</td>
+                <td>30.6 / 22.8 Hz · 7.40 dB</td>
+                <td class="ok">28.2 / 21.3 Hz · 5.90 dB</td>
+                <td>-2.4 Hz / -1.50 dB</td>
               </tr>
               <tr>
-                <td>Köşe Yansıtıcıları &amp; Mıknatıs Boşluğu</td>
-                <td>3× 70×70 · 128.7 mm</td>
-                <td class="mono">3× 80×80 (45°) · 153.7 mm</td>
-                <td>+25.0 mm boşluk</td>
+                <td>Minimum Empedans / Port Hızı @10W</td>
+                <td>3.39 Ω / 3.24 m/s</td>
+                <td class="mono">3.41 Ω / 1.78 m/s</td>
+                <td>GD_pk = 7.91 ms</td>
               </tr>
               <tr>
-                <td>Oda İçi Tahmini f3 / f6</td>
-                <td>30.6 / 22.8 Hz</td>
-                <td class="mono">28.2 / 21.3 Hz</td>
-                <td>-2.4 / -1.5 Hz</td>
-              </tr>
-              <tr>
-                <td>2π Açık Alan f3 / f6</td>
-                <td>39.7 / 32.4 Hz</td>
-                <td class="mono">37.7 / 30.6 Hz</td>
-                <td>-2.0 / -1.8 Hz</td>
-              </tr>
-              <tr>
-                <td>Maks Temiz SPL (35 / 30 Hz @ 1 m 2π)</td>
-                <td>100.8 / 100.3 dB</td>
-                <td class="mono">101.2 / 100.4 dB</td>
-                <td>+0.4 / +0.1 dB</td>
-              </tr>
-              <tr>
-                <td>50–250 Hz Dalgalanma (Ripple)</td>
-                <td>7.40 dB</td>
-                <td class="mono">5.90 dB</td>
-                <td>-1.50 dB (düz!)</td>
-              </tr>
-              <tr>
-                <td>Grup Gecikmesi (GD_pk) / Port Hızı @10W</td>
-                <td>8.08 ms / 3.24 m/s</td>
-                <td class="mono">7.91 ms / 1.78 m/s</td>
-                <td>-0.17 ms / -1.46 m/s</td>
-              </tr>
-              <tr>
-                <td>Minimum Empedans (2.7 mH DCR 0.32 Ω)</td>
-                <td>3.39 Ω</td>
-                <td class="mono">3.41 Ω @ 158 Hz</td>
-                <td>+0.02 Ω</td>
-              </tr>
-              <tr>
-                <td>Çift Kabin CNC Yerleşimi (3 Plaka)</td>
-                <td>38 parça · BBox %65.6</td>
-                <td class="mono">38 parça · BBox %74.3 (min 14 mm)</td>
-                <td>Aynı 3 plaka!</td>
-              </tr>
-              <tr>
-                <td>Kabin Kütlesi (tek)</td>
-                <td>38.9 kg</td>
-                <td class="mono">43.3 kg (38.8 kg huş)</td>
-                <td>+4.4 kg</td>
+                <td>Çift Kabin CNC Yerleşimi &amp; Kütle</td>
+                <td>38 parça · 38.9 kg/kabin</td>
+                <td class="mono">3 Plaka (%74.3) · 43.3 kg/kabin</td>
+                <td>38.8 kg huş/kabin</td>
               </tr>
             </tbody>
           </table>
@@ -1606,51 +1555,212 @@
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
     /* =========================================================================
-     * 1. COORDINATE TRANSFORM & CLIPPING PLANE SIGN DERIVATION
+     * 1. COORDINATE TRANSFORM & DYNAMIC Box3 CLIPPING PLANE DERIVATION
      * -------------------------------------------------------------------------
-     * Source GLB (`assets/folded_mltl.glb`) uses Z-UP millimeters:
-     *   x_mm ∈ [-150..+150]   (width, left=-X, right=+X)
-     *   y_mm ∈ [-10..+510]    (depth, front baffle Y=0 facing -Y, rear Y=500)
-     *   z_mm ∈ [0..1496]      (height, floor=0, top=1496, top driver=1000)
+     * Source GLBs use Z-UP millimeters:
+     *   • S3 Alt 3B LEFT : X ∈ [0..220],   Y ∈ [0..424],   Z ∈ [0..1220]
+     *   • S3 Alt 3B PAIR : X ∈ [-324..324],Y ∈ [-3..436],  Z ∈ [0..1220]
+     *   • A-Twin MLTL    : X ∈ [-150..150],Y ∈ [-10..510], Z ∈ [0..1496]
      *
-     * On the speaker root Group we apply:
+     * On each model root Group we apply:
      *   root.rotation.x = -Math.PI / 2;
      *   root.scale.setScalar(0.001);
      *
-     * Right-handed rotation Rx(-90°):
+     * Right-handed Rx(-90°) maps (x, y, z)_mm → (x, z, -y)_m:
      *   x_three =  x_mm * 0.001               (right = +X)
      *   y_three =  z_mm * 0.001               (up    = +Y)
      *   z_three = -y_mm * 0.001               (front = +Z, rear = -Z)
      *
      * Three.js clipping keeps fragments where:  dot(normal, p_world) + constant >= 0
-     *
-     *  • X-axis slice at val_mm:
-     *      flip=false (keep left, x_mm <= val_mm):
-     *          normal=(-1, 0, 0), constant = +val_mm * 0.001
-     *      flip=true  (keep right, x_mm >= val_mm):
-     *          normal=(+1, 0, 0), constant = -val_mm * 0.001
-     *
-     *  • Y-axis depth slice at val_mm (note z_three = -y_mm * 0.001):
-     *      flip=false (keep rear, y_mm >= val_mm => -z_three >= val_mm*0.001):
-     *          normal=(0, 0, -1), constant = -val_mm * 0.001
-     *      flip=true  (keep front, y_mm <= val_mm => +z_three >= -val_mm*0.001):
-     *          normal=(0, 0, +1), constant = +val_mm * 0.001
-     *
-     *  • Z-axis height slice at val_mm (y_three = z_mm * 0.001):
-     *      flip=false (keep lower, z_mm <= val_mm => -y_three + val_mm*0.001 >= 0):
-     *          normal=(0, -1, 0), constant = +val_mm * 0.001
-     *      flip=true  (keep upper, z_mm >= val_mm => +y_three - val_mm*0.001 >= 0):
-     *          normal=(0, +1, 0), constant = -val_mm * 0.001
+     *   • X slice at val_mm: flip=false → (-1,0,0), +val*0.001 | flip=true → (+1,0,0), -val*0.001
+     *   • Y slice at val_mm: flip=false → (0,0,-1), -val*0.001 | flip=true → (0,0,+1), +val*0.001
+     *   • Z slice at val_mm: flip=false → (0,-1,0), +val*0.001 | flip=true → (0,+1,0), -val*0.001
      * ========================================================================= */
 
-    const CAB_HEIGHT_MM = 1496;
-    const CAB_DEPTH_MM = 500;
+    const MODELS = {
+      s3_left: {
+        key: 's3_left',
+        url: 'assets/s3_alt3b_left.glb',
+        topbarSub: 'Salon S3 Alt 3B · 220×424×1220 · 2 Plaka',
+        topbarBadge: '18 mm Huş · Düz 90° Kenar',
+        hudTitle: 'Salon S3 FAST — Alt 3B',
+        hudPill: 'SOL · Ayna Çift',
+        hudStats: [
+          ['Ölçü', '220×424×1220'],
+          ['Kütle', '27.60 kg'],
+          ['Üst Kutu', '10.12 L'],
+          ['U-MLTL', '67.91 L'],
+          ['Oda Bas', '31.2/24.4 Hz'],
+          ['Z_min', '4.26 Ω']
+        ],
+        summaryLabel: 'S3 Alt 3B Özet (SOL Kabin)',
+        summaryChips: [
+          ['Sürücüler', 'SB16 + SB20'],
+          ['3D Oda std', '1.77 dB'],
+          ['Alt Port', '184×35×90'],
+          ['XO-B4★', '4.26 Ω (SAFE)'],
+          ['2 Plaka', '26 parça (%65.1)'],
+          ['Çift Bütçe', '27.4–33.2k TL']
+        ],
+        presetLabels: {
+          cutaway: 'İç Yan Açık',
+          center_x: 'Kesit X=110',
+          plan_z: 'Plan Z=1128',
+          upper_cut: 'Üst Oda & Dönüş',
+          lower_cut: 'Alt Port & XO',
+          detailCam: 'Port & XO'
+        },
+        earZ: 1128,
+        earLabel: 'SB16 Ekseni Barı (Z = 1128 mm)',
+        earText: 'SB16FRPC25-7 Ekseni · Z = 1128 mm (+3.5 mm üst dudak)',
+        flowText: 'Konik U-MLTL: Rear Leg 1 (240) → Üst U (130) → Front Leg 2 (130) → Port',
+        explodeNote: 'U-bölme duvarı (P8) merkezde sabit kalır',
+        coordNote: 'CAD Z-UP mm (SOL: X=0..220, Y=0..424, Z=0..1220). Three.js Rx(-90°) ile Ön=+Z, Arka=-Z, Yukarı=+Y. Kutu sınırları (Box3) otomatik hesaplanır.',
+        defaultClip: { x: 110, y: 212, z: 1128 },
+        arrows: [
+          // Option P2 Tapered U-MLTL: SB20 drives Rear Leg 1 (Y=286) UP -> Top U-turn (Z=971) -> Front Leg 2 (Y=82) DOWN -> floor slot port (Z=35.5)
+          { s: [110, 286, 595], e: [110, 286, 945], c: 0x38bdf8 },
+          { s: [110, 286, 971], e: [110, 82, 971], c: 0x7dd3fc },
+          { s: [110, 82, 940], e: [110, 82, 92], c: 0x34d399 },
+          { s: [110, 118, 36], e: [110, -52, 36], c: 0x34d399 }
+        ],
+        hideOnCutaway: (n) => n.startsWith('P2_SIDE_INNER'),
+        isOuterShell: (n) => /^(P1_SIDE_OUTER|P2_SIDE_INNER|P3_FRONT_Flat90|P4_REAR|P5_TOP|P6_BOT)/.test(n),
+        detailView: { pos: [0.58, 0.25, 0.42], target: [0.11, 0.14, -0.22] },
+        upperView: { pos: [0.56, 1.06, 0.02], target: [0.11, 1.04, -0.20] },
+        lowerView: { pos: [0.62, 0.18, -0.05], target: [0.11, 0.11, -0.18] }
+      },
+      s3_pair: {
+        key: 's3_pair',
+        url: 'assets/s3_alt3b_pair.glb',
+        topbarSub: 'Salon S3 Alt 3B · SOL + SAĞ Ayna Çift',
+        topbarBadge: '2× 27.60 kg · Dışa Bakan SB20',
+        hudTitle: 'Salon S3 FAST — Çift',
+        hudPill: 'SOL + SAĞ · 2 Plaka',
+        hudStats: [
+          ['Tek Ölçü', '220×424×1220'],
+          ['SB20 Yüz', 'SOL -X / SAĞ +X'],
+          ['Üst Kutu', '10.12 L'],
+          ['U-MLTL', '67.91 L'],
+          ['Oda Bas', '31.2/24.4 Hz'],
+          ['Bütçe', '27.4–33.2k TL']
+        ],
+        summaryLabel: 'S3 Alt 3B Özet (Ayna Çift)',
+        summaryChips: [
+          ['Sürücüler', '2× SB16 + 2× SB20'],
+          ['3D Oda std', '1.77 dB'],
+          ['XO-B4★', '4.26 Ω (HK 3390)'],
+          ['CNC Plaka', '2× 1250×2500'],
+          ['Toplam Parça', '26 (%65.1 BBox)'],
+          ['Kütle / Adet', '27.60 kg']
+        ],
+        presetLabels: {
+          cutaway: 'Sağ Yan Açık',
+          center_x: 'Kesit X=0',
+          plan_z: 'Plan Z=1128',
+          upper_cut: 'Üst Oda & Dönüş',
+          lower_cut: 'Alt Port & XO',
+          detailCam: 'Yan SB20'
+        },
+        earZ: 1128,
+        earLabel: 'SB16 Ekseni Barı (Z = 1128 mm)',
+        earText: 'Ortak SB16FRPC25-7 Ekseni · Z = 1128 mm',
+        flowText: 'Çift Konik U-MLTL: SOL (X=-210) & SAĞ (X=+210)',
+        explodeNote: 'U-bölme duvarları merkezde sabit kalır',
+        coordNote: 'CAD Z-UP mm (PAIR: X=-324..+324, Y=-3..436, Z=0..1220). Dışa bakan SB20 sürücüler X=-321.6 / +321.6 mm.',
+        defaultClip: { x: 0, y: 212, z: 1128 },
+        arrows: [
+          { s: [-210, 286, 595], e: [-210, 286, 945], c: 0x38bdf8 },
+          { s: [-210, 286, 971], e: [-210, 82, 971], c: 0x7dd3fc },
+          { s: [-210, 82, 940], e: [-210, 82, 92], c: 0x34d399 },
+          { s: [-210, 118, 36], e: [-210, -52, 36], c: 0x34d399 },
+          { s: [210, 286, 595], e: [210, 286, 945], c: 0x38bdf8 },
+          { s: [210, 286, 971], e: [210, 82, 971], c: 0x7dd3fc },
+          { s: [210, 82, 940], e: [210, 82, 92], c: 0x34d399 },
+          { s: [210, 118, 36], e: [210, -52, 36], c: 0x34d399 }
+        ],
+        hideOnCutaway: (n) => n.startsWith('SAG_P1_SIDE_OUTER'),
+        isOuterShell: (n) => /^(P1_SIDE_OUTER|P2_SIDE_INNER|P3_FRONT_Flat90|P4_REAR|P5_TOP|P6_BOT)/.test(n.replace(/^(SOL|SAG)_/, '')),
+        detailView: { pos: [0.95, 0.62, 0.35], target: [0.21, 0.57, -0.28] },
+        upperView: { pos: [0.85, 1.15, 0.45], target: [0.0, 1.05, -0.21] },
+        lowerView: { pos: [0.92, 0.25, 0.48], target: [0.0, 0.14, -0.21] }
+      },
+      atwin: {
+        key: 'atwin',
+        url: 'assets/folded_mltl.glb',
+        topbarSub: 'A-Twin U-Katlı MLTL · 280×500×1496 · 3 Plaka',
+        topbarBadge: 'L = 2.650 m · Düz 90° Kenar',
+        hudTitle: 'A-Twin U-Katlı MLTL · 50 cm',
+        hudPill: 'Proje 1 · 2× SB20',
+        hudStats: [
+          ['Yol L', '2.650 m'],
+          ['S_tünel', '544.1 cm²'],
+          ['Boy', '1496 mm'],
+          ['Kütle', '43.3 kg'],
+          ['Ön Port', '244×120×259'],
+          ['Z_min', '3.41 Ω']
+        ],
+        summaryLabel: 'A-Twin Özet (Proje 1)',
+        summaryChips: [
+          ['Katlanmış Yol', 'L = 2.650 m'],
+          ['Oda f3 / f6', '28.2 / 21.3 Hz'],
+          ['Ripple (50–250)', '5.90 dB'],
+          ['Mıknatıs → Duvar', '153.7 mm'],
+          ['GD 40 / Pik', '7.7 / 7.9 ms'],
+          ['Port Hızı @10W', '1.78 m/s']
+        ],
+        presetLabels: {
+          cutaway: 'Sağ Yan Açık',
+          center_x: 'Kesit X=0',
+          plan_z: 'Plan Z=1000',
+          upper_cut: 'Üst U-Dönüş',
+          lower_cut: 'Alt Ön Port',
+          detailCam: 'Tünel & Port'
+        },
+        earZ: 1000,
+        earLabel: 'Kulak Hizası Barı (Z = 1000 mm)',
+        earText: 'Kulak Hizası Ekseni · Z = 1000 mm',
+        flowText: 'U-Katlı Hava Yolu · L = 2.650 m (2× 223 mm)',
+        explodeNote: 'Labirent duvarı merkezde sabit kalır',
+        coordNote: 'CAD Z-UP mm (Ön Y=0, Orta duvar Y=241..259, Arka Y=500, Tavan Z=1496). Three.js Rx(-90°) ile Ön=+Z, Arka=-Z, Yukarı=+Y.',
+        defaultClip: { x: 0, y: 250, z: 1000 },
+        arrows: [
+          { s: [0, 146, 265], e: [0, 146, 1275], c: 0x38bdf8 },
+          { s: [0, 146, 1366], e: [0, 370, 1366], c: 0x7dd3fc },
+          { s: [0, 370, 1310], e: [0, 370, 170], c: 0x34d399 },
+          { s: [0, 370, 123], e: [0, -65, 123], c: 0x34d399 }
+        ],
+        hideOnCutaway: (n) => n.startsWith('Right_Side_Panel'),
+        isOuterShell: (n) => /^(Left_Side_Panel|Right_Side_Panel|Front_Baffle_Flat90|Rear_Panel|Top_Panel|Bottom_Panel|Plinth_Layer_)/.test(n),
+        detailView: { pos: [0.98, 0.45, 0.50], target: [0, 0.26, -0.22] },
+        upperView: { pos: [0.88, 1.34, 0.06], target: [0, 1.34, -0.25] },
+        lowerView: { pos: [0.80, 0.23, 0.10], target: [0, 0.14, -0.24] }
+      }
+    };
 
-    const RENDERS_DATA = [
+    /* ── Renders & Downloads Data (Byte-Verified) ── */
+    const RENDERS_S3 = [
+      {
+        src: 'assets/renders/render_s3_03_alt3b_assembly_and_section.png',
+        badge: 'PAFTA S3-03',
+        title: 'Salon S3 Alt 3B — Ayna Çift, Dış Yan & Konik U-MLTL Kesit',
+        desc: 'SOL/SAĞ dışa bakan SB20, düz 90° ön yüz (+3.5 mm SB16 üst dudak), 10.12 L kapalı oda, 67.91 L konik U-MLTL ve 27.60 kg/kabin.',
+        wide: true
+      },
+      {
+        src: 'assets/renders/render_s3_04_alt3b_cnc_nesting_2sheets.png',
+        badge: 'CNC S3-04',
+        title: '2 Plaka CNC Yerleşimi — Çift Kabin (26 Parça)',
+        desc: '1250×2500 mm 18 mm huş; S1 10 parça (%80.7, 16 mm boşluk), S2 16 parça (%49.5, 20 mm boşluk, ~0.68 m² spare).',
+        wide: true
+      }
+    ];
+
+    const RENDERS_ATWIN = [
       {
         src: 'assets/renders/render_08_folded_mltl_assembly_and_section.png',
         badge: 'PAFTA 08',
-        title: '50 cm U-Katlı Labirent (Folded MLTL) — Montaj, Cutaway & Kesit',
+        title: 'A-Twin 50 cm U-Katlı Labirent — Montaj, Cutaway & Kesit',
         desc: 'Dış 3/4 görünüm, sağ yan açık perspektif, X = 0 düşey kesit (2.650 m yol, 223/223 kol) ve 45→50 cm tablosu.',
         wide: true
       },
@@ -1658,7 +1768,7 @@
         src: 'assets/renders/render_09_folded_mltl_cnc_nesting.png',
         badge: 'CNC 09',
         title: '3 Plaka CNC Yerleşimi — Çift Kabin (38 Parça, 50 cm)',
-        desc: '1250×2500 mm 18 mm huş kontrplak; simetrik P1L/P1R (482×1451) tam boy lambo kanalları, %74.3 BBox verimi, 14.0 mm min boşluk.'
+        desc: '1250×2500 mm 18 mm huş; simetrik P1L/P1R (482×1451) tam boy lambo kanalları, %74.3 BBox verimi, 14.0 mm min boşluk.'
       },
       {
         src: 'assets/renders/render_07_br_vs_folded_labyrinth_section.png',
@@ -1668,52 +1778,52 @@
       }
     ];
 
-    const DOWNLOAD_GROUPS = [
-      {
-        title: '3D Montaj & Katı Model Dosyaları',
-        items: [
-          { name: 'Tam Montaj COLLADA (SketchUp / Blender)', file: 'ATwin_FoldedMLTL_18mmBirch.dae', fmt: 'dae', size: '1.52 MB' },
-          { name: 'Tam Montaj Mesh (STL)', file: 'ATwin_FoldedMLTL_18mmBirch.stl', fmt: 'stl', size: '1.15 MB' }
-        ]
-      },
-      {
-        title: 'AutoCAD Mimari Kesit & CNC Kesim Paftaları (DXF)',
-        items: [
-          { name: 'Mimari Görünüşler & Kesit A-A / B-B / C-C', file: 'ATwin_FoldedMLTL_Architectural_Views.dxf', fmt: 'dxf', size: '99.4 KB' },
-          { name: 'CNC Nesting — Çift Kabin (3 Plaka, 38 Parça)', file: 'ATwin_FoldedMLTL_CNC_Nesting_Pair.dxf', fmt: 'dxf', size: '121.3 KB' }
-        ]
-      },
-      {
-        title: 'Ana Mühendislik Verisi (JSON)',
-        items: [
-          { name: 'A-Twin Folded MLTL Master Spec (50 cm · Düz 90°)', file: 'atwin_folded_mltl_master.json', fmt: 'json', size: '20.4 KB' }
-        ]
-      }
+    const ALL_RENDERS = [...RENDERS_S3, ...RENDERS_ATWIN];
+
+    const DOWNLOADS_S3 = [
+      { name: 'Çift Kabin COLLADA (SOL + SAĞ)', file: 'S3_Alt3B_18mmBirch_PAIR.dae', fmt: 'dae', size: '2.16 MB' },
+      { name: 'Tek Kabin COLLADA (SOL)', file: 'S3_Alt3B_18mmBirch_LEFT.dae', fmt: 'dae', size: '1.07 MB' },
+      { name: 'Tek Kabin Mesh (SOL · STL)', file: 'S3_Alt3B_18mmBirch_LEFT.stl', fmt: 'stl', size: '822.2 KB' },
+      { name: 'Tek Kabin Mesh (SAĞ · STL)', file: 'S3_Alt3B_18mmBirch_RIGHT.stl', fmt: 'stl', size: '822.2 KB' },
+      { name: 'Mimari Görünüşler & Kesit (DXF)', file: 'S3_Alt3B_Architectural_Views.dxf', fmt: 'dxf', size: '66.2 KB' },
+      { name: '2 Plaka CNC Nesting — Çift (DXF)', file: 'S3_Alt3B_CNC_Nesting_Pair_2Sheets.dxf', fmt: 'dxf', size: '84.4 KB' },
+      { name: 'S3 Alt 3B Master Spec (JSON)', file: 's3_alt3b_master.json', fmt: 'json', size: '20.2 KB' }
     ];
 
-    /* ── Render Gallery & Downloads DOM ── */
-    const galleryGrid = document.getElementById('gallery-grid');
-    RENDERS_DATA.forEach((item, idx) => {
-      const card = document.createElement('article');
-      card.className = 'render-card' + (item.wide ? ' wide' : '');
-      card.innerHTML = `
-        <div class="render-thumb-wrap">
-          <span class="render-badge">${item.badge}</span>
-          <img src="${item.src}" alt="${item.title}" loading="lazy" />
-        </div>
-        <div class="render-body">
-          <div class="render-title">${item.title}</div>
-          <div class="render-desc">${item.desc}</div>
-        </div>`;
-      card.addEventListener('click', () => openLightbox(idx));
-      galleryGrid.appendChild(card);
-    });
+    const DOWNLOADS_ATWIN = [
+      { name: 'Tam Montaj COLLADA (SketchUp / Blender)', file: 'ATwin_FoldedMLTL_18mmBirch.dae', fmt: 'dae', size: '1.52 MB' },
+      { name: 'Tam Montaj Mesh (STL)', file: 'ATwin_FoldedMLTL_18mmBirch.stl', fmt: 'stl', size: '1.15 MB' },
+      { name: 'Mimari Görünüşler & Kesit A-A / B-B / C-C', file: 'ATwin_FoldedMLTL_Architectural_Views.dxf', fmt: 'dxf', size: '99.4 KB' },
+      { name: 'CNC Nesting — Çift Kabin (3 Plaka, 38 Parça)', file: 'ATwin_FoldedMLTL_CNC_Nesting_Pair.dxf', fmt: 'dxf', size: '121.3 KB' },
+      { name: 'A-Twin Folded MLTL Master Spec (JSON)', file: 'atwin_folded_mltl_master.json', fmt: 'json', size: '20.4 KB' }
+    ];
 
-    const downloadsRoot = document.getElementById('downloads-root');
-    DOWNLOAD_GROUPS.forEach((grp) => {
-      const sec = document.createElement('div');
-      sec.className = 'dl-group';
-      const cardsHtml = grp.items.map((it) => `
+    /* ── Render Galleries & Downloads DOM ── */
+    function populateGallery(elId, list, offset) {
+      const root = document.getElementById(elId);
+      list.forEach((item, idx) => {
+        const card = document.createElement('article');
+        card.className = 'render-card' + (item.wide ? ' wide' : '');
+        card.innerHTML = `
+          <div class="render-thumb-wrap">
+            <span class="render-badge">${item.badge}</span>
+            <img src="${item.src}" alt="${item.title}" loading="lazy" />
+          </div>
+          <div class="render-body">
+            <div class="render-title">${item.title}</div>
+            <div class="render-desc">${item.desc}</div>
+          </div>`;
+        card.addEventListener('click', () => openLightbox(offset + idx));
+        root.appendChild(card);
+      });
+    }
+
+    populateGallery('gallery-grid-s3', RENDERS_S3, 0);
+    populateGallery('gallery-grid-atwin', RENDERS_ATWIN, RENDERS_S3.length);
+
+    function populateDownloads(elId, items) {
+      const root = document.getElementById(elId);
+      root.innerHTML = items.map((it) => `
         <div class="dl-card">
           <div class="dl-info">
             <div class="dl-name">${it.name}</div>
@@ -1725,9 +1835,10 @@
           </div>
           <a class="dl-btn" href="assets/downloads/${it.file}" download="${it.file}">İndir ↓</a>
         </div>`).join('');
-      sec.innerHTML = `<h2 class="dl-group-title">${grp.title}</h2><div class="dl-grid">${cardsHtml}</div>`;
-      downloadsRoot.appendChild(sec);
-    });
+    }
+
+    populateDownloads('dl-grid-s3', DOWNLOADS_S3);
+    populateDownloads('dl-grid-atwin', DOWNLOADS_ATWIN);
 
     /* ── Lightbox State ── */
     let lbIndex = 0;
@@ -1737,29 +1848,21 @@
     const lbDesc = document.getElementById('lb-desc');
 
     function showLightboxImage(idx) {
-      lbIndex = (idx + RENDERS_DATA.length) % RENDERS_DATA.length;
-      const item = RENDERS_DATA[lbIndex];
+      lbIndex = (idx + ALL_RENDERS.length) % ALL_RENDERS.length;
+      const item = ALL_RENDERS[lbIndex];
       lbImg.src = item.src;
       lbImg.alt = item.title;
       lbTitle.textContent = `${item.badge} — ${item.title}`;
       lbDesc.textContent = item.desc;
     }
 
-    function openLightbox(idx) {
-      showLightboxImage(idx);
-      lightbox.classList.add('open');
-    }
-
-    function closeLightbox() {
-      lightbox.classList.remove('open');
-    }
+    function openLightbox(idx) { showLightboxImage(idx); lightbox.classList.add('open'); }
+    function closeLightbox() { lightbox.classList.remove('open'); }
 
     document.getElementById('lb-close').addEventListener('click', closeLightbox);
     document.getElementById('lb-prev').addEventListener('click', () => showLightboxImage(lbIndex - 1));
     document.getElementById('lb-next').addEventListener('click', () => showLightboxImage(lbIndex + 1));
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
 
     /* ── Procedural Baltic Birch PBR Textures ── */
     function makeBirchTexture(baseHex, grainHex, warmShift) {
@@ -1769,7 +1872,6 @@
       const ctx = c.getContext('2d');
       ctx.fillStyle = baseHex;
       ctx.fillRect(0, 0, 512, 512);
-
       for (let i = 0; i < 240; i++) {
         const y = (i / 240) * 512 + (Math.sin(i * 1.7) * 2.5);
         const h = 0.8 + ((i * 37) % 10) * 0.22;
@@ -1779,8 +1881,7 @@
         ctx.beginPath();
         ctx.moveTo(0, y);
         for (let x = 0; x <= 512; x += 64) {
-          const wave = Math.sin(x * 0.012 + i * 0.31) * (3 + warmShift);
-          ctx.lineTo(x, y + wave);
+          ctx.lineTo(x, y + Math.sin(x * 0.012 + i * 0.31) * (3 + warmShift));
         }
         ctx.lineTo(512, y + h);
         ctx.lineTo(0, y + h);
@@ -1831,16 +1932,10 @@
       const buckets = new Map();
       const keys = new Array(count);
       for (let i = 0; i < count; i++) {
-        const kx = Math.round(posAttr.getX(i) * 100);
-        const ky = Math.round(posAttr.getY(i) * 100);
-        const kz = Math.round(posAttr.getZ(i) * 100);
-        const key = `${kx},${ky},${kz}`;
+        const key = `${Math.round(posAttr.getX(i) * 100)},${Math.round(posAttr.getY(i) * 100)},${Math.round(posAttr.getZ(i) * 100)}`;
         keys[i] = key;
         let list = buckets.get(key);
-        if (!list) {
-          list = [];
-          buckets.set(key, list);
-        }
+        if (!list) { list = []; buckets.set(key, list); }
         list.push(Math.floor(i / 3));
       }
 
@@ -1858,9 +1953,7 @@
           const ny = faceNormals[tAdj * 3 + 1];
           const nz = faceNormals[tAdj * 3 + 2];
           if (nx * nx0 + ny * ny0 + nz * nz0 >= cosLimit) {
-            sx += nx;
-            sy += ny;
-            sz += nz;
+            sx += nx; sy += ny; sz += nz;
           }
         }
         const len = Math.hypot(sx, sy, sz) || 1;
@@ -1870,9 +1963,7 @@
       }
 
       nonIndexed.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
-      if (nonIndexed.attributes.color) {
-        nonIndexed.deleteAttribute('color');
-      }
+      if (nonIndexed.attributes.color) nonIndexed.deleteAttribute('color');
       if (!nonIndexed.attributes.uv) {
         const uvs = new Float32Array(count * 2);
         for (let i = 0; i < count; i++) {
@@ -1883,16 +1974,9 @@
           const py = posAttr.getY(i);
           const pz = posAttr.getZ(i);
           let u, v;
-          if (ax >= ay && ax >= az) {
-            u = py / 450;
-            v = pz / 900;
-          } else if (ay >= ax && ay >= az) {
-            u = px / 300;
-            v = pz / 900;
-          } else {
-            u = px / 300;
-            v = py / 450;
-          }
+          if (ax >= ay && ax >= az) { u = py / 450; v = pz / 900; }
+          else if (ay >= ax && ay >= az) { u = px / 300; v = pz / 900; }
+          else { u = px / 300; v = py / 450; }
           uvs[i * 2] = u;
           uvs[i * 2 + 1] = v;
         }
@@ -1901,10 +1985,14 @@
       return nonIndexed;
     }
 
-    /* ── Material Palette Matching Exact Folded MLTL GLB Node Names ── */
-    function createMaterialForNode(nodeName, clipPlanes) {
-      const n = nodeName;
-      let isOuterWall = false;
+    /* ── Unified Material Palette (S3 Alt 3B SOL/SAG + A-Twin MLTL) ── */
+    function stripPairPrefix(nodeName) {
+      return nodeName.replace(/^(SOL|SAG)_/, '');
+    }
+
+    function createMaterialForNode(nodeName, clipPlanes, isOuterFn) {
+      const n = stripPairPrefix(nodeName);
+      const isOuterWall = isOuterFn(nodeName);
       let mat;
 
       const baseOpts = {
@@ -1913,192 +2001,118 @@
         clippingPlanes: clipPlanes
       };
 
-      // Outer cabinet shell turns translucent (0.22) in X-Ray mode
       if (
-        n.startsWith('Left_Side_Panel') ||
-        n.startsWith('Right_Side_Panel') ||
-        n.startsWith('Front_Baffle_Flat90') ||
-        n.startsWith('Rear_Panel') ||
-        n.startsWith('Top_Panel') ||
-        n.startsWith('Bottom_Panel')
+        n.startsWith('Left_Side_Panel') || n.startsWith('Right_Side_Panel') ||
+        n.startsWith('Front_Baffle_Flat90') || n.startsWith('Rear_Panel') ||
+        n.startsWith('Top_Panel') || n.startsWith('Bottom_Panel') ||
+        n.startsWith('P1_SIDE_OUTER') || n.startsWith('P2_SIDE_INNER') ||
+        n.startsWith('P3_FRONT_Flat90') || n.startsWith('P4_REAR') ||
+        n.startsWith('P5_TOP') || n.startsWith('P6_BOT') ||
+        n.includes('P11_XO_HATCH')
       ) {
-        isOuterWall = true;
-        mat = new THREE.MeshStandardMaterial({
-          ...baseOpts,
-          color: 0xffffff,
-          map: birchFaceTex,
-          roughness: 0.62,
-          metalness: 0.02
-        });
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xffffff, map: birchFaceTex, roughness: 0.62, metalness: 0.02 });
       } else if (n.startsWith('Plinth_Layer_')) {
-        isOuterWall = true;
-        mat = new THREE.MeshStandardMaterial({
-          ...baseOpts,
-          color: 0xe8d0ad,
-          map: birchPlinthTex,
-          roughness: 0.52,
-          metalness: 0.04
-        });
-      // Internal labyrinth architecture & leg braces ALWAYS stay solid in X-Ray mode
-      } else if (n.startsWith('Labyrinth_Center_Wall') || n.startsWith('Port_Roof_Floor')) {
-        mat = new THREE.MeshStandardMaterial({
-          ...baseOpts,
-          color: 0xf4dcba,
-          map: birchInternalTex,
-          roughness: 0.64,
-          metalness: 0.02
-        });
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xe8d0ad, map: birchPlinthTex, roughness: 0.52, metalness: 0.04 });
+      } else if (
+        n.startsWith('Labyrinth_Center_Wall') || n.startsWith('Port_Roof_Floor') ||
+        n.startsWith('P7_CHAMBER_FLOOR') || n.startsWith('P8_UDIV') || n.startsWith('P9_PORT_SHELF')
+      ) {
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xf4dcba, map: birchInternalTex, roughness: 0.64, metalness: 0.02 });
       } else if (n.startsWith('Reflector_')) {
-        mat = new THREE.MeshStandardMaterial({
-          ...baseOpts,
-          color: 0xf7cfa0,
-          map: birchReflectorTex,
-          roughness: 0.56,
-          metalness: 0.03
-        });
-      } else if (n.startsWith('Brace_')) {
-        mat = new THREE.MeshStandardMaterial({
-          ...baseOpts,
-          color: 0xeed8b8,
-          map: birchInternalTex,
-          roughness: 0.72,
-          metalness: 0.01
-        });
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xf7cfa0, map: birchReflectorTex, roughness: 0.56, metalness: 0.03 });
+      } else if (n.startsWith('Brace_') || n.startsWith('P10_BRACE_R1') || n.startsWith('P12_HATCH_RING') || n.startsWith('P13_TIE_RIB_L2')) {
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xeed8b8, map: birchInternalTex, roughness: 0.72, metalness: 0.01 });
       } else if (n.includes('Brass') || n.includes('Feet_Brass')) {
-        mat = new THREE.MeshStandardMaterial({
-          ...baseOpts,
-          color: 0xd4a644,
-          roughness: 0.28,
-          metalness: 0.88
-        });
-      } else if (n.includes('Coil_2_7mH_Copper')) {
-        mat = new THREE.MeshStandardMaterial({
-          ...baseOpts,
-          color: 0xd26a36,
-          roughness: 0.28,
-          metalness: 0.88
-        });
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xd4a644, roughness: 0.28, metalness: 0.88 });
+      } else if (n.includes('Copper')) {
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xd26a36, roughness: 0.28, metalness: 0.88 });
+      } else if (n.includes('IronCore')) {
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x525a66, roughness: 0.42, metalness: 0.86 });
+      } else if (n.includes('Caps_100uF_47uF')) {
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x265694, roughness: 0.44, metalness: 0.14 });
+      } else if (n.includes('Res_22Ohm_20W')) {
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xe5e7eb, roughness: 0.78, metalness: 0.04 });
+      } else if (n.includes('Res_Standoffs')) {
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xc2c8d2, roughness: 0.34, metalness: 0.88 });
       } else if (n.includes('M4_Bolts') || n.includes('Terminals')) {
-        mat = new THREE.MeshStandardMaterial({
-          ...baseOpts,
-          color: 0xc2c8d2,
-          roughness: 0.30,
-          metalness: 0.90
-        });
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xc2c8d2, roughness: 0.30, metalness: 0.90 });
       } else if (n.includes('SteelPlates')) {
-        mat = new THREE.MeshStandardMaterial({
-          ...baseOpts,
-          color: 0x3b414c,
-          roughness: 0.38,
-          metalness: 0.82
-        });
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x3b414c, roughness: 0.38, metalness: 0.82 });
       } else if (n.includes('Magnet')) {
-        mat = new THREE.MeshStandardMaterial({
-          ...baseOpts,
-          color: 0x262930,
-          roughness: 0.58,
-          metalness: 0.35
-        });
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x262930, roughness: 0.58, metalness: 0.35 });
       } else if (n.includes('PhasePlug')) {
-        mat = new THREE.MeshStandardMaterial({
-          ...baseOpts,
-          color: 0x2e323c,
-          roughness: 0.30,
-          metalness: 0.65
-        });
-      } else if (n.includes('Surround') || n.includes('Rubber') || n.includes('Binding_Post_Black')) {
-        mat = new THREE.MeshStandardMaterial({
-          ...baseOpts,
-          color: 0x181a1f,
-          roughness: 0.86,
-          metalness: 0.04
-        });
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x2e323c, roughness: 0.30, metalness: 0.65 });
+      } else if (n.includes('DustCap')) {
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x24262b, roughness: 0.82, metalness: 0.04 });
+      } else if (n.includes('Surround') || n.includes('Rubber') || n.includes('Binding_Post_Black') || n.includes('BindingPost_Black')) {
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x181a1f, roughness: 0.86, metalness: 0.04 });
       } else if (n.includes('Whizzer')) {
-        mat = new THREE.MeshStandardMaterial({
-          ...baseOpts,
-          color: 0x56514b,
-          roughness: 0.88,
-          metalness: 0.02
-        });
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x56514b, roughness: 0.88, metalness: 0.02 });
       } else if (n.includes('Cone')) {
-        mat = new THREE.MeshStandardMaterial({
-          ...baseOpts,
-          color: 0x3d3a36,
-          roughness: 0.86,
-          metalness: 0.04
-        });
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x3d3a36, roughness: 0.86, metalness: 0.04 });
       } else if (n.includes('Flange_Basket') || n.includes('Terminal_Cup_Plate')) {
-        mat = new THREE.MeshStandardMaterial({
-          ...baseOpts,
-          color: 0x1f2228,
-          roughness: 0.44,
-          metalness: 0.58
-        });
-      } else if (n.includes('Binding_Post_Red')) {
-        mat = new THREE.MeshStandardMaterial({
-          ...baseOpts,
-          color: 0xc22a2d,
-          roughness: 0.40,
-          metalness: 0.12
-        });
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x1f2228, roughness: 0.44, metalness: 0.58 });
+      } else if (n.includes('Binding_Post_Red') || n.includes('BindingPost_Red')) {
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xc22a2d, roughness: 0.40, metalness: 0.12 });
       } else if (n.includes('Crossover_PCB')) {
-        mat = new THREE.MeshStandardMaterial({
-          ...baseOpts,
-          color: 0x2c5a39,
-          roughness: 0.62,
-          metalness: 0.08
-        });
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x2c5a39, roughness: 0.62, metalness: 0.08 });
       } else if (n.includes('Coil_Bobbin_Flanges')) {
-        mat = new THREE.MeshStandardMaterial({
-          ...baseOpts,
-          color: 0x1e2127,
-          roughness: 0.65,
-          metalness: 0.05
-        });
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x1e2127, roughness: 0.65, metalness: 0.05 });
       } else {
-        mat = new THREE.MeshStandardMaterial({
-          ...baseOpts,
-          color: 0x9aa2b0,
-          roughness: 0.55,
-          metalness: 0.15
-        });
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x9aa2b0, roughness: 0.55, metalness: 0.15 });
       }
 
-      mat.userData = { isOuterWall, nodeName: n };
+      mat.userData = { isOuterWall, nodeName };
       return mat;
     }
 
     /* ── Exploded View Assembly Offsets (GLB Z-UP mm coordinates) ── */
     function getExplodeOffsetMm(nodeName) {
-      if (nodeName.startsWith('Driver_Top_SB20FRPC30') || nodeName.startsWith('Driver_Bot_SB20FRPC30')) {
-        return [0, -430, 0];
-      }
-      if (nodeName.startsWith('Front_Baffle_Flat90')) return [0, -240, 0];
-      if (nodeName.startsWith('Brace_F')) return [0, -110, 0];
-      if (nodeName.startsWith('Port_Roof_Floor')) return [0, -110, -22];
-      if (nodeName.startsWith('Reflector_TopFront')) return [0, -90, 125];
-      if (nodeName.startsWith('Reflector_TopRear')) return [0, 90, 125];
-      if (nodeName.startsWith('Reflector_BotRear')) return [0, 115, -55];
-      if (nodeName.startsWith('Brace_R')) return [0, 110, 0];
-      if (nodeName.startsWith('Right_Side_Panel')) return [310, 0, 0];
-      if (nodeName.startsWith('Left_Side_Panel')) return [-310, 0, 0];
-      if (nodeName.startsWith('Rear_Panel')) return [0, 295, 0];
-      if (nodeName.startsWith('Terminal_Cup_And_Coil')) return [0, 455, 0];
-      if (nodeName.startsWith('Top_Panel')) return [0, 0, 220];
-      if (nodeName.startsWith('Bottom_Panel')) return [0, 0, -100];
-      if (nodeName.startsWith('Plinth_Layer_2_Top')) return [0, 0, -175];
-      if (nodeName.startsWith('Plinth_Layer_1_Bot')) return [0, 0, -245];
-      if (nodeName.startsWith('Brass_Feet_4x')) return [0, 0, -320];
-      return [0, 0, 0]; // Labyrinth_Center_Wall stays anchored as the central spine
+      const n = stripPairPrefix(nodeName);
+      // S3 Alt 3B
+      if (n.startsWith('Driver_Top_SB16FRPC25')) return [0, -340, 0];
+      if (n.startsWith('Driver_Side_SB20PFCR30_SOL')) return [-360, 0, 0];
+      if (n.startsWith('Driver_Side_SB20PFCR30_SAG')) return [360, 0, 0];
+      if (n.startsWith('P1_SIDE_OUTER_SOL')) return [-210, 0, 0];
+      if (n.startsWith('P2_SIDE_INNER_SOL')) return [210, 0, 0];
+      if (n.startsWith('P1_SIDE_OUTER_SAG')) return [210, 0, 0];
+      if (n.startsWith('P2_SIDE_INNER_SAG')) return [-210, 0, 0];
+      if (n.startsWith('P3_FRONT_Flat90')) return [0, -190, 0];
+      if (n.startsWith('P4_REAR')) return [0, 210, 0];
+      if (n.startsWith('XO_B4_Service_Hatch')) return [0, 355, 0];
+      if (n.startsWith('P12_HATCH_RING')) return [0, 125, 0];
+      if (n.startsWith('P5_TOP')) return [0, 0, 185];
+      if (n.startsWith('P7_CHAMBER_FLOOR')) return [0, 0, 85];
+      if (n.startsWith('P6_BOT')) return [0, 0, -145];
+      if (n.startsWith('P9_PORT_SHELF')) return [0, -90, -30];
+      if (n.startsWith('P10_BRACE_R1')) return [0, 85, 0];
+      if (n.startsWith('P13_TIE_RIB_L2')) return [0, -95, 0];
+      if (n.startsWith('P8_UDIV')) return [0, 0, 0]; // anchored spine
+
+      // A-Twin MLTL
+      if (n.startsWith('Driver_Top_SB20FRPC30') || n.startsWith('Driver_Bot_SB20FRPC30')) return [0, -430, 0];
+      if (n.startsWith('Front_Baffle_Flat90')) return [0, -240, 0];
+      if (n.startsWith('Brace_F')) return [0, -110, 0];
+      if (n.startsWith('Port_Roof_Floor')) return [0, -110, -22];
+      if (n.startsWith('Reflector_TopFront')) return [0, -90, 125];
+      if (n.startsWith('Reflector_TopRear')) return [0, 90, 125];
+      if (n.startsWith('Reflector_BotRear')) return [0, 115, -55];
+      if (n.startsWith('Brace_R')) return [0, 110, 0];
+      if (n.startsWith('Right_Side_Panel')) return [310, 0, 0];
+      if (n.startsWith('Left_Side_Panel')) return [-310, 0, 0];
+      if (n.startsWith('Rear_Panel')) return [0, 295, 0];
+      if (n.startsWith('Terminal_Cup_And_Coil')) return [0, 455, 0];
+      if (n.startsWith('Top_Panel')) return [0, 0, 220];
+      if (n.startsWith('Bottom_Panel')) return [0, 0, -100];
+      if (n.startsWith('Plinth_Layer_2_Top')) return [0, 0, -175];
+      if (n.startsWith('Plinth_Layer_1_Bot')) return [0, 0, -245];
+      if (n.startsWith('Brass_Feet_4x')) return [0, 0, -320];
+      return [0, 0, 0];
     }
 
     /* ── Three.js Scene Setup ── */
     const container = document.getElementById('canvas-container');
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: false,
-      powerPreference: 'high-performance'
-    });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(container.clientWidth || window.innerWidth, container.clientHeight || window.innerHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -2111,7 +2125,7 @@
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x0f131a);
-    scene.fog = new THREE.Fog(0x0f131a, 5.2, 13.0);
+    scene.fog = new THREE.Fog(0x0f131a, 5.2, 13.5);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     const roomEnv = new RoomEnvironment();
@@ -2120,21 +2134,15 @@
     pmrem.dispose();
     scene.environmentIntensity = 0.58;
 
-    const camera = new THREE.PerspectiveCamera(
-      36,
-      (container.clientWidth || 1) / (container.clientHeight || 1),
-      0.02,
-      30
-    );
-    camera.position.set(1.58, 1.24, 2.12);
+    const camera = new THREE.PerspectiveCamera(36, (container.clientWidth || 1) / (container.clientHeight || 1), 0.02, 30);
+    camera.position.set(1.3, 1.05, 1.75);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
-    controls.minDistance = 0.32;
-    controls.maxDistance = 8.0;
+    controls.minDistance = 0.28;
+    controls.maxDistance = 8.5;
     controls.maxPolarAngle = Math.PI * 0.495;
-    controls.target.set(0, 0.74, -0.25);
     controls.update();
 
     /* Warm Studio 3-Point + Hemisphere Lighting */
@@ -2145,8 +2153,8 @@
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
     keyLight.shadow.camera.near = 0.5;
-    keyLight.shadow.camera.far = 11;
-    const sc = 1.5;
+    keyLight.shadow.camera.far = 12;
+    const sc = 1.6;
     keyLight.shadow.camera.left = -sc;
     keyLight.shadow.camera.right = sc;
     keyLight.shadow.camera.top = sc + 0.6;
@@ -2176,67 +2184,65 @@
     gridHelper.position.y = 0.001;
     scene.add(gridHelper);
 
-    /* Ear-Height Z = 1000 mm Laser Reference Bar */
+    /* Dynamic Driver Axis / Ear-Height Laser Bar */
     const earBarGroup = new THREE.Group();
-    earBarGroup.position.set(0, 1.0, 0.016);
     const earLineMat = new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.9 });
-    const earLineGeo = new THREE.CylinderGeometry(0.004, 0.004, 0.56, 16);
+    const earLineGeo = new THREE.CylinderGeometry(0.004, 0.004, 1.0, 16);
     earLineGeo.rotateZ(Math.PI / 2);
-    earBarGroup.add(new THREE.Mesh(earLineGeo, earLineMat));
-
-    const earGlowGeo = new THREE.CylinderGeometry(0.011, 0.011, 0.54, 16);
+    const earLineMesh = new THREE.Mesh(earLineGeo, earLineMat);
+    const earGlowGeo = new THREE.CylinderGeometry(0.011, 0.011, 1.0, 16);
     earGlowGeo.rotateZ(Math.PI / 2);
-    earBarGroup.add(new THREE.Mesh(earGlowGeo, new THREE.MeshBasicMaterial({ color: 0xff5a5a, transparent: true, opacity: 0.22 })));
-
+    const earGlowMesh = new THREE.Mesh(earGlowGeo, new THREE.MeshBasicMaterial({ color: 0xff5a5a, transparent: true, opacity: 0.22 }));
     const capGeo = new THREE.SphereGeometry(0.01, 14, 14);
-    const capL = new THREE.Mesh(capGeo, earLineMat);
-    capL.position.x = -0.28;
-    const capR = new THREE.Mesh(capGeo, earLineMat);
-    capR.position.x = 0.28;
-    earBarGroup.add(capL, capR);
+    const earCapL = new THREE.Mesh(capGeo, earLineMat);
+    const earCapR = new THREE.Mesh(capGeo, earLineMat);
+    earBarGroup.add(earLineMesh, earGlowMesh, earCapL, earCapR);
     earBarGroup.visible = false;
     scene.add(earBarGroup);
 
-    /* 3D U-Folded Airflow Guide Arrows (transformed via Rx(-90°) + scale 0.001) */
+    /* Dynamic 3D Airflow Guide Arrows Group (Rx(-90°) + scale 0.001) */
     const airflowGroup = new THREE.Group();
     airflowGroup.rotation.x = -Math.PI / 2;
     airflowGroup.scale.setScalar(0.001);
-
-    function addFlowArrow(startMm, endMm, colorHex = 0x38bdf8) {
-      const s = new THREE.Vector3(...startMm);
-      const e = new THREE.Vector3(...endMm);
-      const dir = new THREE.Vector3().subVectors(e, s);
-      const len = dir.length();
-      const headLen = Math.min(48, len * 0.28);
-      const shaftLen = Math.max(10, len - headLen);
-      const unit = dir.clone().normalize();
-      const mat = new THREE.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.9 });
-
-      const group = new THREE.Group();
-      const shaftGeo = new THREE.CylinderGeometry(6.5, 6.5, shaftLen, 12);
-      shaftGeo.translate(0, shaftLen * 0.5, 0);
-      const headGeo = new THREE.ConeGeometry(16, headLen, 16);
-      headGeo.translate(0, shaftLen + headLen * 0.5, 0);
-      group.add(new THREE.Mesh(shaftGeo, mat), new THREE.Mesh(headGeo, mat));
-      group.position.copy(s);
-      group.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), unit);
-      airflowGroup.add(group);
-    }
-
-    // Front leg up (Y=146 mm) -> top U-turn back (Z=1366 mm) -> rear leg down (Y=370 mm) -> bottom front slot port (Z=123 mm)
-    addFlowArrow([0, 146, 265], [0, 146, 1275], 0x38bdf8);
-    addFlowArrow([0, 146, 1366], [0, 370, 1366], 0x7dd3fc);
-    addFlowArrow([0, 370, 1310], [0, 370, 170], 0x34d399);
-    addFlowArrow([0, 370, 123], [0, -65, 123], 0x34d399);
     airflowGroup.visible = false;
     scene.add(airflowGroup);
 
-    /* Translucent Section Plane Helper Visuals */
+    function rebuildAirflowArrows(arrowDefs) {
+      while (airflowGroup.children.length > 0) {
+        const ch = airflowGroup.children.pop();
+        ch.traverse((obj) => {
+          if (obj.geometry) obj.geometry.dispose();
+          if (obj.material) obj.material.dispose();
+        });
+      }
+      arrowDefs.forEach(({ s, e, c }) => {
+        const sv = new THREE.Vector3(...s);
+        const ev = new THREE.Vector3(...e);
+        const dir = new THREE.Vector3().subVectors(ev, sv);
+        const len = dir.length();
+        const headLen = Math.min(44, len * 0.28);
+        const shaftLen = Math.max(10, len - headLen);
+        const unit = dir.clone().normalize();
+        const mat = new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.90 });
+
+        const g = new THREE.Group();
+        const shaftGeo = new THREE.CylinderGeometry(5.5, 5.5, shaftLen, 12);
+        shaftGeo.translate(0, shaftLen * 0.5, 0);
+        const headGeo = new THREE.ConeGeometry(14, headLen, 16);
+        headGeo.translate(0, shaftLen + headLen * 0.5, 0);
+        g.add(new THREE.Mesh(shaftGeo, mat), new THREE.Mesh(headGeo, mat));
+        g.position.copy(sv);
+        g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), unit);
+        airflowGroup.add(g);
+      });
+    }
+
+    /* Translucent Section Plane Helper Visuals (unit planes scaled via Box3) */
     const helperGroup = new THREE.Group();
     scene.add(helperGroup);
 
-    function createClipHelper(width, height, colorHex) {
-      const geo = new THREE.PlaneGeometry(width, height);
+    function createClipHelper(colorHex) {
+      const geo = new THREE.PlaneGeometry(1, 1);
       const mat = new THREE.MeshBasicMaterial({
         color: colorHex,
         transparent: true,
@@ -2254,50 +2260,55 @@
       return mesh;
     }
 
-    const helperX = createClipHelper(0.74, 1.68, 0x38bdf8);
+    const helperX = createClipHelper(0x38bdf8);
     helperX.rotation.y = Math.PI / 2;
-    const helperY = createClipHelper(0.56, 1.68, 0xf59e0b);
-    const helperZ = createClipHelper(0.56, 0.74, 0x34d399);
+    const helperY = createClipHelper(0xf59e0b);
+    const helperZ = createClipHelper(0x34d399);
     helperZ.rotation.x = -Math.PI / 2;
     helperGroup.add(helperX, helperY, helperZ);
 
-    /* ── Application State ── */
-    const state = {
-      preset: 'exterior',   // 'exterior' | 'cutaway' | 'center_x' | 'plan_z' | 'uturn_cut' | 'port_cut' | 'xray' | 'custom'
-      explode: 0,           // 0..100
-      showHelpers: true,
-      airflowManual: null,  // null = auto (ON for interior views)
-      showEarBar: false,
-      autoRotate: false,
-      showGrid: true,
-      clips: {
-        x: { enabled: false, value: 0, flip: false },
-        y: { enabled: false, value: 250, flip: false },
-        z: { enabled: false, value: 1000, flip: false }
-      }
-    };
-
+    /* ── Global Clipping Planes & State ── */
     const clipPlanes = [
       new THREE.Plane(new THREE.Vector3(-1, 0, 0), 100),
       new THREE.Plane(new THREE.Vector3(0, 0, -1), 100),
       new THREE.Plane(new THREE.Vector3(0, -1, 0), 100)
     ];
 
-    const rig = {
-      root: null,
-      meshes: [],
-      outerWallMaterials: [],
-      rightSideMeshes: [],
-      loaded: false
+    const state = {
+      activeModel: 's3_left',
+      preset: 'exterior',
+      explode: 0,
+      showHelpers: true,
+      airflowManual: null,
+      showEarBar: false,
+      autoRotate: false,
+      showGrid: true,
+      clips: {
+        x: { enabled: false, value: 110, flip: false },
+        y: { enabled: false, value: 212, flip: false },
+        z: { enabled: false, value: 1128, flip: false }
+      }
     };
 
-    /* ── GLB Loading & Processing ── */
-    function processRig(gltf) {
+    /* Cached loaded rigs */
+    const rigCache = {};
+    const gltfLoader = new GLTFLoader();
+    const loaderOverlay = document.getElementById('loader-overlay');
+    const loaderTitle = document.getElementById('loader-title');
+    const loaderSub = document.getElementById('loader-sub');
+    const loaderBarFill = document.getElementById('loader-bar-fill');
+
+    function getActiveRig() { return rigCache[state.activeModel] || null; }
+
+    function processLoadedRig(modelCfg, gltf) {
       const root = gltf.scene;
       // Z-UP mm -> Three.js Y-UP m
       root.rotation.x = -Math.PI / 2;
       root.scale.setScalar(0.001);
       root.updateMatrixWorld(true);
+
+      const meshes = [];
+      const outerWallMaterials = [];
 
       root.traverse((obj) => {
         if (!obj.isMesh) return;
@@ -2306,7 +2317,7 @@
         obj.geometry = computeCreasedNormals(oldGeo, 0.58);
         if (oldGeo && oldGeo !== obj.geometry) oldGeo.dispose();
 
-        const newMat = createMaterialForNode(name, clipPlanes);
+        const newMat = createMaterialForNode(name, clipPlanes, modelCfg.isOuterShell);
         if (obj.material && obj.material !== newMat) {
           if (Array.isArray(obj.material)) obj.material.forEach((m) => m.dispose());
           else obj.material.dispose();
@@ -2319,53 +2330,88 @@
         obj.userData.origPos = obj.position.clone();
         obj.userData.explodeOffsetMm = getExplodeOffsetMm(name);
 
-        rig.meshes.push(obj);
-        if (newMat.userData.isOuterWall) rig.outerWallMaterials.push(newMat);
-        if (name.startsWith('Right_Side_Panel')) rig.rightSideMeshes.push(obj);
+        meshes.push(obj);
+        if (newMat.userData.isOuterWall) outerWallMaterials.push(newMat);
       });
 
-      rig.root = root;
-      rig.loaded = true;
+      // Dynamic Box3 bounds in Three.js Y-UP meters & converted back to CAD Z-UP mm
+      const worldBox = new THREE.Box3().setFromObject(root);
+      const center = worldBox.getCenter(new THREE.Vector3());
+      const size = worldBox.getSize(new THREE.Vector3());
+      const cadMin = { x: worldBox.min.x * 1000, y: -worldBox.max.z * 1000, z: worldBox.min.y * 1000 };
+      const cadMax = { x: worldBox.max.x * 1000, y: -worldBox.min.z * 1000, z: worldBox.max.y * 1000 };
+
+      root.visible = false;
       scene.add(root);
+
+      return { key: modelCfg.key, root, meshes, outerWallMaterials, worldBox, center, size, cadMin, cadMax };
     }
 
-    const loaderOverlay = document.getElementById('loader-overlay');
-    const loaderTitle = document.getElementById('loader-title');
-    const loaderSub = document.getElementById('loader-sub');
-    const loaderBarFill = document.getElementById('loader-bar-fill');
+    function ensureModelLoaded(modelKey) {
+      if (rigCache[modelKey]) return Promise.resolve(rigCache[modelKey]);
+      const cfg = MODELS[modelKey];
+      loaderTitle.textContent = `${cfg.hudTitle} Yükleniyor...`;
+      loaderSub.textContent = `${cfg.url} hazırlanıyor`;
+      loaderBarFill.style.width = '5%';
+      loaderOverlay.classList.remove('hidden');
 
-    const gltfLoader = new GLTFLoader();
+      return new Promise((resolve, reject) => {
+        gltfLoader.load(
+          cfg.url,
+          (gltf) => {
+            loaderBarFill.style.width = '100%';
+            const rig = processLoadedRig(cfg, gltf);
+            rigCache[modelKey] = rig;
+            resolve(rig);
+          },
+          (xhr) => {
+            if (xhr.total > 0) {
+              loaderBarFill.style.width = `${Math.min(99, Math.round((xhr.loaded / xhr.total) * 100))}%`;
+            }
+          },
+          (err) => reject(err)
+        );
+      });
+    }
 
-    /* ── Camera Transition Helper ── */
+    /* ── Camera Transition Helper (Dynamic Box3 Framing) ── */
     let camAnim = null;
 
     function getCameraPreset(camKey) {
-      const h = CAB_HEIGHT_MM * 0.001;
-      const midY = h * 0.50;
-      const midZ = -CAB_DEPTH_MM * 0.0005;
+      const rig = getActiveRig();
+      const cfg = MODELS[state.activeModel];
+      if (!rig) return { pos: [1.5, 1.1, 2.0], target: [0, 0.65, -0.22] };
+
+      const c = rig.center;
+      const s = rig.size;
+      const span = Math.max(s.x, s.y, s.z);
+      const d = span * 1.65;
 
       switch (camKey) {
         case 'front':
-          return { pos: [0, midY + 0.03, 2.38], target: [0, midY, midZ] };
+          return { pos: [c.x, c.y + 0.03, rig.worldBox.max.z + d * 0.92], target: [c.x, c.y, c.z] };
         case 'side':
-          return { pos: [2.42, midY + 0.03, midZ], target: [0, midY, midZ] };
+          return { pos: [rig.worldBox.max.x + d * 0.92, c.y + 0.03, c.z], target: [c.x, c.y, c.z] };
         case 'rear':
-          return { pos: [0, midY + 0.03, -2.72], target: [0, midY, midZ] };
+          return { pos: [c.x, c.y + 0.03, rig.worldBox.min.z - d * 0.95], target: [c.x, c.y, c.z] };
         case 'top':
-          return { pos: [0, h + 1.45, midZ + 0.14], target: [0, midY, midZ] };
-        case 'tunnel':
-          return { pos: [0.98, 0.45, 0.50], target: [0, 0.26, -0.22] };
-        case 'uturn_view':
-          return { pos: [0.88, 1.34, 0.06], target: [0, 1.34, -0.25] };
-        case 'port_view':
-          return { pos: [0.80, 0.23, 0.10], target: [0, 0.14, -0.24] };
+          return { pos: [c.x, rig.worldBox.max.y + d * 0.90, c.z + 0.14], target: [c.x, c.y, c.z] };
+        case 'detail':
+          return cfg.detailView;
+        case 'upper':
+          return cfg.upperView;
+        case 'lower':
+          return cfg.lowerView;
         case 'iso':
         default:
-          return { pos: [1.58, h * 0.83, 2.12], target: [0, midY * 0.98, midZ] };
+          return {
+            pos: [c.x + d * 0.72, c.y + s.y * 0.34, c.z + d * 0.88],
+            target: [c.x, c.y * 0.98, c.z]
+          };
       }
     }
 
-    function animateCameraTo(posArr, targetArr, durationMs = 620) {
+    function animateCameraTo(posArr, targetArr, durationMs = 600) {
       camAnim = {
         startTime: performance.now(),
         duration: durationMs,
@@ -2377,9 +2423,7 @@
     }
 
     function applyCameraKey(camKey, animate = true) {
-      document.querySelectorAll('.cam-btn').forEach((b) => {
-        b.classList.toggle('active', b.dataset.cam === camKey);
-      });
+      document.querySelectorAll('.cam-btn').forEach((b) => b.classList.toggle('active', b.dataset.cam === camKey));
       const p = getCameraPreset(camKey);
       if (animate) animateCameraTo(p.pos, p.target);
       else {
@@ -2389,13 +2433,77 @@
       }
     }
 
+    /* ── Dynamic Slider Ranges & Metadata from Box3 ── */
+    function updateModelUIAndBounds(rig) {
+      const cfg = MODELS[state.activeModel];
+      document.getElementById('topbar-sub').textContent = cfg.topbarSub;
+      document.getElementById('topbar-badge').textContent = cfg.topbarBadge;
+      document.getElementById('hud-title').textContent = cfg.hudTitle;
+      document.getElementById('hud-pill').textContent = cfg.hudPill;
+      document.getElementById('hud-grid').innerHTML = cfg.hudStats
+        .map(([k, v]) => `<div class="hud-kv"><span class="hud-k">${k}:</span><span class="hud-v">${v}</span></div>`)
+        .join('');
+
+      document.getElementById('drawer-summary-label').textContent = cfg.summaryLabel;
+      document.getElementById('drawer-summary-grid').innerHTML = cfg.summaryChips
+        .map(([k, v]) => `<div class="arch-chip"><span>${k}</span><strong>${v}</strong></div>`)
+        .join('');
+
+      document.getElementById('preset-cutaway-lbl').textContent = cfg.presetLabels.cutaway;
+      document.getElementById('preset-cx-lbl').textContent = cfg.presetLabels.center_x;
+      document.getElementById('preset-pz-lbl').textContent = cfg.presetLabels.plan_z;
+      document.getElementById('preset-up-lbl').textContent = cfg.presetLabels.upper_cut;
+      document.getElementById('preset-lo-lbl').textContent = cfg.presetLabels.lower_cut;
+      document.getElementById('btn-cam-detail').textContent = cfg.presetLabels.detailCam;
+      document.getElementById('earbar-label').textContent = cfg.earLabel;
+      document.getElementById('hud-ear-text').textContent = cfg.earText;
+      document.getElementById('hud-flow-text').textContent = cfg.flowText;
+      document.getElementById('explode-note').textContent = cfg.explodeNote;
+      document.getElementById('drawer-coord-note').textContent = cfg.coordNote;
+
+      // Dynamic slider bounds from active GLB Box3
+      const sx = document.getElementById('clip-x-slider');
+      const sy = document.getElementById('clip-y-slider');
+      const sz = document.getElementById('clip-z-slider');
+      sx.min = Math.floor(rig.cadMin.x - 10);
+      sx.max = Math.ceil(rig.cadMax.x + 10);
+      sy.min = Math.floor(rig.cadMin.y - 10);
+      sy.max = Math.ceil(rig.cadMax.y + 10);
+      sz.min = 0;
+      sz.max = Math.ceil(rig.cadMax.z + 10);
+
+      // Dynamic helper plane sizes from Box3
+      const pad = 0.16;
+      helperX.scale.set(rig.size.z + pad, rig.size.y + pad, 1);
+      helperY.scale.set(rig.size.x + pad, rig.size.y + pad, 1);
+      helperZ.scale.set(rig.size.x + pad, rig.size.z + pad, 1);
+
+      // Dynamic ear-height bar width & Y height
+      const barLen = rig.size.x + 0.18;
+      earBarGroup.position.set(rig.center.x, cfg.earZ * 0.001, rig.worldBox.max.z + 0.016);
+      earLineMesh.scale.set(barLen, 1, 1);
+      earGlowMesh.scale.set(barLen * 0.96, 1, 1);
+      earCapL.position.x = -barLen * 0.5;
+      earCapR.position.x = barLen * 0.5;
+
+      // Dynamic airflow arrows
+      rebuildAirflowArrows(cfg.arrows);
+
+      // Model switcher tabs active state
+      document.querySelectorAll('.model-tab-btn').forEach((b) => {
+        const active = b.dataset.model === state.activeModel;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+    }
+
     /* ── Apply Clipping Planes & Helper Visuals ── */
     function updateClipping() {
+      const rig = getActiveRig();
       const cx = state.clips.x;
       const cy = state.clips.y;
       const cz = state.clips.z;
 
-      // X-axis plane
       if (cx.enabled) {
         const xm = cx.value * 0.001;
         if (!cx.flip) clipPlanes[0].set(new THREE.Vector3(-1, 0, 0), +xm);
@@ -2404,7 +2512,6 @@
         clipPlanes[0].set(new THREE.Vector3(-1, 0, 0), 100);
       }
 
-      // Y-axis depth plane (z_three = -y_mm * 0.001)
       if (cy.enabled) {
         const ym = cy.value * 0.001;
         if (!cy.flip) clipPlanes[1].set(new THREE.Vector3(0, 0, -1), -ym);
@@ -2413,7 +2520,6 @@
         clipPlanes[1].set(new THREE.Vector3(0, 0, -1), 100);
       }
 
-      // Z-axis height plane (y_three = z_mm * 0.001)
       if (cz.enabled) {
         const zm = cz.value * 0.001;
         if (!cz.flip) clipPlanes[2].set(new THREE.Vector3(0, -1, 0), +zm);
@@ -2422,18 +2528,15 @@
         clipPlanes[2].set(new THREE.Vector3(0, -1, 0), 100);
       }
 
-      const showH = state.showHelpers;
-      const hMid = (CAB_HEIGHT_MM * 0.001) * 0.5;
-      const dMid = -CAB_DEPTH_MM * 0.0005;
-
-      helperX.visible = showH && cx.enabled;
-      helperX.position.set(cx.value * 0.001, hMid, dMid);
-
-      helperY.visible = showH && cy.enabled;
-      helperY.position.set(0, hMid, -cy.value * 0.001);
-
-      helperZ.visible = showH && cz.enabled;
-      helperZ.position.set(0, cz.value * 0.001, dMid);
+      if (rig) {
+        const showH = state.showHelpers;
+        helperX.visible = showH && cx.enabled;
+        helperX.position.set(cx.value * 0.001, rig.center.y, rig.center.z);
+        helperY.visible = showH && cy.enabled;
+        helperY.position.set(rig.center.x, rig.center.y, -cy.value * 0.001);
+        helperZ.visible = showH && cz.enabled;
+        helperZ.position.set(rig.center.x, cz.value * 0.001, rig.center.z);
+      }
 
       syncClipUI();
     }
@@ -2447,9 +2550,7 @@
       document.getElementById('clip-x-slider').disabled = !cx.enabled;
       document.getElementById('clip-x-slider').value = cx.value;
       document.getElementById('clip-x-val').textContent = `${cx.value} mm`;
-      document.getElementById('clip-x-desc').textContent = cx.flip
-        ? `Tutulan: X ≥ ${cx.value} mm (Sağ)`
-        : `Tutulan: X ≤ ${cx.value} mm (Sol)`;
+      document.getElementById('clip-x-desc').textContent = cx.flip ? `Tutulan: X ≥ ${cx.value} mm (Sağ)` : `Tutulan: X ≤ ${cx.value} mm (Sol)`;
       document.getElementById('clip-x-flip').classList.toggle('active', cx.flip);
       document.getElementById('clip-row-x').classList.toggle('enabled', cx.enabled);
 
@@ -2457,9 +2558,7 @@
       document.getElementById('clip-y-slider').disabled = !cy.enabled;
       document.getElementById('clip-y-slider').value = cy.value;
       document.getElementById('clip-y-val').textContent = `${cy.value} mm`;
-      document.getElementById('clip-y-desc').textContent = cy.flip
-        ? `Tutulan: Y ≤ ${cy.value} mm (Ön)`
-        : `Tutulan: Y ≥ ${cy.value} mm (Arka)`;
+      document.getElementById('clip-y-desc').textContent = cy.flip ? `Tutulan: Y ≤ ${cy.value} mm (Ön)` : `Tutulan: Y ≥ ${cy.value} mm (Arka)`;
       document.getElementById('clip-y-flip').classList.toggle('active', cy.flip);
       document.getElementById('clip-row-y').classList.toggle('enabled', cy.enabled);
 
@@ -2467,9 +2566,7 @@
       document.getElementById('clip-z-slider').disabled = !cz.enabled;
       document.getElementById('clip-z-slider').value = cz.value;
       document.getElementById('clip-z-val').textContent = `${cz.value} mm`;
-      document.getElementById('clip-z-desc').textContent = cz.flip
-        ? `Tutulan: Z ≥ ${cz.value} mm (Üst)`
-        : `Tutulan: Z ≤ ${cz.value} mm (Alt)`;
+      document.getElementById('clip-z-desc').textContent = cz.flip ? `Tutulan: Z ≥ ${cz.value} mm (Üst)` : `Tutulan: Z ≤ ${cz.value} mm (Alt)`;
       document.getElementById('clip-z-flip').classList.toggle('active', cz.flip);
       document.getElementById('clip-row-z').classList.toggle('enabled', cz.enabled);
 
@@ -2482,10 +2579,10 @@
         cutHud.textContent = 'KESİT: ' + parts.join(' · ');
         cutHud.classList.add('visible');
       } else if (state.preset === 'cutaway') {
-        cutHud.textContent = 'KESİT: Sağ Yan Panel Gizli (U-Tünel Açık)';
+        cutHud.textContent = `KESİT: ${MODELS[state.activeModel].presetLabels.cutaway}`;
         cutHud.classList.add('visible');
       } else if (state.preset === 'xray') {
-        cutHud.textContent = 'GÖRÜNÜM: X-Ray (İç Labirent Katı · Dış 0.22)';
+        cutHud.textContent = 'GÖRÜNÜM: X-Ray (İç Yapı Katı · Dış 0.22)';
         cutHud.classList.add('visible');
       } else {
         cutHud.textContent = '';
@@ -2495,11 +2592,17 @@
 
     /* ── Apply Scene State ── */
     function applySceneState() {
-      const hideRight = state.preset === 'cutaway';
+      const cfg = MODELS[state.activeModel];
+      const rig = getActiveRig();
+      const isCutaway = state.preset === 'cutaway';
       const isXray = state.preset === 'xray';
 
-      if (rig.loaded) {
-        rig.rightSideMeshes.forEach((m) => { m.visible = !hideRight; });
+      Object.values(rigCache).forEach((r) => { r.root.visible = (r.key === state.activeModel); });
+
+      if (rig) {
+        rig.meshes.forEach((m) => {
+          m.visible = !(isCutaway && cfg.hideOnCutaway(m.userData.nodeName));
+        });
         rig.outerWallMaterials.forEach((mat) => {
           mat.transparent = isXray;
           mat.opacity = isXray ? 0.22 : 1.0;
@@ -2508,8 +2611,7 @@
         });
       }
 
-      // Airflow guide auto-shows on cutaway / X-Ray / vertical X-section unless manually toggled
-      const autoFlow = ['cutaway', 'center_x', 'uturn_cut', 'port_cut', 'xray'].includes(state.preset);
+      const autoFlow = ['cutaway', 'center_x', 'upper_cut', 'lower_cut', 'xray'].includes(state.preset);
       const showFlow = state.airflowManual === null ? autoFlow : state.airflowManual;
       airflowGroup.visible = showFlow;
       document.getElementById('toggle-airflow').checked = showFlow;
@@ -2523,9 +2625,9 @@
       updateClipping();
 
       document.querySelectorAll('[data-preset]').forEach((b) => {
-        const isActive = b.dataset.preset === state.preset;
-        b.classList.toggle('active', isActive && ['exterior', 'xray'].includes(state.preset));
-        b.classList.toggle('active-cyan', isActive && !['exterior', 'xray'].includes(state.preset));
+        const active = b.dataset.preset === state.preset;
+        b.classList.toggle('active', active && ['exterior', 'xray'].includes(state.preset));
+        b.classList.toggle('active-cyan', active && !['exterior', 'xray'].includes(state.preset));
       });
     }
 
@@ -2535,59 +2637,80 @@
       document.getElementById('explode-slider').value = pct;
       document.getElementById('explode-val').textContent = `${pct}%`;
 
-      if (!rig.loaded) return;
+      const rig = getActiveRig();
+      if (!rig) return;
       rig.meshes.forEach((m) => {
         const orig = m.userData.origPos;
         const off = m.userData.explodeOffsetMm;
-        m.position.set(
-          orig.x + off[0] * t,
-          orig.y + off[1] * t,
-          orig.z + off[2] * t
-        );
+        m.position.set(orig.x + off[0] * t, orig.y + off[1] * t, orig.z + off[2] * t);
       });
     }
 
     function applyPreset(presetKey) {
+      const cfg = MODELS[state.activeModel];
+      const rig = getActiveRig();
       state.preset = presetKey;
-      state.clips.x = { enabled: false, value: 0, flip: false };
-      state.clips.y = { enabled: false, value: 250, flip: false };
-      state.clips.z = { enabled: false, value: 1000, flip: false };
+      state.clips.x = { enabled: false, value: cfg.defaultClip.x, flip: false };
+      state.clips.y = { enabled: false, value: cfg.defaultClip.y, flip: false };
+      state.clips.z = { enabled: false, value: cfg.defaultClip.z, flip: false };
+
+      if (!rig) { applySceneState(); return; }
+      const c = rig.center;
 
       if (presetKey === 'exterior') {
         applySceneState();
         applyCameraKey('iso');
       } else if (presetKey === 'cutaway') {
         applySceneState();
-        animateCameraTo([1.82, 0.84, 1.12], [0, 0.74, -0.25]);
+        animateCameraTo([rig.worldBox.max.x + 1.15, c.y + 0.14, c.z + 0.85], [c.x, c.y, c.z]);
       } else if (presetKey === 'center_x') {
         state.clips.x.enabled = true;
-        state.clips.x.value = 0;
-        state.clips.x.flip = false;
+        state.clips.x.value = cfg.defaultClip.x;
         applySceneState();
-        animateCameraTo([1.86, 0.76, 0.26], [0, 0.74, -0.25]);
+        animateCameraTo([cfg.defaultClip.x * 0.001 + 1.48, c.y + 0.04, c.z + 0.36], [cfg.defaultClip.x * 0.001, c.y, c.z]);
       } else if (presetKey === 'plan_z') {
         state.clips.z.enabled = true;
-        state.clips.z.value = 1000;
-        state.clips.z.flip = false;
+        state.clips.z.value = cfg.defaultClip.z;
         applySceneState();
-        animateCameraTo([0.52, 2.02, 0.80], [0, 0.90, -0.25]);
-      } else if (presetKey === 'uturn_cut') {
+        animateCameraTo([c.x + 0.42, cfg.defaultClip.z * 0.001 + 0.96, c.z + 0.68], [c.x, cfg.defaultClip.z * 0.001 - 0.08, c.z]);
+      } else if (presetKey === 'upper_cut') {
         state.clips.x.enabled = true;
-        state.clips.x.value = 0;
-        state.clips.x.flip = false;
+        state.clips.x.value = cfg.defaultClip.x;
         applySceneState();
-        const up = getCameraPreset('uturn_view');
-        animateCameraTo(up.pos, up.target);
-      } else if (presetKey === 'port_cut') {
+        animateCameraTo(cfg.upperView.pos, cfg.upperView.target);
+      } else if (presetKey === 'lower_cut') {
         state.clips.x.enabled = true;
-        state.clips.x.value = 0;
-        state.clips.x.flip = false;
+        state.clips.x.value = cfg.defaultClip.x;
         applySceneState();
-        const pp = getCameraPreset('port_view');
-        animateCameraTo(pp.pos, pp.target);
+        animateCameraTo(cfg.lowerView.pos, cfg.lowerView.target);
       } else if (presetKey === 'xray') {
         applySceneState();
-        animateCameraTo([1.42, 0.98, 1.78], [0, 0.74, -0.25]);
+        animateCameraTo([c.x + 1.12, c.y + 0.24, c.z + 1.38], [c.x, c.y, c.z]);
+      }
+    }
+
+    /* ── Switch Active Model Tab ── */
+    async function switchModel(modelKey, animateCam = false) {
+      if (state.activeModel === modelKey && rigCache[modelKey]) return;
+      state.activeModel = modelKey;
+      state.preset = 'exterior';
+      state.explode = 0;
+      state.airflowManual = null;
+      const cfg = MODELS[modelKey];
+      state.clips.x = { enabled: false, value: cfg.defaultClip.x, flip: false };
+      state.clips.y = { enabled: false, value: cfg.defaultClip.y, flip: false };
+      state.clips.z = { enabled: false, value: cfg.defaultClip.z, flip: false };
+
+      try {
+        const rig = await ensureModelLoaded(modelKey);
+        updateModelUIAndBounds(rig);
+        applySceneState();
+        applyCameraKey('iso', animateCam);
+        loaderOverlay.classList.add('hidden');
+      } catch (err) {
+        console.error('GLB loading error:', err);
+        loaderTitle.textContent = '3D Model Yüklenemedi';
+        loaderSub.textContent = 'Lütfen sayfayı yerel HTTP sunucusu veya GitHub Pages üzerinden açın (file:// CORS kısıtlaması).';
       }
     }
 
@@ -2607,17 +2730,17 @@
           b.classList.toggle('active', active);
           b.setAttribute('aria-selected', String(active));
         });
-        Object.entries(viewPanels).forEach(([k, el]) => {
-          el.classList.toggle('active', k === key);
-        });
+        Object.entries(viewPanels).forEach(([k, el]) => el.classList.toggle('active', k === key));
         if (key === '3d') handleResize();
       });
     });
 
-    const drawer = document.getElementById('control-drawer');
-    document.getElementById('btn-drawer-toggle').addEventListener('click', () => {
-      drawer.classList.toggle('open');
+    document.querySelectorAll('.model-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchModel(btn.dataset.model, true));
     });
+
+    const drawer = document.getElementById('control-drawer');
+    document.getElementById('btn-drawer-toggle').addEventListener('click', () => drawer.classList.toggle('open'));
 
     document.querySelectorAll('[data-preset]').forEach((btn) => {
       btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
@@ -2646,35 +2769,19 @@
     });
 
     document.getElementById('btn-reset-clips').addEventListener('click', () => {
-      state.clips.x = { enabled: false, value: 0, flip: false };
-      state.clips.y = { enabled: false, value: 250, flip: false };
-      state.clips.z = { enabled: false, value: 1000, flip: false };
-      if (state.preset !== 'cutaway' && state.preset !== 'xray') {
-        state.preset = 'exterior';
-      }
+      const cfg = MODELS[state.activeModel];
+      state.clips.x = { enabled: false, value: cfg.defaultClip.x, flip: false };
+      state.clips.y = { enabled: false, value: cfg.defaultClip.y, flip: false };
+      state.clips.z = { enabled: false, value: cfg.defaultClip.z, flip: false };
+      if (state.preset !== 'cutaway' && state.preset !== 'xray') state.preset = 'exterior';
       applySceneState();
     });
 
-    document.getElementById('toggle-helpers').addEventListener('change', (e) => {
-      state.showHelpers = e.target.checked;
-      updateClipping();
-    });
-
-    document.getElementById('explode-slider').addEventListener('input', (e) => {
-      applyExplode(Number(e.target.value));
-    });
-    document.getElementById('btn-reset-explode').addEventListener('click', () => {
-      applyExplode(0);
-    });
-
-    document.getElementById('toggle-airflow').addEventListener('change', (e) => {
-      state.airflowManual = e.target.checked;
-      applySceneState();
-    });
-    document.getElementById('toggle-earbar').addEventListener('change', (e) => {
-      state.showEarBar = e.target.checked;
-      applySceneState();
-    });
+    document.getElementById('toggle-helpers').addEventListener('change', (e) => { state.showHelpers = e.target.checked; updateClipping(); });
+    document.getElementById('explode-slider').addEventListener('input', (e) => applyExplode(Number(e.target.value)));
+    document.getElementById('btn-reset-explode').addEventListener('click', () => applyExplode(0));
+    document.getElementById('toggle-airflow').addEventListener('change', (e) => { state.airflowManual = e.target.checked; applySceneState(); });
+    document.getElementById('toggle-earbar').addEventListener('change', (e) => { state.showEarBar = e.target.checked; applySceneState(); });
     document.getElementById('toggle-autorotate').addEventListener('change', (e) => {
       state.autoRotate = e.target.checked;
       controls.autoRotate = e.target.checked;
@@ -2706,17 +2813,10 @@
     }
 
     window.addEventListener('resize', handleResize);
-    if (window.ResizeObserver) {
-      new ResizeObserver(handleResize).observe(container);
-    }
+    if (window.ResizeObserver) new ResizeObserver(handleResize).observe(container);
+    controls.addEventListener('start', () => { camAnim = null; });
 
-    controls.addEventListener('start', () => {
-      camAnim = null;
-    });
-
-    function easeOutCubic(t) {
-      return 1 - Math.pow(1 - t, 3);
-    }
+    function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
 
     function animate() {
       requestAnimationFrame(animate);
@@ -2732,30 +2832,20 @@
       renderer.render(scene, camera);
     }
 
-    /* ── Boot ── */
+    /* ── Boot: Default active tab = S3 Alt 3B · Tek Kabin & Kesit ── */
     animate();
-
-    gltfLoader.load(
-      'assets/folded_mltl.glb',
-      (gltf) => {
-        loaderBarFill.style.width = '100%';
-        processRig(gltf);
+    ensureModelLoaded('s3_left')
+      .then((rig) => {
+        updateModelUIAndBounds(rig);
         applySceneState();
         applyCameraKey('iso', false);
         loaderOverlay.classList.add('hidden');
-      },
-      (xhr) => {
-        if (xhr.total > 0) {
-          const pct = Math.min(99, Math.round((xhr.loaded / xhr.total) * 100));
-          loaderBarFill.style.width = `${pct}%`;
-        }
-      },
-      (err) => {
+      })
+      .catch((err) => {
         console.error('GLB loading error:', err);
         loaderTitle.textContent = '3D Model Yüklenemedi';
-        loaderSub.textContent = 'Lütfen sayfayı bir yerel HTTP sunucusu veya GitHub Pages üzerinden açın (file:// protokolü tarayıcı CORS kısıtlamasına takılır).';
-      }
-    );
+        loaderSub.textContent = 'Lütfen sayfayı yerel HTTP sunucusu veya GitHub Pages üzerinden açın (file:// CORS kısıtlaması).';
+      });
   </script>
 </body>
 </html>

@@ -1,0 +1,912 @@
+{
+  "schema_version": "1.0",
+  "project": "Salon S3 FAST — Alt 3B (Option P2 Tapered Folded U-MLTL, 18 mm Baltic Birch Mirror Pair)",
+  "coordinate_convention": {
+    "units": "mm",
+    "up_axis": "Z_UP",
+    "X_axis": "[0..220] Left->Right (LEFT outer woofer on X=0 facing -X; RIGHT outer woofer on X=220 facing +X)",
+    "Y_axis": "[0..424] Front->Rear (front baffle outer face Y=0 facing -Y; rear outer face Y=424 facing +Y)",
+    "Z_axis": "[0..1220] Bottom->Top (floor at Z=0)"
+  },
+  "material": {
+    "name": "Baltic Birch Plywood (BB/BB)",
+    "thickness_mm": 18.0,
+    "density_kg_m3": 680.0,
+    "rabbet_dado_depth_mm": 6.0,
+    "dado_groove_width_mm": 18.2,
+    "front_edge_radius_mm": 0.0,
+    "front_edge_note": "Flat sharp 90° vertical front edges (ZERO R18 fillet)",
+    "sheet_mm": [
+      1250.0,
+      2500.0
+    ],
+    "sheets_for_pair": 2,
+    "pair_bbox_area_m2": 4.069,
+    "pair_sheet_utilization_pct": 65.1,
+    "two_side_panels_length_mm": 2440.0,
+    "length_spare_mm": 60.0
+  },
+  "dimensions_mm": {
+    "W_out": 220.0,
+    "D_out": 424.0,
+    "H_out": 1220.0,
+    "W_in": 184.0,
+    "D_in": 388.0,
+    "D_leg2_front": 130.0,
+    "D_leg1_rear": 240.0,
+    "Y_udiv": [
+      148.0,
+      166.0
+    ],
+    "Z_bot_in": 18.0,
+    "Z_udiv_top": 906.0,
+    "Z_floor_bot": 1036.0,
+    "Z_floor_top": 1054.0,
+    "Z_top_in": 1202.0,
+    "H_top_in": 148.0,
+    "H_leg": 1018.0,
+    "top_uturn_gap_mm": 130.0,
+    "port_width_mm": 184.0,
+    "port_height_mm": 35.0,
+    "port_length_mm": 90.0,
+    "port_rear_entry_gap_mm": 58.0,
+    "port_area_cm2": 64.4
+  },
+  "drivers": {
+    "SB16FRPC25_7": {
+      "od_mm": 176.0,
+      "recess_dia_mm": 177.0,
+      "recess_depth_mm": 5.8,
+      "cutout_dia_mm": 144.5,
+      "pcd_mm": 165.0,
+      "screws": "4x M4 (Ø4.3 mm)",
+      "clocking_deg": 45.0,
+      "mounting_depth_mm": 73.2,
+      "overall_depth_mm": 84.3,
+      "mass_kg": 0.98,
+      "center_X_mm": 110.0,
+      "center_Y_mm": 0.0,
+      "center_Z_mm": 1128.0,
+      "tnut_clear_X_mm": 25.91,
+      "tnut_clear_Z_top_mm": 7.91,
+      "tnut_clear_Z_bot_mm": 7.91
+    },
+    "SB20PFCR30_8": {
+      "od_mm": 218.0,
+      "recess_dia_mm": 219.0,
+      "recess_depth_mm": 4.75,
+      "cutout_dia_mm": 188.0,
+      "pcd_mm": 207.0,
+      "screws": "8x M4 (Ø4.3 mm)",
+      "clocking_deg": 0.0,
+      "mounting_depth_mm": 82.4,
+      "mass_kg": 1.42,
+      "center_Y_mm": 286.0,
+      "center_Z_mm": 574.0,
+      "left_face_X_mm": 0.0,
+      "left_normal": "-X",
+      "right_face_X_mm": 220.0,
+      "right_normal": "+X",
+      "tnut_clear_Y_each_mm": 8.75,
+      "magnet_rear_clear_to_inner_wall_mm": 101.6
+    }
+  },
+  "crossover_xo_b4_star": {
+    "sb16_branch": "100 uF EleCap series + 22 Ohm (20 W ceramic/wirewound, air-gapped) parallel across SB16",
+    "sb20_branch": "5.6 mH Jantzen 15 AWG Iron Core (Rdc=0.26 Ohm) series + 47 uF EleCap parallel, INVERTED polarity (-)",
+    "z_min_ohm": 4.26,
+    "f_zmin_hz": 1448.0,
+    "hk3390_safe": true,
+    "ripple_60_1000_db": 5.1,
+    "sb16_x_pk_mm_at_283v": 0.86,
+    "sb16_f_xpk_hz": 78.0,
+    "sb16_p_xmax_w": 12.7
+  },
+  "acoustics": {
+    "top_sealed_v_net_L": 10.12,
+    "top_sealed_fc_hz": 88.7,
+    "top_sealed_qtc": 0.927,
+    "bot_umltl_v_req_L": 67.74,
+    "bot_umltl_v_net_L": 67.91,
+    "bot_margin_L": 0.17,
+    "S1_rear_leg_cm2": 441.6,
+    "S2_front_leg_cm2": 239.2,
+    "taper_ratio": 1.85,
+    "L_phys_raw_m": 2.091,
+    "L_sim_m": 1.99,
+    "x_d_frac": 0.279,
+    "f3_f6_2pi_hz": [
+      45.3,
+      33.1
+    ],
+    "f3_f6_room_est_hz": [
+      31.2,
+      24.4
+    ],
+    "max_spl_pair_275m_room": {
+      "40Hz": "100.2 dB (Xmax)",
+      "35Hz": "100.2 dB (Xmax)",
+      "30Hz": "100.3 dB (Xmax)"
+    },
+    "ripple_40_250_db": 3.6,
+    "dip_100_260_db": 4.0,
+    "gd_pk_ms": 11.9,
+    "vp_10w_m_s": 5.1,
+    "room_3d_33deg_y40_std_db": 1.77,
+    "room_3d_33deg_y40_pp_db": 7.5
+  },
+  "verification": {
+    "flush_outer_edges_covered": "12/12 LEFT, 12/12 RIGHT",
+    "front_edge_radius_mm": 0.0,
+    "single_cabinet_wood_kg": 24.35,
+    "single_cabinet_total_kg": 27.6,
+    "panels_per_cabinet": 13,
+    "total_panels_pair": 26
+  },
+  "bom_pair_tl_kdv_incl": {
+    "drivers_2x_sb16_2x_sb20": [
+      10617,
+      10697
+    ],
+    "baltic_birch_18mm_2sheets": [
+      9398,
+      11251
+    ],
+    "cnc_cut_2sheets": [
+      1500,
+      3000
+    ],
+    "xo_b4_star_4part_pair": [
+      5124,
+      6225
+    ],
+    "hardware_terminals_epdm_damping": [
+      800,
+      2000
+    ],
+    "total_pair_tl": [
+      27439,
+      33173
+    ]
+  },
+  "panels_left_SOL": [
+    {
+      "id": "P1_SIDE_OUTER",
+      "qty": 1,
+      "side": "SOL",
+      "cut_mm": [
+        424.0,
+        1220.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          0.0,
+          18.0
+        ],
+        "Y": [
+          0.0,
+          424.0
+        ],
+        "Z": [
+          0.0,
+          1220.0
+        ]
+      },
+      "features": [
+        "SB20PFCR30-8 on outer face (-X): center Y=286.0, Z=574.0, cutout Ø188.0, recess Ø219.0×4.75, PCD Ø207.0, 8× Ø4.3 @ 0°",
+        "6.0 mm interior rabbets/dados for Top, Bot, Front, Rear, Chamber Floor, U-Divider, Port Shelf, Brace R1"
+      ],
+      "note": "Outer woofer side panel (SOL, mirror pair!)"
+    },
+    {
+      "id": "P2_SIDE_INNER",
+      "qty": 1,
+      "side": "SOL",
+      "cut_mm": [
+        424.0,
+        1220.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          202.0,
+          220.0
+        ],
+        "Y": [
+          0.0,
+          424.0
+        ],
+        "Z": [
+          0.0,
+          1220.0
+        ]
+      },
+      "features": [
+        "Solid outer face (no woofer cutout)",
+        "6.0 mm interior rabbets/dados mirrored from P1_SIDE_OUTER"
+      ],
+      "note": "Inner clean side panel facing room center (SOL)"
+    },
+    {
+      "id": "P3_FRONT",
+      "qty": 1,
+      "side": "SYM",
+      "cut_mm": [
+        196.0,
+        1167.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          12.0,
+          208.0
+        ],
+        "Y": [
+          0.0,
+          18.0
+        ],
+        "Z": [
+          53.0,
+          1220.0
+        ]
+      },
+      "features": [
+        "SB16FRPC25-7: center X=110.0, Z=1128.0, cutout Ø144.5, recess Ø177.0×5.8 (+3.5 mm solid top lip!), PCD Ø165.0, 4× Ø4.3 @ 45°",
+        "Full-height front baffle sitting flush above open floor slot port mouth Z=[18, 53] (184×35 mm, ZERO fragile bottom strip!)",
+        "Flat sharp 90° vertical edges (ZERO R18 fillet)"
+      ],
+      "note": "Front baffle (Z=[53..1220], 6.0 mm rabbeted into sides; flush top edge Y=0, Z=1220)"
+    },
+    {
+      "id": "P4_REAR",
+      "qty": 1,
+      "side": "SYM",
+      "cut_mm": [
+        196.0,
+        1196.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          12.0,
+          208.0
+        ],
+        "Y": [
+          406.0,
+          424.0
+        ],
+        "Z": [
+          12.0,
+          1208.0
+        ]
+      },
+      "features": [
+        "Flush XO-B4* service hatch cutout: X=[45, 175], Z=[45, 225] (130×180 mm)"
+      ],
+      "note": "Rear panel (6.0 mm rabbeted into sides, top, bot; flush at Y=424)"
+    },
+    {
+      "id": "P5_TOP",
+      "qty": 1,
+      "side": "SYM",
+      "cut_mm": [
+        196.0,
+        406.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          12.0,
+          208.0
+        ],
+        "Y": [
+          18.0,
+          424.0
+        ],
+        "Z": [
+          1202.0,
+          1220.0
+        ]
+      },
+      "features": [
+        "Tucked cleanly behind full-height P3_FRONT (Y=[18, 424], flush rear Y=424, NO corner notches!); 6.0 mm dado seat for rear"
+      ],
+      "note": "Top cap (12/12 flush outer edges)"
+    },
+    {
+      "id": "P6_BOT",
+      "qty": 1,
+      "side": "SYM",
+      "cut_mm": [
+        196.0,
+        424.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          12.0,
+          208.0
+        ],
+        "Y": [
+          0.0,
+          424.0
+        ],
+        "Z": [
+          0.0,
+          18.0
+        ]
+      },
+      "features": [
+        "Full flush depth Y=[0, 424] (NO corner notches!); 6.0 mm dado seat for front/rear/udiv"
+      ],
+      "note": "Bottom cap (12/12 flush outer edges; closes bottom of Rear Leg 1)"
+    },
+    {
+      "id": "P7_CHAMBER_FLOOR",
+      "qty": 1,
+      "side": "SYM",
+      "cut_mm": [
+        196.0,
+        400.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          12.0,
+          208.0
+        ],
+        "Y": [
+          12.0,
+          412.0
+        ],
+        "Z": [
+          1036.0,
+          1054.0
+        ]
+      },
+      "features": [
+        "Airtight 6.0 mm dado seal separating 10 L SB16 chamber from U-MLTL"
+      ],
+      "note": "Isolated top chamber floor (SB16 cable grommet sealed w/ silicone)"
+    },
+    {
+      "id": "P8_UDIV",
+      "qty": 1,
+      "side": "SYM",
+      "cut_mm": [
+        196.0,
+        888.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          12.0,
+          208.0
+        ],
+        "Y": [
+          148.0,
+          166.0
+        ],
+        "Z": [
+          18.0,
+          906.0
+        ]
+      },
+      "features": [
+        "Separates Rear Leg 1 (240 mm) & Front Leg 2 (130 mm); leaves 130 mm top U-turn (Z=906..1036)"
+      ],
+      "note": "Internal Tapered U-MLTL divider (Option P2)"
+    },
+    {
+      "id": "P9_PORT_SHELF",
+      "qty": 1,
+      "side": "SYM",
+      "cut_mm": [
+        196.0,
+        78.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          12.0,
+          208.0
+        ],
+        "Y": [
+          12.0,
+          90.0
+        ],
+        "Z": [
+          53.0,
+          71.0
+        ]
+      },
+      "features": [
+        "Forms 184×35×90 mm floor-level front slot port (58 mm rear turn clearance!)"
+      ],
+      "note": "Front slot port tuning shelf"
+    },
+    {
+      "id": "P10_BRACE_R1",
+      "qty": 1,
+      "side": "SYM",
+      "cut_mm": [
+        196.0,
+        240.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          12.0,
+          208.0
+        ],
+        "Y": [
+          166.0,
+          406.0
+        ],
+        "Z": [
+          310.0,
+          328.0
+        ]
+      },
+      "features": [
+        "Window cutout 144×192 mm (276.5 cm² open > S2=239.2 cm² — zero choke!)"
+      ],
+      "note": "Rear Leg 1 stiffening window brace (clears XO hatch + SB20)"
+    },
+    {
+      "id": "P11_XO_HATCH",
+      "qty": 1,
+      "side": "SYM",
+      "cut_mm": [
+        128.0,
+        178.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          46.0,
+          174.0
+        ],
+        "Y": [
+          406.0,
+          424.0
+        ],
+        "Z": [
+          46.0,
+          224.0
+        ]
+      },
+      "features": [
+        "2× binding post holes (Ø11 mm, 50 mm c-c), 8× Ø4.3 perimeter screw holes"
+      ],
+      "note": "Flush removable XO-B4* + terminal service plate (EPDM gasket)"
+    },
+    {
+      "id": "P12_HATCH_RING",
+      "qty": 1,
+      "side": "SYM",
+      "cut_mm": [
+        154.0,
+        204.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          33.0,
+          187.0
+        ],
+        "Y": [
+          388.0,
+          406.0
+        ],
+        "Z": [
+          33.0,
+          237.0
+        ]
+      },
+      "features": [
+        "Inner cutout 110×160 mm, 8× M4 T-nuts on rear face matching P11_XO_HATCH"
+      ],
+      "note": "Internal backing ring glued behind P4_REAR XO hatch cutout"
+    },
+    {
+      "id": "P13_TIE_RIB_L2",
+      "qty": 1,
+      "side": "SYM",
+      "cut_mm": [
+        184.0,
+        28.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          18.0,
+          202.0
+        ],
+        "Y": [
+          18.0,
+          46.0
+        ],
+        "Z": [
+          520.0,
+          538.0
+        ]
+      },
+      "features": [
+        "Front baffle horizontal stiffener (keeps 80%+ of Front Leg 2 wide open)"
+      ],
+      "note": "Front Leg 2 stiffener cleat (glued behind P3_FRONT)"
+    }
+  ],
+  "panels_right_SAG": [
+    {
+      "id": "P1_SIDE_OUTER",
+      "qty": 1,
+      "side": "SAG",
+      "cut_mm": [
+        424.0,
+        1220.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          202.0,
+          220.0
+        ],
+        "Y": [
+          0.0,
+          424.0
+        ],
+        "Z": [
+          0.0,
+          1220.0
+        ]
+      },
+      "features": [
+        "SB20PFCR30-8 on outer face (+X): center Y=286.0, Z=574.0, cutout Ø188.0, recess Ø219.0×4.75, PCD Ø207.0, 8× Ø4.3 @ 0°",
+        "6.0 mm interior rabbets/dados for Top, Bot, Front, Rear, Chamber Floor, U-Divider, Port Shelf, Brace R1"
+      ],
+      "note": "Outer woofer side panel (SAG, mirror pair!)"
+    },
+    {
+      "id": "P2_SIDE_INNER",
+      "qty": 1,
+      "side": "SAG",
+      "cut_mm": [
+        424.0,
+        1220.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          0.0,
+          18.0
+        ],
+        "Y": [
+          0.0,
+          424.0
+        ],
+        "Z": [
+          0.0,
+          1220.0
+        ]
+      },
+      "features": [
+        "Solid outer face (no woofer cutout)",
+        "6.0 mm interior rabbets/dados mirrored from P1_SIDE_OUTER"
+      ],
+      "note": "Inner clean side panel facing room center (SAG)"
+    },
+    {
+      "id": "P3_FRONT",
+      "qty": 1,
+      "side": "SYM",
+      "cut_mm": [
+        196.0,
+        1167.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          12.0,
+          208.0
+        ],
+        "Y": [
+          0.0,
+          18.0
+        ],
+        "Z": [
+          53.0,
+          1220.0
+        ]
+      },
+      "features": [
+        "SB16FRPC25-7: center X=110.0, Z=1128.0, cutout Ø144.5, recess Ø177.0×5.8 (+3.5 mm solid top lip!), PCD Ø165.0, 4× Ø4.3 @ 45°",
+        "Full-height front baffle sitting flush above open floor slot port mouth Z=[18, 53] (184×35 mm, ZERO fragile bottom strip!)",
+        "Flat sharp 90° vertical edges (ZERO R18 fillet)"
+      ],
+      "note": "Front baffle (Z=[53..1220], 6.0 mm rabbeted into sides; flush top edge Y=0, Z=1220)"
+    },
+    {
+      "id": "P4_REAR",
+      "qty": 1,
+      "side": "SYM",
+      "cut_mm": [
+        196.0,
+        1196.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          12.0,
+          208.0
+        ],
+        "Y": [
+          406.0,
+          424.0
+        ],
+        "Z": [
+          12.0,
+          1208.0
+        ]
+      },
+      "features": [
+        "Flush XO-B4* service hatch cutout: X=[45, 175], Z=[45, 225] (130×180 mm)"
+      ],
+      "note": "Rear panel (6.0 mm rabbeted into sides, top, bot; flush at Y=424)"
+    },
+    {
+      "id": "P5_TOP",
+      "qty": 1,
+      "side": "SYM",
+      "cut_mm": [
+        196.0,
+        406.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          12.0,
+          208.0
+        ],
+        "Y": [
+          18.0,
+          424.0
+        ],
+        "Z": [
+          1202.0,
+          1220.0
+        ]
+      },
+      "features": [
+        "Tucked cleanly behind full-height P3_FRONT (Y=[18, 424], flush rear Y=424, NO corner notches!); 6.0 mm dado seat for rear"
+      ],
+      "note": "Top cap (12/12 flush outer edges)"
+    },
+    {
+      "id": "P6_BOT",
+      "qty": 1,
+      "side": "SYM",
+      "cut_mm": [
+        196.0,
+        424.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          12.0,
+          208.0
+        ],
+        "Y": [
+          0.0,
+          424.0
+        ],
+        "Z": [
+          0.0,
+          18.0
+        ]
+      },
+      "features": [
+        "Full flush depth Y=[0, 424] (NO corner notches!); 6.0 mm dado seat for front/rear/udiv"
+      ],
+      "note": "Bottom cap (12/12 flush outer edges; closes bottom of Rear Leg 1)"
+    },
+    {
+      "id": "P7_CHAMBER_FLOOR",
+      "qty": 1,
+      "side": "SYM",
+      "cut_mm": [
+        196.0,
+        400.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          12.0,
+          208.0
+        ],
+        "Y": [
+          12.0,
+          412.0
+        ],
+        "Z": [
+          1036.0,
+          1054.0
+        ]
+      },
+      "features": [
+        "Airtight 6.0 mm dado seal separating 10 L SB16 chamber from U-MLTL"
+      ],
+      "note": "Isolated top chamber floor (SB16 cable grommet sealed w/ silicone)"
+    },
+    {
+      "id": "P8_UDIV",
+      "qty": 1,
+      "side": "SYM",
+      "cut_mm": [
+        196.0,
+        888.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          12.0,
+          208.0
+        ],
+        "Y": [
+          148.0,
+          166.0
+        ],
+        "Z": [
+          18.0,
+          906.0
+        ]
+      },
+      "features": [
+        "Separates Rear Leg 1 (240 mm) & Front Leg 2 (130 mm); leaves 130 mm top U-turn (Z=906..1036)"
+      ],
+      "note": "Internal Tapered U-MLTL divider (Option P2)"
+    },
+    {
+      "id": "P9_PORT_SHELF",
+      "qty": 1,
+      "side": "SYM",
+      "cut_mm": [
+        196.0,
+        78.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          12.0,
+          208.0
+        ],
+        "Y": [
+          12.0,
+          90.0
+        ],
+        "Z": [
+          53.0,
+          71.0
+        ]
+      },
+      "features": [
+        "Forms 184×35×90 mm floor-level front slot port (58 mm rear turn clearance!)"
+      ],
+      "note": "Front slot port tuning shelf"
+    },
+    {
+      "id": "P10_BRACE_R1",
+      "qty": 1,
+      "side": "SYM",
+      "cut_mm": [
+        196.0,
+        240.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          12.0,
+          208.0
+        ],
+        "Y": [
+          166.0,
+          406.0
+        ],
+        "Z": [
+          310.0,
+          328.0
+        ]
+      },
+      "features": [
+        "Window cutout 144×192 mm (276.5 cm² open > S2=239.2 cm² — zero choke!)"
+      ],
+      "note": "Rear Leg 1 stiffening window brace (clears XO hatch + SB20)"
+    },
+    {
+      "id": "P11_XO_HATCH",
+      "qty": 1,
+      "side": "SYM",
+      "cut_mm": [
+        128.0,
+        178.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          46.0,
+          174.0
+        ],
+        "Y": [
+          406.0,
+          424.0
+        ],
+        "Z": [
+          46.0,
+          224.0
+        ]
+      },
+      "features": [
+        "2× binding post holes (Ø11 mm, 50 mm c-c), 8× Ø4.3 perimeter screw holes"
+      ],
+      "note": "Flush removable XO-B4* + terminal service plate (EPDM gasket)"
+    },
+    {
+      "id": "P12_HATCH_RING",
+      "qty": 1,
+      "side": "SYM",
+      "cut_mm": [
+        154.0,
+        204.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          33.0,
+          187.0
+        ],
+        "Y": [
+          388.0,
+          406.0
+        ],
+        "Z": [
+          33.0,
+          237.0
+        ]
+      },
+      "features": [
+        "Inner cutout 110×160 mm, 8× M4 T-nuts on rear face matching P11_XO_HATCH"
+      ],
+      "note": "Internal backing ring glued behind P4_REAR XO hatch cutout"
+    },
+    {
+      "id": "P13_TIE_RIB_L2",
+      "qty": 1,
+      "side": "SYM",
+      "cut_mm": [
+        184.0,
+        28.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          18.0,
+          202.0
+        ],
+        "Y": [
+          18.0,
+          46.0
+        ],
+        "Z": [
+          520.0,
+          538.0
+        ]
+      },
+      "features": [
+        "Front baffle horizontal stiffener (keeps 80%+ of Front Leg 2 wide open)"
+      ],
+      "note": "Front Leg 2 stiffener cleat (glued behind P3_FRONT)"
+    }
+  ]
+}
