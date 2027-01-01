@@ -1195,10 +1195,11 @@
   <!-- ── Tab 1: 3D & Live Cross-Section Viewer ── -->
   <main class="view-panel active" id="view-3d">
     <div id="canvas-container">
-      <!-- 3-Tab Model Switcher -->
+      <!-- 4-Tab Model Switcher -->
       <div class="model-bar" role="tablist" aria-label="Model Seçimi">
         <button class="model-tab-btn active" data-model="s3_left" role="tab" aria-selected="true" type="button">S3 Alt 3B · Tek Kabin &amp; Kesit</button>
         <button class="model-tab-btn" data-model="s3_pair" role="tab" aria-selected="false" type="button">S3 Alt 3B · SOL + SAĞ Çift</button>
+        <button class="model-tab-btn" data-model="desktop_d2" role="tab" aria-selected="false" type="button">Masaüstü D2 · Tek &amp; Kesit</button>
         <button class="model-tab-btn" data-model="atwin" role="tab" aria-selected="false" type="button">A-Twin (Proje 1 · SB20)</button>
       </div>
 
@@ -1400,11 +1401,14 @@
             <h1>2D Kesit &amp; CNC Pafta Galerisi</h1>
             <p>Tam çözünürlükte incelemek için herhangi bir paftaya tıklayın (klavye: ← / → / Esc).</p>
           </div>
-          <span class="repo-badge">5 Teknik Pafta · 2 Proje</span>
+          <span class="repo-badge">7 Teknik Pafta · 3 Proje</span>
         </div>
 
         <h2 class="group-heading first">Salon S3 FAST — Alt 3B (220×424×1220 mm) <span class="pill-inline">2 Plaka Ayna Çift · Aktif</span></h2>
         <div class="gallery-grid" id="gallery-grid-s3"></div>
+
+        <h2 class="group-heading">Masaüstü D2★ — SB16FRPC25-7 (220×315×445 mm + 6° Kaide) <span class="pill-inline">1 Plaka · 28 Parça</span></h2>
+        <div class="gallery-grid" id="gallery-grid-d2"></div>
 
         <h2 class="group-heading">A-Twin U-Katlı Labirent — Proje 1 (280×500×1496 mm)</h2>
         <div class="gallery-grid" id="gallery-grid-atwin"></div>
@@ -1481,6 +1485,58 @@
                 <td>Çift Kabin Bütçesi (KDV %20 Dahil)</td>
                 <td class="mono">27,439 – 33,173 TL</td>
                 <td>Sürücü + 2 plaka huş + CNC + XO-B4★ + donanım &amp; yalıtım</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="group-heading">Masaüstü D2★ — SB16FRPC25-7 (220×315×445 mm + 6° Kaide) <span class="pill-inline">11,284–13,704 TL / Çift · 1 Plaka</span></h2>
+        <div class="dl-grid" id="dl-grid-d2"></div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Parametre (Masaüstü D2★)</th>
+                <th>Kilitli Değer</th>
+                <th>Açıklama</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Kabin Ölçüleri (G × D × Y) + 6° Kaide</td>
+                <td class="mono">220 × 315 × 445 mm</td>
+                <td>18 mm Huş BB/BB · Düz 90° kenar · 12/12 sıfır kenar · 6° kaide 33.1 mm yükseliş</td>
+              </tr>
+              <tr>
+                <td>Sürücü (Simetrik Çift)</td>
+                <td class="mono">SB16FRPC25-7 (Z=321)</td>
+                <td>36.0 mm üst kenar payı / +35.5 mm dudak · Ø177×5.8 mm gömme · 4× M4 @ 45°</td>
+              </tr>
+              <tr>
+                <td>Hacim &amp; Ön Slot Port</td>
+                <td class="mono">19.39 L · fb = 44.0 Hz</td>
+                <td>184 × 18 × 210 mm düz taban port · 87 mm arka giriş · P7 gergi (Z=192..210)</td>
+              </tr>
+              <tr>
+                <td>Bas &amp; Masaüstü Performans</td>
+                <td class="ok">Desk: 41.1 / 35.2 Hz</td>
+                <td>2π: 51.4 / 42.9 Hz · M60/50/40: 105.7/108.0/103.8 dB · rip 4.4 dB · Zmin 5.23 Ω</td>
+              </tr>
+              <tr>
+                <td>Kulak Açısı &amp; Port Hızı</td>
+                <td class="mono">6.0° (-0.7° kalıntı)</td>
+                <td>GD_pk = 9.9 ms · vp @10W (1W) = 9.6 (3.0) m/s · PC DSP (Equalizer APO): 0 TL</td>
+              </tr>
+              <tr>
+                <td>CNC Yerleşimi &amp; Kütle</td>
+                <td class="mono">1 Plaka · 9.60 kg/adet</td>
+                <td>28 parça (2 kabin + 2 kaide) · %46.3 BBox · ~1.00 m² fire artığı · 20 mm boşluk</td>
+              </tr>
+              <tr>
+                <td>Çift Bütçe (KDV %20 Dahil)</td>
+                <td class="mono">11,284 – 13,704 TL</td>
+                <td>Bağımsız 1 plaka (opt. BSC +1.0–1.8k TL) · Salon S3 fire artığı ile ~6,585–8,079 TL</td>
               </tr>
             </tbody>
           </table>
@@ -1689,6 +1745,55 @@
         upperView: { pos: [0.85, 1.15, 0.45], target: [0.0, 1.05, -0.21] },
         lowerView: { pos: [0.92, 0.25, 0.48], target: [0.0, 0.14, -0.21] }
       },
+      desktop_d2: {
+        key: 'desktop_d2',
+        url: 'assets/desktop_d2.glb',
+        topbarSub: 'Masaüstü D2★ · 220×315×445 + 6° Kaide · 1 Plaka',
+        topbarBadge: 'SB16 · 13-Kat Huş · 19.39 L BR',
+        hudTitle: 'Masaüstü D2★ — SB16',
+        hudPill: '6° Kaide · 1 Plaka',
+        hudStats: [
+          ['Ölçü', '220×315×445'],
+          ['Kütle', '9.60 kg'],
+          ['Net BR', '19.39 L'],
+          ['Ayar fb', '44.0 Hz'],
+          ['Masa Bas', '41.1/35.2 Hz'],
+          ['Z_min', '5.23 Ω']
+        ],
+        summaryLabel: 'Masaüstü D2★ Özet (SB16)',
+        summaryChips: [
+          ['Üst Pay (SB16)', '36 mm (+35.5)'],
+          ['Ön Slot Port', '184×18×210'],
+          ['2π f3 / f6', '51.4 / 42.9 Hz'],
+          ['6° Kulak Açı', '-0.7° kalıntı'],
+          ['1 Plaka', '28 parça (%46.3)'],
+          ['Bütçe (DSP 0)', '11.3–13.7k TL']
+        ],
+        presetLabels: {
+          cutaway: 'Sağ Yan Açık',
+          center_x: 'Kesit X=110',
+          plan_z: 'Plan Z=350',
+          upper_cut: 'SB16 & P7 Gergi',
+          lower_cut: 'Port & 6° Kaide',
+          detailCam: 'Port & Kaide'
+        },
+        earZ: 373,
+        earLabel: 'SB16 Ekseni Barı (Z = 373 mm)',
+        earText: 'SB16FRPC25-7 Ekseni · 6° Eğimli (Z = 373 mm, 36 mm üst pay)',
+        flowText: '19.39 L BR Slot Port: 184×18×210 mm (87 mm arka giriş, fb=44 Hz)',
+        explodeNote: 'P7 gergi / iç eksen etrafında açılır (6° eğim korunur)',
+        coordNote: 'CAD Z-UP mm (Kabin: 220×315×445 + 6° eğimli kaide, toplam Z=496.5 mm). Tüm ahşap paneller yerel ekseninde 18 mm hizalıdır.',
+        defaultClip: { x: 110, y: 180, z: 373 },
+        arrows: [
+          { s: [110, 255, 118], e: [110, 222, 66], c: 0x38bdf8 },
+          { s: [110, 222, 66], e: [110, -45, 94], c: 0x34d399 }
+        ],
+        hideOnCutaway: (n) => n.startsWith('P2_SIDE_RIGHT') || n.startsWith('R1_RISER_RIGHT'),
+        isOuterShell: (n) => /^(P1_SIDE_LEFT|P2_SIDE_RIGHT|P3_FRONT_Flat90|P4_REAR|P5_TOP|P6_BOT)/.test(n),
+        detailView: { pos: [0.56, 0.22, 0.34], target: [0.11, 0.11, -0.14] },
+        upperView: { pos: [0.52, 0.34, 0.08], target: [0.11, 0.31, -0.16] },
+        lowerView: { pos: [0.56, 0.13, 0.02], target: [0.11, 0.07, -0.15] }
+      },
       atwin: {
         key: 'atwin',
         url: 'assets/folded_mltl.glb',
@@ -1782,7 +1887,32 @@
       }
     ];
 
-    const ALL_RENDERS = [...RENDERS_S3, ...RENDERS_ATWIN];
+    const RENDERS_D2 = [
+      {
+        src: 'assets/renders/render_desktop_04_d2_assembly_and_section.png',
+        badge: 'PAFTA D2-04',
+        title: 'Masaüstü D2★ — Stereo Çift, 6° Kaide & 19.39 L BR Kesit',
+        desc: 'Simetrik 220×315×445 mm huş çift, 36 mm üst pay (+35.5 mm dudak), 6° eğimli kaide (496.5 mm pik), 184×18×210 mm port ve P7 gergi.',
+        wide: true
+      },
+      {
+        src: 'assets/renders/render_desktop_05_d2_cnc_nesting_1sheet.png',
+        badge: 'CNC D2-05',
+        title: '1 Plaka CNC Yerleşimi — 2 Kabin + 2 Eğimli Kaide (28 Parça)',
+        desc: '1250×2500 mm tek plaka huş; %46.3 BBox (%41.5 net), 20.0 mm boşluk, ~1.00 m² fire artığı, 0 çakışma.',
+        wide: true
+      }
+    ];
+
+    const ALL_RENDERS = [...RENDERS_S3, ...RENDERS_D2, ...RENDERS_ATWIN];
+
+    const DOWNLOADS_D2 = [
+      { name: 'Tek Kabin + 6° Kaide COLLADA', file: 'Desktop_D2_SB16_18mmBirch.dae', fmt: 'dae', size: '596.6 KB' },
+      { name: 'Tek Kabin + 6° Kaide Mesh (STL)', file: 'Desktop_D2_SB16_18mmBirch.stl', fmt: 'stl', size: '439.7 KB' },
+      { name: 'Mimari Görünüşler & 6° Yan (DXF)', file: 'Desktop_D2_SB16_Architectural_Views.dxf', fmt: 'dxf', size: '48.8 KB' },
+      { name: '1 Plaka CNC Nesting — Çift + Kaide (DXF)', file: 'Desktop_D2_SB16_CNC_Nesting_Pair_1Sheet.dxf', fmt: 'dxf', size: '64.3 KB' },
+      { name: 'Masaüstü D2★ Master Spec (JSON)', file: 'd2_sb16_master.json', fmt: 'json', size: '12.8 KB' }
+    ];
 
     const DOWNLOADS_S3 = [
       { name: 'Çift Kabin COLLADA (SOL + SAĞ)', file: 'S3_Alt3B_18mmBirch_PAIR.dae', fmt: 'dae', size: '2.17 MB' },
@@ -1823,7 +1953,8 @@
     }
 
     populateGallery('gallery-grid-s3', RENDERS_S3, 0);
-    populateGallery('gallery-grid-atwin', RENDERS_ATWIN, RENDERS_S3.length);
+    populateGallery('gallery-grid-d2', RENDERS_D2, RENDERS_S3.length);
+    populateGallery('gallery-grid-atwin', RENDERS_ATWIN, RENDERS_S3.length + RENDERS_D2.length);
 
     function populateDownloads(elId, items) {
       const root = document.getElementById(elId);
@@ -1842,6 +1973,7 @@
     }
 
     populateDownloads('dl-grid-s3', DOWNLOADS_S3);
+    populateDownloads('dl-grid-d2', DOWNLOADS_D2);
     populateDownloads('dl-grid-atwin', DOWNLOADS_ATWIN);
 
     /* ── Lightbox State ── */
@@ -2247,14 +2379,19 @@
         n.startsWith('Front_Baffle_Flat90') || n.startsWith('Rear_Panel') ||
         n.startsWith('Top_Panel') || n.startsWith('Bottom_Panel') ||
         n.startsWith('P1_SIDE_OUTER') || n.startsWith('P2_SIDE_INNER') ||
+        n.startsWith('P1_SIDE_LEFT') || n.startsWith('P2_SIDE_RIGHT') ||
         n.startsWith('P3_FRONT_Flat90') || n.startsWith('P4_REAR') ||
         n.startsWith('P5_TOP') || n.startsWith('P6_BOT') ||
-        n.includes('P11_XO_HATCH')
+        n.includes('P11_XO_HATCH') || n.includes('P9_TERM_PLATE')
       ) return { tone: 'face', splitEdge: true };
-      if (n.startsWith('Plinth_Layer_')) return { tone: 'plinth', splitEdge: true };
+      if (
+        n.startsWith('Plinth_Layer_') ||
+        n.startsWith('R1_RISER_') || n.startsWith('R2_RISER_')
+      ) return { tone: 'plinth', splitEdge: true };
       if (
         n.startsWith('Labyrinth_Center_Wall') || n.startsWith('Port_Roof_Floor') ||
         n.startsWith('P7_CHAMBER_FLOOR') || n.startsWith('P8_UDIV') || n.startsWith('P9_PORT_SHELF') ||
+        n.startsWith('P7_BRACE') || n.startsWith('P8_PORT_SHELF') || n.startsWith('P10_TERM_RING') ||
         n.startsWith('Brace_') || n.startsWith('P10_BRACE_R1') ||
         n.startsWith('P12_HATCH_RING') || n.startsWith('P13_TIE_RIB_L2')
       ) return { tone: 'internal', splitEdge: true };
@@ -2321,7 +2458,7 @@
       let mat;
       if (n.includes('Brass') || n.includes('Feet_Brass')) {
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xd9ab48, roughness: 0.25, metalness: 0.90 });
-      } else if (n.includes('Copper')) {
+      } else if (n.includes('Copper') || n.includes('OptBSC_Coil')) {
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xd46c37, roughness: 0.26, metalness: 0.90 });
       } else if (n.includes('IronCore')) {
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x525a66, roughness: 0.42, metalness: 0.86 });
@@ -2339,7 +2476,7 @@
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x282c34, roughness: 0.28, metalness: 0.68 });
       } else if (n.includes('DustCap')) {
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x202227, roughness: 0.88, metalness: 0.03 });
-      } else if (n.includes('Surround') || n.includes('Rubber') || n.includes('Binding_Post_Black') || n.includes('BindingPost_Black')) {
+      } else if (n.includes('Surround') || n.includes('Rubber') || n.includes('Sorbothane') || n.includes('Binding_Post_Black') || n.includes('BindingPost_Black')) {
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x16181c, roughness: 0.84, metalness: 0.03 });
       } else if (n.includes('Whizzer')) {
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x4f4a44, roughness: 0.92, metalness: 0.01 });
@@ -2382,6 +2519,19 @@
       if (n.startsWith('P10_BRACE_R1')) return [0, 85, 0];
       if (n.startsWith('P13_TIE_RIB_L2')) return [0, -95, 0];
       if (n.startsWith('P8_UDIV')) return [0, 0, 0]; // anchored spine
+
+      // Desktop D2★ (+ 6° birch riser)
+      if (n.startsWith('P1_SIDE_LEFT')) return [-170, 0, 0];
+      if (n.startsWith('P2_SIDE_RIGHT')) return [170, 0, 0];
+      if (n.startsWith('P8_PORT_SHELF')) return [0, -75, -24];
+      if (n.startsWith('P10_TERM_RING')) return [0, 95, 0];
+      if (n.startsWith('Rear_Terminal_Plate')) return [0, 290, 0];
+      if (n.startsWith('R1_RISER_LEFT')) return [-110, 0, -90];
+      if (n.startsWith('R1_RISER_RIGHT')) return [110, 0, -90];
+      if (n.startsWith('R2_RISER_TIE_FRONT')) return [0, -55, -135];
+      if (n.startsWith('R2_RISER_TIE_REAR')) return [0, 55, -135];
+      if (n.startsWith('Riser_Sorbothane_Pads_4x')) return [0, 0, -180];
+      if (n.startsWith('P7_BRACE')) return [0, 0, 0]; // anchored center
 
       // A-Twin MLTL
       if (n.startsWith('Driver_Top_SB20FRPC30') || n.startsWith('Driver_Bot_SB20FRPC30')) return [0, -430, 0];

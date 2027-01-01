@@ -1,0 +1,570 @@
+{
+  "schema_version": "1.0",
+  "project": "Masaüstü D2★ — SB16FRPC25-7 (18 mm Baltic Birch + 6° Eğimli Huş Kaide)",
+  "family_match": "Matches Salon S3 Alt 3B (W=220 mm, 36.0 mm Golden Ratio top frame, sharp 90° edges, exposed 13-ply birch edges)",
+  "coordinate_convention": {
+    "units": "mm",
+    "up_axis": "Z_UP",
+    "X_axis": "[0..220] Left->Right (symmetric L/R pair)",
+    "Y_axis": "[0..315] Front->Rear (front baffle outer face Y=0 facing -Y; rear Y=315 facing +Y)",
+    "Z_axis": "[0..445] Bottom->Top of cabinet (riser sits below Z=0 in its own frame)"
+  },
+  "material": {
+    "name": "Baltic Birch Plywood (BB/BB)",
+    "thickness_mm": 18.0,
+    "density_kg_m3": 680.0,
+    "rabbet_dado_depth_mm": 6.0,
+    "dado_groove_width_mm": 18.2,
+    "front_edge_radius_mm": 0.0,
+    "sheet_mm": [
+      1250.0,
+      2500.0
+    ],
+    "sheets_for_pair_with_risers": 1,
+    "pair_bbox_area_m2": 1.447,
+    "pair_sheet_utilization_pct": 46.3,
+    "salon_s3_offcut_synergy": "Salon S3 Sheet 2 offcut (840x815 mm = 0.685 m^2); combined 4.053 + 1.448 = 5.501 m^2 < 6.25 m^2 (88.0% of 2 sheets!)"
+  },
+  "dimensions_mm": {
+    "W_out": 220.0,
+    "D_out": 315.0,
+    "H_out": 445.0,
+    "W_in": 184.0,
+    "D_in": 279.0,
+    "H_in": 409.0,
+    "port_width_mm": 184.0,
+    "port_height_mm": 18.0,
+    "port_length_mm": 210.0,
+    "port_length_calc_mm": 210.3,
+    "port_rear_entry_clear_mm": 87.0,
+    "port_area_cm2": 33.12
+  },
+  "riser_6deg": {
+    "tilt_deg": 6.0,
+    "rear_height_mm": 18.0,
+    "front_rise_mm": 33.11,
+    "front_height_mm": 51.11,
+    "side_inset_mm": 10.0,
+    "sorbothane_pad_centers_mm": [
+      [
+        19.0,
+        35.0,
+        0.0
+      ],
+      [
+        201.0,
+        35.0,
+        0.0
+      ],
+      [
+        19.0,
+        280.0,
+        0.0
+      ],
+      [
+        201.0,
+        280.0,
+        0.0
+      ]
+    ],
+    "node_transform_note": "Keep cabinet panel vertices axis-aligned; apply 6 deg tilt ONLY via glTF parent node rotation around X axis!"
+  },
+  "driver_sb16frpc25_7": {
+    "od_mm": 176.0,
+    "recess_dia_mm": 177.0,
+    "recess_depth_mm": 5.8,
+    "cutout_dia_mm": 144.5,
+    "pcd_mm": 165.0,
+    "screws": "4x M4 (Ø4.3 mm)",
+    "clocking_deg": 45.0,
+    "mounting_depth_mm": 73.2,
+    "overall_depth_mm": 84.3,
+    "mass_kg": 0.98,
+    "center_X_mm": 110.0,
+    "center_Y_mm": 0.0,
+    "center_Z_mm": 321.0,
+    "top_margin_to_od_mm": 36.0,
+    "top_lip_to_recess_mm": 35.5,
+    "tnut_clear_X_mm": 25.91
+  },
+  "acoustics": {
+    "v_req_L": 18.0,
+    "v_sim_L": 19.2,
+    "v_net_L": 19.39,
+    "margin_vs_18L": 1.39,
+    "fb_hz": 44.0,
+    "f3_f6_2pi_hz": [
+      51.4,
+      42.9
+    ],
+    "f3_f6_desk_hz": [
+      41.1,
+      35.2
+    ],
+    "max_spl_pair_125m_desk": {
+      "60Hz": "105.7 dB (Xmax)",
+      "50Hz": "108.0 dB (Xmax)",
+      "40Hz": "103.8 dB (Xmax)"
+    },
+    "ripple_50_300_db": 4.4,
+    "gd_pk_ms": 9.9,
+    "vp_10w_m_s": 9.6,
+    "vp_1w_m_s": 3.0,
+    "z_min_ohm": 5.23,
+    "ear_aim_req_deg": 5.3,
+    "ear_aim_residual_deg": -0.7
+  },
+  "dsp_and_bsc": {
+    "free_pc_dsp": "Equalizer APO + Peace (0 TL)",
+    "eq_apo_preset_420x280x265": [
+      "Preamp: -3.5 dB",
+      "Low-shelf 300 Hz +3.0 dB Q=0.71 (Baffle-step compensation for W=22 cm)",
+      "Peaking 62.5 Hz -3.5 dB Q=4.5 (Trim 61.2 / 64.7 Hz room mode cluster)",
+      "Peaking 122.5 Hz -4.5 dB Q=6.0 (Trim exact double axial overlap f300=f020)",
+      "High-shelf 6000 Hz +1.5 dB Q=0.71 (Optional air tuning off-axis)"
+    ],
+    "optional_passive_bsc": {
+      "R_ohm": 2.15,
+      "L_mH": 0.65,
+      "pair_cost_tl": [
+        1000,
+        1800
+      ]
+    }
+  },
+  "verification": {
+    "flush_outer_edges": "12/12 (exact 1 owner each, 0 corner notches)",
+    "front_edge_radius_mm": 0.0,
+    "panels_per_speaker": 14,
+    "total_panels_pair_with_risers": 28,
+    "cabinet_wood_kg": 7.88,
+    "riser_wood_kg": 0.39,
+    "total_single_kg_with_riser": 9.6
+  },
+  "bom_standalone_pair_tl_kdv_incl": {
+    "drivers_2x_sb16frpc25_7": [
+      5035,
+      5079
+    ],
+    "baltic_birch_18mm_1sheet": [
+      4699,
+      5625
+    ],
+    "cnc_cut_1sheet": [
+      750,
+      1500
+    ],
+    "hardware_terminals_tnuts_pads_damping": [
+      800,
+      1500
+    ],
+    "total_dsp_0tl_pair": [
+      11284,
+      13704
+    ],
+    "total_with_opt_bsc_pair": [
+      12284,
+      15504
+    ],
+    "shared_salon_offcut_est_pair": [
+      6585,
+      8079
+    ]
+  },
+  "panels_per_speaker": [
+    {
+      "id": "P1_SIDE_LEFT",
+      "qty": 1,
+      "group": "cabinet",
+      "cut_mm": [
+        315.0,
+        445.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          0.0,
+          18.0
+        ],
+        "Y": [
+          0.0,
+          315.0
+        ],
+        "Z": [
+          0.0,
+          445.0
+        ]
+      },
+      "features": [
+        "6.0 mm interior rabbets/dados for P3_FRONT (Z=36..445), P4_REAR (Z=12..433), P5_TOP (Y=18..315), P6_BOT (Y=0..315), P7_BRACE, P8_PORT_SHELF"
+      ],
+      "note": "Left outer side panel (exposed 13-ply front/top/bottom/rear edges)"
+    },
+    {
+      "id": "P2_SIDE_RIGHT",
+      "qty": 1,
+      "group": "cabinet",
+      "cut_mm": [
+        315.0,
+        445.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          202.0,
+          220.0
+        ],
+        "Y": [
+          0.0,
+          315.0
+        ],
+        "Z": [
+          0.0,
+          445.0
+        ]
+      },
+      "features": [
+        "Mirrored 6.0 mm interior rabbets/dados from P1_SIDE_LEFT"
+      ],
+      "note": "Right outer side panel (symmetric cabinet pair)"
+    },
+    {
+      "id": "P3_FRONT",
+      "qty": 1,
+      "group": "cabinet",
+      "cut_mm": [
+        196.0,
+        409.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          12.0,
+          208.0
+        ],
+        "Y": [
+          0.0,
+          18.0
+        ],
+        "Z": [
+          36.0,
+          445.0
+        ]
+      },
+      "features": [
+        "SB16FRPC25-7: center X=110.0, Z=321.0, cutout Ø144.5, recess Ø177.0×5.8 (+35.5 mm solid top lip / 36.0 mm to OD=176!), PCD Ø165.0, 4× Ø4.3 @ 45°",
+        "Full-height front baffle sitting flush above open floor slot port Z=[18, 36] (184×18 mm, ZERO fragile bottom strip)",
+        "Flat sharp 90° vertical edges (ZERO R18 fillet)"
+      ],
+      "note": "Front baffle (Z=[36..445], 6.0 mm rabbeted into sides)"
+    },
+    {
+      "id": "P4_REAR",
+      "qty": 1,
+      "group": "cabinet",
+      "cut_mm": [
+        196.0,
+        421.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          12.0,
+          208.0
+        ],
+        "Y": [
+          297.0,
+          315.0
+        ],
+        "Z": [
+          12.0,
+          433.0
+        ]
+      },
+      "features": [
+        "Flush terminal/BSC hatch cutout: X=[60, 160], Z=[64, 164] (100×100 mm)"
+      ],
+      "note": "Rear panel (6.0 mm rabbeted into sides, top, bot; flush at Y=315)"
+    },
+    {
+      "id": "P5_TOP",
+      "qty": 1,
+      "group": "cabinet",
+      "cut_mm": [
+        196.0,
+        297.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          12.0,
+          208.0
+        ],
+        "Y": [
+          18.0,
+          315.0
+        ],
+        "Z": [
+          427.0,
+          445.0
+        ]
+      },
+      "features": [
+        "Tucked cleanly behind full-height P3_FRONT (Y=[18..315], flush rear Y=315, ZERO corner notches)"
+      ],
+      "note": "Top cap (12/12 flush outer edges)"
+    },
+    {
+      "id": "P6_BOT",
+      "qty": 1,
+      "group": "cabinet",
+      "cut_mm": [
+        196.0,
+        315.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          12.0,
+          208.0
+        ],
+        "Y": [
+          0.0,
+          315.0
+        ],
+        "Z": [
+          0.0,
+          18.0
+        ]
+      },
+      "features": [
+        "Full flush depth Y=[0..315] (forms floor of slot port; ZERO corner notches)"
+      ],
+      "note": "Bottom cap (12/12 flush outer edges)"
+    },
+    {
+      "id": "P7_BRACE",
+      "qty": 1,
+      "group": "cabinet",
+      "cut_mm": [
+        196.0,
+        279.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          12.0,
+          208.0
+        ],
+        "Y": [
+          18.0,
+          297.0
+        ],
+        "Z": [
+          192.0,
+          210.0
+        ]
+      },
+      "features": [
+        "Window cutout 134×229 mm (306.9 cm² open — clears SB16 cutout by +38.8 mm & P10 ring by +16 mm!)"
+      ],
+      "note": "Internal stiffening window brace (pushes side-panel f11 to 1,144-2,142 Hz)"
+    },
+    {
+      "id": "P8_PORT_SHELF",
+      "qty": 1,
+      "group": "cabinet",
+      "cut_mm": [
+        196.0,
+        198.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          12.0,
+          208.0
+        ],
+        "Y": [
+          12.0,
+          210.0
+        ],
+        "Z": [
+          36.0,
+          54.0
+        ]
+      },
+      "features": [
+        "Forms 184×18×210 mm slot port (33.12 cm²; 87 mm rear entry clearance!)"
+      ],
+      "note": "Front floor-level slot port tuning shelf"
+    },
+    {
+      "id": "P9_TERM_PLATE",
+      "qty": 1,
+      "group": "cabinet",
+      "cut_mm": [
+        98.0,
+        98.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          61.0,
+          159.0
+        ],
+        "Y": [
+          297.0,
+          315.0
+        ],
+        "Z": [
+          65.0,
+          163.0
+        ]
+      },
+      "features": [
+        "2× binding post holes (Ø11 mm, 50 mm c-c), 4× Ø4.3 corner screws, room inside for optional 2.15Ω||0.65mH BSC"
+      ],
+      "note": "Flush removable rear terminal / optional BSC plate (EPDM gasket)"
+    },
+    {
+      "id": "P10_TERM_RING",
+      "qty": 1,
+      "group": "cabinet",
+      "cut_mm": [
+        124.0,
+        124.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          48.0,
+          172.0
+        ],
+        "Y": [
+          279.0,
+          297.0
+        ],
+        "Z": [
+          52.0,
+          176.0
+        ]
+      },
+      "features": [
+        "Inner cutout 84×84 mm, 4× M4 T-nuts matching P9_TERM_PLATE"
+      ],
+      "note": "Internal backing ring glued behind P4_REAR terminal cutout"
+    },
+    {
+      "id": "R1_RISER_LEFT",
+      "qty": 1,
+      "group": "riser",
+      "cut_mm": [
+        315.0,
+        51.1
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          10.0,
+          28.0
+        ],
+        "Y": [
+          0.0,
+          315.0
+        ],
+        "Z": [
+          0.0,
+          51.1
+        ]
+      },
+      "features": [
+        "Trapezoid wedge: 6.0° top slope (front=51.1 mm, rear=18.0 mm, rise=33.1 mm)"
+      ],
+      "note": "Left angled birch riser runner (10 mm inset shadow gap; 18 mm X-axis aligned!)"
+    },
+    {
+      "id": "R1_RISER_RIGHT",
+      "qty": 1,
+      "group": "riser",
+      "cut_mm": [
+        315.0,
+        51.1
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          192.0,
+          210.0
+        ],
+        "Y": [
+          0.0,
+          315.0
+        ],
+        "Z": [
+          0.0,
+          51.1
+        ]
+      },
+      "features": [
+        "Trapezoid wedge: 6.0° top slope (front=51.1 mm, rear=18.0 mm, rise=33.1 mm)"
+      ],
+      "note": "Right angled birch riser runner (10 mm inset shadow gap; 18 mm X-axis aligned!)"
+    },
+    {
+      "id": "R2_RISER_TIE_FRONT",
+      "qty": 1,
+      "group": "riser",
+      "cut_mm": [
+        164.0,
+        30.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          28.0,
+          192.0
+        ],
+        "Y": [
+          24.0,
+          54.0
+        ],
+        "Z": [
+          0.0,
+          18.0
+        ]
+      },
+      "features": [
+        "Front cross-tie connecting left/right riser runners (axis-aligned for clean 13-ply edge PBR)"
+      ],
+      "note": "Riser front cross-tie (glued/screwed between R1 runners; tilted in 3D via node transform if desired)"
+    },
+    {
+      "id": "R2_RISER_TIE_REAR",
+      "qty": 1,
+      "group": "riser",
+      "cut_mm": [
+        164.0,
+        30.0
+      ],
+      "thick_mm": 18.0,
+      "bbox_mm": {
+        "X": [
+          28.0,
+          192.0
+        ],
+        "Y": [
+          261.0,
+          291.0
+        ],
+        "Z": [
+          0.0,
+          18.0
+        ]
+      },
+      "features": [
+        "Rear cross-tie connecting left/right riser runners (axis-aligned for clean 13-ply edge PBR)"
+      ],
+      "note": "Riser rear cross-tie"
+    }
+  ]
+}
