@@ -1,0 +1,947 @@
+{
+  "project": "mini_compact_phase2_hybrid",
+  "coordinate_system": "mm, origin front-left-bottom outer corner of birch cabinet (feet below Z=0); X=width, Y=depth, Z=height",
+  "cr10_smart_pro_envelope_mm": {
+    "exact": [
+      300.0,
+      300.0,
+      400.0
+    ],
+    "safe": [
+      290.0,
+      290.0,
+      390.0
+    ]
+  },
+  "pricing_ref": {
+    "kdv_pct": 20,
+    "eur_try": 54.7361,
+    "sheet_12mm_tl": 2693.02,
+    "sheet_15mm_tl": 3284.17,
+    "petg_kg_tl": [
+      379.0,
+      1100.0
+    ],
+    "cnc_fee_tl": [
+      750.0,
+      1500.0
+    ]
+  },
+  "verified_urls": {
+    "SB16FRPC25-7": "https://extreme-audio.com/sb-acoustic-sb16frpc25-7-fullrange-",
+    "Beyma 4FR40": "https://www.elektroniksatis.com/urun/beyma-4fr40",
+    "Peerless TC9FD18-08": "https://www.e-komponent.com/full-range-speaker-tc9fd18-08",
+    "Jantzen 000-5224": "https://www.soundimports.eu/en/jantzen-audio-000-5224.html"
+  },
+  "models": {
+    "M1": {
+      "id": "M1",
+      "folder": "m1_beyma4fr40",
+      "name": "Mini Beyma 4FR40 · 8.5L BR",
+      "topology": "Bass Reflex (front flared port)",
+      "birch_thickness_mm": 12,
+      "ply_count": 9,
+      "outer_mm": {
+        "W": 168.0,
+        "D": 250.0,
+        "H": 320.0
+      },
+      "inner_mm": {
+        "W": 144.0,
+        "D": 226.0,
+        "H": 296.0
+      },
+      "panels_mm": {
+        "P3_FRONT": [
+          0.0,
+          168.0,
+          0.0,
+          12.0,
+          0.0,
+          320.0
+        ],
+        "P4_BACK": [
+          0.0,
+          168.0,
+          238.0,
+          250.0,
+          0.0,
+          320.0
+        ],
+        "P1_LEFT": [
+          0.0,
+          12.0,
+          12.0,
+          238.0,
+          0.0,
+          320.0
+        ],
+        "P2_RIGHT": [
+          156.0,
+          168.0,
+          12.0,
+          238.0,
+          0.0,
+          320.0
+        ],
+        "P5_TOP": [
+          12.0,
+          156.0,
+          12.0,
+          238.0,
+          308.0,
+          320.0
+        ],
+        "P6_BOT": [
+          12.0,
+          156.0,
+          12.0,
+          238.0,
+          0.0,
+          12.0
+        ]
+      },
+      "volumes_l": {
+        "V_in_gross": 9.633,
+        "V_req": 8.5,
+        "V_net": 9.102,
+        "V_margin": 0.602,
+        "V_port": 0.196,
+        "V_drivers": 0.28,
+        "V_cup": 0.055,
+        "V_scoop": 0.0
+      },
+      "clearances_mm": {
+        "top_solid_margin": 28.4,
+        "side_cheek": 24.4,
+        "rear_magnet_clearance": 170.0,
+        "port_back_clearance": 115.6,
+        "rabbet_backing_wood": 8.0
+      },
+      "drivers": [
+        {
+          "model": "Beyma 4FR40",
+          "count_per_cab": 1,
+          "qty_per_pair": 2,
+          "wiring": "8 Ω single",
+          "z_nom_total": 8.0,
+          "re_total": 6.4,
+          "unit_price_tl": 2495.38,
+          "store": "Elektronik Satış",
+          "stock_note": "Stokta",
+          "url": "https://www.elektroniksatis.com/urun/beyma-4fr40",
+          "od_mm": 118.2,
+          "rabbet_dia_mm": 119.2,
+          "rabbet_depth_mm": 4.0,
+          "cutout_dia_mm": 92.0,
+          "depth_mm": 60.0,
+          "pcd_mm": 106.0,
+          "holes": 4,
+          "hole_dia_mm": 4.2,
+          "positions_xz_mm": [
+            [
+              84.0,
+              232.0
+            ]
+          ],
+          "magnet_dia_mm": 72.0
+        }
+      ],
+      "port": {
+        "type": "straight_flared",
+        "center_xz_mm": [
+          84.0,
+          56.0
+        ],
+        "fb_hz": 52.0,
+        "area_cm2": 12.0,
+        "d_in_mm": 39.1,
+        "d_out_mm": 45.1,
+        "wall_mm": 3.0,
+        "length_mm": 122.4,
+        "cutout_dia_mm": 45.1,
+        "flare_r_mm": 9.0,
+        "flange_od_mm": 79.1,
+        "flange_thick_mm": 4.0,
+        "petg_g": 74.1
+      },
+      "terminal_cup": {
+        "cutout_dia_mm": 56.0,
+        "flange_dia_mm": 76.0,
+        "flange_thick_mm": 4.0,
+        "internal_depth_mm": 22.0,
+        "wall_mm": 3.0,
+        "pcd_mm": 66.0,
+        "screw_holes": 4,
+        "screw_hole_dia_mm": 3.2,
+        "post_hole_dia_mm": 6.5,
+        "post_spacing_mm": 24.0,
+        "disp_l": 0.055,
+        "petg_g": 28.0,
+        "center_xz_mm": [
+          84.0,
+          60.0
+        ]
+      },
+      "wedge_foot": {
+        "angle_deg": 6.0,
+        "count_per_cab": 2,
+        "width_mm": 18.0,
+        "length_mm": 220.0,
+        "h_rear_mm": 6.0,
+        "h_front_mm": 29.12,
+        "inset_from_side_mm": 12.0,
+        "offset_from_front_mm": 12.0,
+        "petg_g_per_pair": 102.4
+      },
+      "acoustics": {
+        "ref_1w_1m_db": 85.57,
+        "ref_283v_1m_db": 86.54,
+        "f3_2pi_hz": 45.9,
+        "f6_2pi_hz": 41.9,
+        "f3_desk_hz": 41.2,
+        "f6_desk_hz": 39.0,
+        "m60_db": 107.3,
+        "m60_lim": "Xmax",
+        "m50_db": 108.0,
+        "m50_lim": "Xmax",
+        "m40_db": 92.5,
+        "m40_lim": "Xmax",
+        "ripple_50_300_db": 5.2,
+        "gd_pk_ms": 24.7,
+        "vp_1w_ms": 7.22,
+        "vp_10w_ms": 22.82
+      },
+      "weights_kg": {
+        "birch_per_cab": 2.5,
+        "petg_per_cab": 0.204,
+        "driver_per_cab": 0.68,
+        "total_per_cab": 3.39,
+        "birch_area_m2_per_cab": 0.317
+      },
+      "bom_pair_tl": {
+        "drivers": 4990.76,
+        "birch_sheet": 2693.02,
+        "cnc_fee": [
+          750.0,
+          1500.0
+        ],
+        "petg": [
+          155.0,
+          450.0
+        ],
+        "hardware": [
+          480.0,
+          960.0
+        ],
+        "total_new_sheet": [
+          9069.0,
+          10594.0
+        ]
+      }
+    },
+    "M2": {
+      "id": "M2",
+      "folder": "m2_twin_tc9",
+      "name": "Mini 2× TC9FD18-08 · 11.3L MLTL",
+      "topology": "Folded U-MLTL (pass-through front flared port + 180° scoop)",
+      "birch_thickness_mm": 15,
+      "ply_count": 11,
+      "outer_mm": {
+        "W": 196.0,
+        "D": 245.0,
+        "H": 385.0
+      },
+      "inner_mm": {
+        "W": 166.0,
+        "D": 215.0,
+        "H": 355.0
+      },
+      "panels_mm": {
+        "P3_FRONT": [
+          0.0,
+          196.0,
+          0.0,
+          15.0,
+          0.0,
+          385.0
+        ],
+        "P4_BACK": [
+          0.0,
+          196.0,
+          230.0,
+          245.0,
+          0.0,
+          385.0
+        ],
+        "P1_LEFT": [
+          0.0,
+          15.0,
+          15.0,
+          230.0,
+          0.0,
+          385.0
+        ],
+        "P2_RIGHT": [
+          181.0,
+          196.0,
+          15.0,
+          230.0,
+          0.0,
+          385.0
+        ],
+        "P5_TOP": [
+          15.0,
+          181.0,
+          15.0,
+          230.0,
+          370.0,
+          385.0
+        ],
+        "P6_BOT": [
+          15.0,
+          181.0,
+          15.0,
+          230.0,
+          0.0,
+          15.0
+        ],
+        "P7_DIVIDER": [
+          15.0,
+          181.0,
+          115.0,
+          130.0,
+          15.0,
+          280.0
+        ]
+      },
+      "divider_mm": {
+        "y_div0_mm": 115.0,
+        "h_div_mm": 265.0,
+        "top_gap_mm": 90.0,
+        "front_chamber_depth_mm": 100.0,
+        "rear_chamber_depth_mm": 100.0,
+        "serpentine_L_eff_mm": 710.6,
+        "leg_up_mm": 265.0,
+        "bend_arc_mm": 180.6,
+        "leg_down_mm": 265.0,
+        "chamber_area_cm2": 159.3,
+        "port_passthrough_dia_mm": 53.9
+      },
+      "volumes_l": {
+        "V_in_gross": 12.67,
+        "V_req": 11.321,
+        "V_net": 11.327,
+        "V_margin": 0.006,
+        "V_divider": 0.66,
+        "V_port": 0.228,
+        "V_scoop": 0.04,
+        "V_drivers": 0.36,
+        "V_cup": 0.055
+      },
+      "clearances_mm": {
+        "top_solid_margin": 22.2,
+        "side_cheek": 48.2,
+        "between_rabbets": 8.5,
+        "rear_magnet_clearance": 58.5,
+        "rabbet_backing_wood": 11.5,
+        "top_turn_gap": 90.0,
+        "scoop_front_cutout_clearance": 2.75
+      },
+      "drivers": [
+        {
+          "model": "Peerless TC9FD18-08",
+          "count_per_cab": 2,
+          "qty_per_pair": 4,
+          "wiring": "4 Ω parallel (Re=3.1 Ω)",
+          "z_nom_total": 4.0,
+          "re_total": 3.1,
+          "unit_price_tl": 1165.87,
+          "store": "e-komponent (7–10 iş g.)",
+          "stock_note": "357 ad.",
+          "url": "https://www.e-komponent.com/full-range-speaker-tc9fd18-08",
+          "od_mm": 83.0,
+          "diag_mm": 98.5,
+          "rabbet_dia_mm": 99.5,
+          "rabbet_depth_mm": 3.5,
+          "cutout_dia_mm": 78.5,
+          "depth_mm": 45.0,
+          "pcd_mm": 88.0,
+          "holes": 4,
+          "hole_dia_mm": 3.5,
+          "positions_xz_mm": [
+            [
+              98.0,
+              313.0
+            ],
+            [
+              98.0,
+              205.0
+            ]
+          ],
+          "magnet_dia_mm": 55.0,
+          "optional_15way_coil": {
+            "model": "Jantzen 000-5224 (2.2 mH, 0.26Ω)",
+            "pair_tl_est": [
+              1135,
+              1362
+            ],
+            "url": "https://www.soundimports.eu/en/jantzen-audio-000-5224.html"
+          }
+        }
+      ],
+      "port": {
+        "type": "passthrough_flared",
+        "center_xz_mm": [
+          98.0,
+          56.0
+        ],
+        "area_cm2": 18.0,
+        "d_in_mm": 47.9,
+        "d_out_mm": 53.9,
+        "wall_mm": 3.0,
+        "length_mm": 130.0,
+        "cutout_dia_mm": 53.9,
+        "flare_r_mm": 9.0,
+        "flange_od_mm": 87.9,
+        "flange_thick_mm": 4.0,
+        "petg_g": 92.8
+      },
+      "turn_scoop": {
+        "type": "dual_corner_fillet",
+        "width_mm": 166.0,
+        "front_radius_mm": 15.0,
+        "rear_radius_mm": 30.0,
+        "y_front_mm": 15.0,
+        "y_back_mm": 230.0,
+        "z_top_mm": 370.0,
+        "petg_g": 42.4
+      },
+      "terminal_cup": {
+        "cutout_dia_mm": 56.0,
+        "flange_dia_mm": 76.0,
+        "flange_thick_mm": 4.0,
+        "internal_depth_mm": 22.0,
+        "wall_mm": 3.0,
+        "pcd_mm": 66.0,
+        "screw_holes": 4,
+        "screw_hole_dia_mm": 3.2,
+        "post_hole_dia_mm": 6.5,
+        "post_spacing_mm": 24.0,
+        "disp_l": 0.055,
+        "petg_g": 28.0,
+        "center_xz_mm": [
+          98.0,
+          65.0
+        ]
+      },
+      "wedge_foot": {
+        "angle_deg": 6.0,
+        "count_per_cab": 2,
+        "width_mm": 18.0,
+        "length_mm": 220.0,
+        "h_rear_mm": 6.0,
+        "h_front_mm": 29.12,
+        "inset_from_side_mm": 12.0,
+        "offset_from_front_mm": 12.0,
+        "petg_g_per_pair": 102.4
+      },
+      "acoustics": {
+        "ref_1w_1m_db": 86.6,
+        "ref_283v_1m_db": 90.71,
+        "f3_2pi_hz": 90.0,
+        "f6_2pi_hz": 42.3,
+        "f3_desk_hz": 41.7,
+        "f6_desk_hz": 39.8,
+        "m60_db": 106.0,
+        "m60_lim": "Xmax",
+        "m50_db": 110.3,
+        "m50_lim": "Xmax",
+        "m40_db": 97.8,
+        "m40_lim": "Xmax",
+        "ripple_50_300_db": 8.4,
+        "gd_pk_ms": 36.7,
+        "vp_1w_ms": 4.25,
+        "vp_10w_ms": 13.43
+      },
+      "weights_kg": {
+        "birch_per_cab": 4.23,
+        "petg_per_cab": 0.266,
+        "driver_per_cab": 0.9,
+        "total_per_cab": 5.4,
+        "birch_area_m2_per_cab": 0.432
+      },
+      "bom_pair_tl": {
+        "drivers": 4663.48,
+        "birch_sheet": 3284.17,
+        "cnc_fee": [
+          750.0,
+          1500.0
+        ],
+        "petg": [
+          201.0,
+          584.0
+        ],
+        "hardware": [
+          580.0,
+          1120.0
+        ],
+        "total_new_sheet": [
+          9479.0,
+          11152.0
+        ]
+      }
+    },
+    "M3": {
+      "id": "M3",
+      "folder": "m3_single_tc9",
+      "name": "Mini 1× TC9FD18-08 · 6.1L MLTL",
+      "topology": "Folded U-MLTL (pass-through front flared port + 180° scoop)",
+      "birch_thickness_mm": 12,
+      "ply_count": 9,
+      "outer_mm": {
+        "W": 156.0,
+        "D": 206.0,
+        "H": 310.0
+      },
+      "inner_mm": {
+        "W": 132.0,
+        "D": 182.0,
+        "H": 286.0
+      },
+      "panels_mm": {
+        "P3_FRONT": [
+          0.0,
+          156.0,
+          0.0,
+          12.0,
+          0.0,
+          310.0
+        ],
+        "P4_BACK": [
+          0.0,
+          156.0,
+          194.0,
+          206.0,
+          0.0,
+          310.0
+        ],
+        "P1_LEFT": [
+          0.0,
+          12.0,
+          12.0,
+          194.0,
+          0.0,
+          310.0
+        ],
+        "P2_RIGHT": [
+          144.0,
+          156.0,
+          12.0,
+          194.0,
+          0.0,
+          310.0
+        ],
+        "P5_TOP": [
+          12.0,
+          144.0,
+          12.0,
+          194.0,
+          298.0,
+          310.0
+        ],
+        "P6_BOT": [
+          12.0,
+          144.0,
+          12.0,
+          194.0,
+          0.0,
+          12.0
+        ],
+        "P7_DIVIDER": [
+          12.0,
+          144.0,
+          97.0,
+          109.0,
+          12.0,
+          223.0
+        ]
+      },
+      "divider_mm": {
+        "y_div0_mm": 97.0,
+        "h_div_mm": 211.0,
+        "top_gap_mm": 75.0,
+        "front_chamber_depth_mm": 85.0,
+        "rear_chamber_depth_mm": 85.0,
+        "serpentine_L_eff_mm": 574.4,
+        "leg_up_mm": 211.0,
+        "bend_arc_mm": 152.4,
+        "leg_down_mm": 211.0,
+        "chamber_area_cm2": 107.3,
+        "port_passthrough_dia_mm": 39.9
+      },
+      "volumes_l": {
+        "V_in_gross": 6.871,
+        "V_req": 6.163,
+        "V_net": 6.165,
+        "V_margin": 0.002,
+        "V_divider": 0.334,
+        "V_port": 0.106,
+        "V_scoop": 0.03,
+        "V_drivers": 0.18,
+        "V_cup": 0.055
+      },
+      "clearances_mm": {
+        "top_solid_margin": 24.2,
+        "side_cheek": 28.2,
+        "rear_magnet_clearance": 43.5,
+        "rabbet_backing_wood": 8.5,
+        "top_turn_gap": 75.0,
+        "scoop_front_cutout_clearance": 2.75
+      },
+      "drivers": [
+        {
+          "model": "Peerless TC9FD18-08",
+          "count_per_cab": 1,
+          "qty_per_pair": 2,
+          "wiring": "8 Ω single",
+          "z_nom_total": 8.0,
+          "re_total": 6.2,
+          "unit_price_tl": 1165.87,
+          "store": "e-komponent (7–10 iş g.)",
+          "stock_note": "357 ad.",
+          "url": "https://www.e-komponent.com/full-range-speaker-tc9fd18-08",
+          "od_mm": 83.0,
+          "diag_mm": 98.5,
+          "rabbet_dia_mm": 99.5,
+          "rabbet_depth_mm": 3.5,
+          "cutout_dia_mm": 78.5,
+          "depth_mm": 45.0,
+          "pcd_mm": 88.0,
+          "holes": 4,
+          "hole_dia_mm": 3.5,
+          "positions_xz_mm": [
+            [
+              78.0,
+              236.0
+            ]
+          ],
+          "magnet_dia_mm": 55.0
+        }
+      ],
+      "port": {
+        "type": "passthrough_flared",
+        "center_xz_mm": [
+          78.0,
+          48.0
+        ],
+        "area_cm2": 9.0,
+        "d_in_mm": 33.9,
+        "d_out_mm": 39.9,
+        "wall_mm": 3.0,
+        "length_mm": 109.0,
+        "cutout_dia_mm": 39.9,
+        "flare_r_mm": 8.0,
+        "flange_od_mm": 71.9,
+        "flange_thick_mm": 4.0,
+        "petg_g": 59.0
+      },
+      "turn_scoop": {
+        "type": "dual_corner_fillet",
+        "width_mm": 132.0,
+        "front_radius_mm": 20.0,
+        "rear_radius_mm": 26.0,
+        "y_front_mm": 12.0,
+        "y_back_mm": 194.0,
+        "z_top_mm": 298.0,
+        "petg_g": 32.6
+      },
+      "terminal_cup": {
+        "cutout_dia_mm": 56.0,
+        "flange_dia_mm": 76.0,
+        "flange_thick_mm": 4.0,
+        "internal_depth_mm": 22.0,
+        "wall_mm": 3.0,
+        "pcd_mm": 66.0,
+        "screw_holes": 4,
+        "screw_hole_dia_mm": 3.2,
+        "post_hole_dia_mm": 6.5,
+        "post_spacing_mm": 24.0,
+        "disp_l": 0.055,
+        "petg_g": 28.0,
+        "center_xz_mm": [
+          78.0,
+          58.0
+        ]
+      },
+      "wedge_foot": {
+        "angle_deg": 6.0,
+        "count_per_cab": 2,
+        "width_mm": 18.0,
+        "length_mm": 182.0,
+        "h_rear_mm": 6.0,
+        "h_front_mm": 25.13,
+        "inset_from_side_mm": 12.0,
+        "offset_from_front_mm": 12.0,
+        "petg_g_per_pair": 75.2
+      },
+      "acoustics": {
+        "ref_1w_1m_db": 83.59,
+        "ref_283v_1m_db": 84.69,
+        "f3_2pi_hz": 48.9,
+        "f6_2pi_hz": 45.2,
+        "f3_desk_hz": 44.6,
+        "f6_desk_hz": 42.7,
+        "m60_db": 102.5,
+        "m60_lim": "Xmax",
+        "m50_db": 103.5,
+        "m50_lim": "Xmax",
+        "m40_db": 87.9,
+        "m40_lim": "Xmax",
+        "ripple_50_300_db": 6.8,
+        "gd_pk_ms": 32.5,
+        "vp_1w_ms": 6.36,
+        "vp_10w_ms": 20.11
+      },
+      "weights_kg": {
+        "birch_per_cab": 2.25,
+        "petg_per_cab": 0.195,
+        "driver_per_cab": 0.45,
+        "total_per_cab": 2.89,
+        "birch_area_m2_per_cab": 0.285
+      },
+      "bom_pair_tl": {
+        "drivers": 2331.74,
+        "birch_sheet": 2693.02,
+        "cnc_fee": [
+          750.0,
+          1500.0
+        ],
+        "petg": [
+          148.0,
+          429.0
+        ],
+        "hardware": [
+          480.0,
+          960.0
+        ],
+        "total_new_sheet": [
+          6402.0,
+          7913.0
+        ]
+      }
+    },
+    "M4": {
+      "id": "M4",
+      "folder": "m4_sb16_compact",
+      "name": "Mini SB16FRPC25-7 · 12L BR",
+      "topology": "Bass Reflex (90° L-elbow flared front port)",
+      "birch_thickness_mm": 15,
+      "ply_count": 11,
+      "outer_mm": {
+        "W": 220.0,
+        "D": 265.0,
+        "H": 350.0
+      },
+      "inner_mm": {
+        "W": 190.0,
+        "D": 235.0,
+        "H": 320.0
+      },
+      "panels_mm": {
+        "P3_FRONT": [
+          0.0,
+          220.0,
+          0.0,
+          15.0,
+          0.0,
+          350.0
+        ],
+        "P4_BACK": [
+          0.0,
+          220.0,
+          250.0,
+          265.0,
+          0.0,
+          350.0
+        ],
+        "P1_LEFT": [
+          0.0,
+          15.0,
+          15.0,
+          250.0,
+          0.0,
+          350.0
+        ],
+        "P2_RIGHT": [
+          205.0,
+          220.0,
+          15.0,
+          250.0,
+          0.0,
+          350.0
+        ],
+        "P5_TOP": [
+          15.0,
+          205.0,
+          15.0,
+          250.0,
+          335.0,
+          350.0
+        ],
+        "P6_BOT": [
+          15.0,
+          205.0,
+          15.0,
+          250.0,
+          0.0,
+          15.0
+        ]
+      },
+      "volumes_l": {
+        "V_in_gross": 14.288,
+        "V_req": 12.0,
+        "V_net": 13.097,
+        "V_margin": 1.097,
+        "V_port": 0.536,
+        "V_drivers": 0.6,
+        "V_cup": 0.055,
+        "V_scoop": 0.0
+      },
+      "clearances_mm": {
+        "top_solid_margin": 25.5,
+        "side_cheek": 21.5,
+        "rear_magnet_clearance": 167.6,
+        "port_back_clearance": 76.8,
+        "port_to_magnet_clearance": 49.0,
+        "rabbet_backing_wood": 9.2
+      },
+      "drivers": [
+        {
+          "model": "SB16FRPC25-7",
+          "count_per_cab": 1,
+          "qty_per_pair": 2,
+          "wiring": "7 Ω single",
+          "z_nom_total": 7.0,
+          "re_total": 5.2,
+          "unit_price_tl": 2518.04,
+          "store": "Extreme Audio",
+          "stock_note": "qty=6",
+          "url": "https://extreme-audio.com/sb-acoustic-sb16frpc25-7-fullrange-",
+          "od_mm": 176.0,
+          "rabbet_dia_mm": 177.0,
+          "rabbet_depth_mm": 5.8,
+          "cutout_dia_mm": 144.5,
+          "depth_mm": 84.3,
+          "rear_depth_mm": 73.2,
+          "pcd_mm": 165.0,
+          "holes": 4,
+          "hole_dia_mm": 4.3,
+          "positions_xz_mm": [
+            [
+              110.0,
+              236.0
+            ]
+          ],
+          "magnet_dia_mm": 90.0
+        }
+      ],
+      "port": {
+        "type": "l_elbow_90_flared",
+        "center_xz_mm": [
+          110.0,
+          54.0
+        ],
+        "fb_hz": 44.0,
+        "area_cm2": 20.0,
+        "d_in_mm": 50.5,
+        "d_out_mm": 56.5,
+        "wall_mm": 3.0,
+        "length_mm": 213.7,
+        "cutout_dia_mm": 56.5,
+        "l_horiz_mm": 100.0,
+        "bend_radius_mm": 45.0,
+        "l_arc_mm": 70.69,
+        "l_vert_mm": 43.01,
+        "flare_r_mm": 10.0,
+        "flange_od_mm": 92.5,
+        "flange_thick_mm": 4.0,
+        "petg_g": 147.9
+      },
+      "terminal_cup": {
+        "cutout_dia_mm": 56.0,
+        "flange_dia_mm": 76.0,
+        "flange_thick_mm": 4.0,
+        "internal_depth_mm": 22.0,
+        "wall_mm": 3.0,
+        "pcd_mm": 66.0,
+        "screw_holes": 4,
+        "screw_hole_dia_mm": 3.2,
+        "post_hole_dia_mm": 6.5,
+        "post_spacing_mm": 24.0,
+        "disp_l": 0.055,
+        "petg_g": 28.0,
+        "center_xz_mm": [
+          110.0,
+          65.0
+        ]
+      },
+      "wedge_foot": {
+        "angle_deg": 6.0,
+        "count_per_cab": 2,
+        "width_mm": 18.0,
+        "length_mm": 220.0,
+        "h_rear_mm": 6.0,
+        "h_front_mm": 29.12,
+        "inset_from_side_mm": 12.0,
+        "offset_from_front_mm": 12.0,
+        "petg_g_per_pair": 102.4
+      },
+      "acoustics": {
+        "ref_1w_1m_db": 89.41,
+        "ref_283v_1m_db": 91.28,
+        "f3_2pi_hz": 62.4,
+        "f6_2pi_hz": 52.4,
+        "f3_desk_hz": 50.3,
+        "f6_desk_hz": 42.2,
+        "m60_db": 110.2,
+        "m60_lim": "Xmax",
+        "m50_db": 109.5,
+        "m50_lim": "Power",
+        "m40_db": 105.8,
+        "m40_lim": "Power",
+        "ripple_50_300_db": 8.2,
+        "gd_pk_ms": 6.8,
+        "vp_1w_ms": 4.37,
+        "vp_10w_ms": 13.83
+      },
+      "weights_kg": {
+        "birch_per_cab": 3.94,
+        "petg_per_cab": 0.278,
+        "driver_per_cab": 1.15,
+        "total_per_cab": 5.37,
+        "birch_area_m2_per_cab": 0.408
+      },
+      "bom_pair_tl": {
+        "drivers": 5036.08,
+        "birch_sheet": 3284.17,
+        "cnc_fee": [
+          750.0,
+          1500.0
+        ],
+        "petg": [
+          211.0,
+          612.0
+        ],
+        "hardware": [
+          480.0,
+          960.0
+        ],
+        "total_new_sheet": [
+          9761.0,
+          11393.0
+        ]
+      }
+    }
+  }
+}
