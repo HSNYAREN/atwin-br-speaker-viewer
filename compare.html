@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tüm Alternatifler — Büyükten Küçüğe 1:1 3D Ölçek &amp; Karşılaştırma</title>
-  <meta name="description" content="Salon S3 Alt 3B (122 cm), BLH Salon B4 (114 cm), BLH Masaüstü B3 (66 cm), Masaüstü Mini-FAST (65 cm), D2-30L (58 cm) ve D2 (44.5 cm) hoparlörlerinin 1:1 mm ölçekli 3D yan yana karşılaştırması." />
+  <meta name="description" content="Salon S3 Alt 3B (122 cm), BLH Salon B4 (116 cm), BLH Masaüstü B3 (66 cm), Masaüstü Mini-FAST (65 cm), D2-30L (58 cm) ve D2 (44.5 cm) hoparlörlerinin 1:1 mm ölçekli 3D yan yana karşılaştırması." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -683,7 +683,7 @@
     <div class="ctrl-group">
       <span class="ctrl-label">Derinlik Kesiti (Y):</span>
       <label class="slider-inline">
-        <input id="global-y-slider" type="range" min="0" max="460" step="2" value="460" />
+        <input id="global-y-slider" type="range" min="0" max="490" step="2" value="490" />
         <span class="slider-val" id="global-y-val">Kapalı</span>
       </label>
       <button class="ctrl-btn" id="btn-reset-y" type="button">Sıfırla</button>
@@ -812,18 +812,18 @@
         url: 'assets/blh_b4_salon_sb17c.glb',
         title: 'BLH Salon · B4 (SB17C)',
         shortLabel: '2. BLH B4',
-        heightPill: '114 cm',
-        dimsCm: '25.0 × 44.0 × 114.0',
+        heightPill: '116 cm',
+        dimsCm: '25.0 × 47.0 × 116.0',
         birch: '18 mm (13-kat)',
         plyCount: 13,
         sheets: '2 plaka',
-        topology: '3-Geçişli Katlı BLH',
+        topology: '3-Geçişli Monotonik BLH',
         isBLH: true,
-        estBas: 'Room: 33.3 / 29.1 Hz',
-        bas2pi: '2π: 38.0 / 34.0 Hz',
-        character: 'Saf huş 2.77 m horn · 700 cm² ağız · 26.3 dB honk (2-yol XO şart).',
-        charShort: 'Honk 26.3 dB · 2-yol XO',
-        weight: '27.94 kg',
+        estBas: 'Room: 27.9 / 24.9 Hz',
+        bas2pi: '2π: 32.2 / 29.1 Hz',
+        character: 'Rev 2: 28→285 mm (0 daralma) · 3.07 m horn · 25.1 dB honk (2-yol XO).',
+        charShort: 'Honk 25.1 dB · 2-yol XO',
+        weight: '29.41 kg',
         budget: '35.634 – 41.034 TL',
         budgetShort: '35.6–41.0k TL',
         drivers: ['SB17C'],
@@ -837,17 +837,17 @@
         title: 'BLH Masaüstü · B3 (SB15C)',
         shortLabel: '3. BLH B3',
         heightPill: '66 cm',
-        dimsCm: '21.0 × 36.0 × 66.0',
+        dimsCm: '21.0 × 38.0 × 66.0',
         birch: '15 mm (11-kat)',
         plyCount: 11,
         sheets: '1 plaka',
-        topology: '3-Geçişli Katlı BLH',
+        topology: '3-Geçişli Monotonik BLH',
         isBLH: true,
-        estBas: 'Desk: 47.0 / 41.8 Hz',
-        bas2pi: '2π: 54.1 / 48.3 Hz',
-        character: 'Saf huş 1.44 m horn · 340 cm² ağız · 35.3 dB honk (2-yol XO şart).',
-        charShort: 'Honk 35.3 dB · 2-yol XO',
-        weight: '12.48 kg',
+        estBas: 'Desk: 44.6 / 40.2 Hz',
+        bas2pi: '2π: 50.6 / 45.8 Hz',
+        character: 'Rev 2: 23→190 mm (0 daralma) · 1.57 m horn · 38.4 dB honk (2-yol XO).',
+        charShort: 'Honk 38.4 dB · 2-yol XO',
+        weight: '12.74 kg',
         budget: '27.334 – 31.834 TL',
         budgetShort: '27.3–31.8k TL',
         drivers: ['SB15C'],
@@ -1424,7 +1424,7 @@
 
     const state = {
       mode: 'exterior',
-      yMm: 460,
+      yMm: 490,
       birchPBR: true
     };
 
@@ -1432,7 +1432,7 @@
       const isSideCut = state.mode === 'sidecut';
       const isCenterX = state.mode === 'center_x';
       const isXray = state.mode === 'xray';
-      const yActive = state.yMm < 458;
+      const yActive = state.yMm < 488;
 
       globalYPlane.constant = yActive ? (-state.yMm * 0.001) : 10;
 
@@ -1571,12 +1571,12 @@
     const yVal = document.getElementById('global-y-val');
     ySlider.addEventListener('input', () => {
       state.yMm = Number(ySlider.value);
-      yVal.textContent = state.yMm >= 458 ? 'Kapalı' : `${state.yMm} mm`;
+      yVal.textContent = state.yMm >= 488 ? 'Kapalı' : `${state.yMm} mm`;
       applyState();
     });
     document.getElementById('btn-reset-y').addEventListener('click', () => {
-      ySlider.value = '460';
-      state.yMm = 460;
+      ySlider.value = '490';
+      state.yMm = 490;
       yVal.textContent = 'Kapalı';
       applyState();
     });
