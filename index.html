@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hoparlör 3D &amp; Kesit İnceleyici — Salon S3, Masaüstü &amp; Mini Hibrit (8 Model)</title>
-  <meta name="description" content="Salon S3 Alt 3B, Masaüstü D2/D2-30L/Mini-FAST ve Mini Hibrit M1–M4 (12/15mm huş + CR-10 PETG) için interaktif 3D model, canlı kesit, 9/11/13-kat huş PBR, canlı TR sürücü mağaza linkleri ve CNC/STL indirme merkezi." />
+  <title>Hoparlör 3D &amp; Kesit İnceleyici — Salon S3 &amp; Masaüstü (4 Model)</title>
+  <meta name="description" content="Salon S3 Alt 3B, Masaüstü D2, D2-30L ve Mini-FAST (18mm 13-kat Baltık Huş) için interaktif 3D model, canlı kesit, gerçekçi 13-kat huş PBR, canlı TR sürücü mağaza linkleri ve CNC/CAD indirme merkezi." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -276,14 +276,6 @@
       background: linear-gradient(135deg, #ecc07c 0%, #d9a45b 100%);
       font-weight: 700;
       box-shadow: 0 2px 10px rgba(217, 164, 91, 0.30);
-    }
-
-    .model-divider {
-      width: 1px;
-      height: 20px;
-      background: var(--border-strong);
-      margin: 0 2px;
-      flex-shrink: 0;
     }
 
     /* ── Live TR Driver Store Links Card ── */
@@ -1299,17 +1291,12 @@
   <!-- ── Tab 1: 3D & Live Cross-Section Viewer ── -->
   <main class="view-panel active" id="view-3d">
     <div id="canvas-container">
-      <!-- 8-Tab Model Switcher -->
+      <!-- 4-Tab Model Switcher -->
       <div class="model-bar" role="tablist" aria-label="Model Seçimi">
         <button class="model-tab-btn active" data-model="s3_left" role="tab" aria-selected="true" type="button">S3 Alt 3B · Salon</button>
         <button class="model-tab-btn" data-model="desktop_d2" role="tab" aria-selected="false" type="button">Masaüstü D2 · 19L</button>
         <button class="model-tab-btn" data-model="desktop_d2_30l" role="tab" aria-selected="false" type="button">Masaüstü D2-30L · 30L</button>
         <button class="model-tab-btn" data-model="desktop_minifast" role="tab" aria-selected="false" type="button">Masaüstü Mini-FAST</button>
-        <span class="model-divider" aria-hidden="true"></span>
-        <button class="model-tab-btn" data-model="mini_m1" role="tab" aria-selected="false" type="button">M1 · Beyma 4FR40 (12mm)</button>
-        <button class="model-tab-btn" data-model="mini_m2" role="tab" aria-selected="false" type="button">M2 · 2× TC9 MLTL (15mm)</button>
-        <button class="model-tab-btn" data-model="mini_m3" role="tab" aria-selected="false" type="button">M3 · 1× TC9 MLTL (12mm)</button>
-        <button class="model-tab-btn" data-model="mini_m4" role="tab" aria-selected="false" type="button">M4 · SB16 12L (15mm)</button>
       </div>
 
       <!-- Loading Overlay -->
@@ -1367,7 +1354,7 @@
         <div class="arch-mini" id="drawer-summary-grid"></div>
       </section>
 
-      <!-- Live TR Driver Store Links (Mandatory on all 8 models) -->
+      <!-- Live TR Driver Store Links (Mandatory on all 4 models) -->
       <section class="section-card" id="driver-links-card">
         <div class="section-head">
           <span class="section-label">Kullanılan Sürücü &amp; Canlı Mağaza Linkleri</span>
@@ -1482,7 +1469,7 @@
           <span class="section-label">Sahne Yardımcıları</span>
         </div>
         <label class="toggle-row">
-          <span>Gerçekçi Baltık Huş (9/11/13-Kat + PETG)</span>
+          <span>Gerçekçi Baltık Huş (13-Kat)</span>
           <input type="checkbox" id="toggle-birch-pbr" checked />
         </label>
         <label class="toggle-row">
@@ -1518,13 +1505,10 @@
             <h1>2D Kesit &amp; CNC Pafta Galerisi</h1>
             <p>Tam çözünürlükte incelemek için herhangi bir paftaya tıklayın (klavye: ← / → / Esc).</p>
           </div>
-          <span class="repo-badge">11 Teknik Pafta · 8 Model</span>
+          <span class="repo-badge">8 Teknik Pafta · 4 Model</span>
         </div>
 
-        <h2 class="group-heading first">Mini Hibrit M1–M4 — 12/15 mm Huş + CR-10 PETG <span class="pill-inline">Yeni · 4 Kompakt Model</span></h2>
-        <div class="gallery-grid" id="gallery-grid-mini"></div>
-
-        <h2 class="group-heading">Salon S3 FAST — Alt 3B (220×424×1220 mm) <span class="pill-inline">2 Plaka Ayna Çift</span></h2>
+        <h2 class="group-heading first">Salon S3 FAST — Alt 3B (220×424×1220 mm) <span class="pill-inline">2 Plaka Ayna Çift</span></h2>
         <div class="gallery-grid" id="gallery-grid-s3"></div>
 
         <h2 class="group-heading">Masaüstü D2★ — SB16FRPC25-7 (220×315×445 mm + 6° Kaide) <span class="pill-inline">1 Plaka · 28 Parça</span></h2>
@@ -1754,58 +1738,6 @@
           </table>
         </div>
 
-        <h2 class="group-heading">Mini Hibrit M1–M4 — CNC DXF, DAE &amp; CR-10 PETG STL <span class="pill-inline">12/15 mm Huş · 14 Print-Ready STL</span></h2>
-        <div class="dl-grid" id="dl-grid-mini"></div>
-
-        <div class="spec-table-wrap">
-          <table class="spec-table">
-            <thead>
-              <tr>
-                <th>Model (Mini Hibrit)</th>
-                <th>Huş / Topoloji</th>
-                <th>Dış Ölçü (G×D×Y)</th>
-                <th>V_net / Desk f3-f6</th>
-                <th>SPL (60/50/40) · vp</th>
-                <th>Çift Bütçe (Yeni Plaka)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>M1</strong> · Beyma 4FR40</td>
-                <td class="mono">12mm (9-kat) · BR</td>
-                <td class="mono">168×250×320</td>
-                <td class="ok">9.10 L · 41.2/39.0 Hz</td>
-                <td class="mono">107/108/93 · 7.2 m/s</td>
-                <td class="mono">9,069 – 10,594 TL</td>
-              </tr>
-              <tr>
-                <td><strong>M2</strong> · 2× TC9 (4Ω Par)</td>
-                <td class="mono">15mm (11-kat) · MLTL</td>
-                <td class="mono">196×245×385</td>
-                <td class="ok">11.33 L · 41.7/39.8 Hz</td>
-                <td class="mono">106/110/98 · 4.2 m/s</td>
-                <td class="mono">9,479 – 11,152 TL</td>
-              </tr>
-              <tr>
-                <td><strong>M3</strong> · 1× TC9 (8Ω)</td>
-                <td class="mono">12mm (9-kat) · MLTL</td>
-                <td class="mono">156×206×310</td>
-                <td class="ok">6.17 L · 44.6/42.7 Hz</td>
-                <td class="mono">102/104/88 · 6.4 m/s</td>
-                <td class="mono">6,402 – 7,913 TL</td>
-              </tr>
-              <tr>
-                <td><strong>M4</strong> · SB16 (90° L-Port)</td>
-                <td class="mono">15mm (11-kat) · BR</td>
-                <td class="mono">220×265×350</td>
-                <td class="ok">13.10 L · 50.3/42.2 Hz</td>
-                <td class="mono">110/110/106 · 4.4 m/s</td>
-                <td class="mono">9,761 – 11,393 TL</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
       </div>
     </div>
   </section>
@@ -1855,7 +1787,7 @@
      *   • Z slice at val_mm: flip=false → (0,-1,0), +val*0.001 | flip=true → (0,+1,0), -val*0.001
      * ========================================================================= */
 
-    /* ── Verified Live TR Driver Store Links (shared across all 8 models) ── */
+    /* ── Verified Live TR Driver Store Links (shared across all 4 models) ── */
     const DRIVER_CATALOG = {
       SB16: {
         name: 'SB Acoustics SB16FRPC25-7',
@@ -1872,30 +1804,6 @@
         store: 'Extreme Audio',
         url: 'https://extreme-audio.com/sb-acoustics-sb20pfcr30-8-kagit-woofer',
         optional: false
-      },
-      BEYMA: {
-        name: 'Beyma 4FR40 (4" 8 Ω)',
-        price: '2.495,38 TL/ad',
-        stock: 'Stokta',
-        store: 'Elektronik Satış',
-        url: 'https://www.elektroniksatis.com/urun/beyma-4fr40',
-        optional: false
-      },
-      TC9: {
-        name: 'Peerless TC9FD18-08 (3.5" 8 Ω)',
-        price: '1.165,87 TL/ad',
-        stock: 'Stok: 357 ad',
-        store: 'e-komponent',
-        url: 'https://www.e-komponent.com/full-range-speaker-tc9fd18-08',
-        optional: false
-      },
-      JANTZEN_22: {
-        name: 'Opsiyonel: Jantzen 000-5224 (2.2 mH)',
-        price: '~1.135–1.362 TL/çift',
-        stock: '1.5-yol bobin',
-        store: 'SoundImports',
-        url: 'https://www.soundimports.eu/en/jantzen-audio-000-5224.html',
-        optional: true
       }
     };
 
@@ -2112,218 +2020,6 @@
         detailView: { pos: [0.68, 0.28, 0.42], target: [0.11, 0.16, -0.20] },
         upperView: { pos: [0.62, 0.56, 0.10], target: [0.11, 0.52, -0.19] },
         lowerView: { pos: [0.68, 0.18, 0.02], target: [0.11, 0.10, -0.20] }
-      },
-      mini_m1: {
-        key: 'mini_m1',
-        plyCount: 9,
-        url: 'assets/mini_m1_beyma4fr40.glb',
-        drivers: [{ ref: 'BEYMA', qtyPair: '2 ad/çift' }],
-        topbarSub: 'M1 · Beyma 4FR40 · 12mm (9-kat) + PETG · 168×250×320',
-        topbarBadge: '8.5L BR (9.10L) · CR-10 PETG',
-        hudTitle: 'M1 · Beyma 4FR40',
-        hudPill: '12mm 9-Kat + PETG',
-        hudStats: [
-          ['Ölçü', '168×250×320'],
-          ['Kütle', '3.39 kg'],
-          ['Net BR', '9.10 L'],
-          ['Port', 'Ø39.1×122'],
-          ['Masa Bas', '41.2/39.0 Hz'],
-          ['PETG', '204 g/ad']
-        ],
-        summaryLabel: 'M1 · Beyma 4FR40 Özet (12mm)',
-        summaryChips: [
-          ['Üst Pay', '28.4 mm'],
-          ['2π f3 / f6', '45.9 / 41.9 Hz'],
-          ['SPL 60/50/40', '107/108/93 dB'],
-          ['vp @1(10)W', '7.2 (22.8) m/s'],
-          ['Huş + PETG', '2.50 + 0.20 kg'],
-          ['Yeni Plaka', '9.07–10.59k TL']
-        ],
-        presetLabels: {
-          cutaway: 'Sağ Yan Açık',
-          center_x: 'Kesit X=84',
-          plan_z: 'Plan Z=232',
-          upper_cut: 'Beyma 4FR40',
-          lower_cut: 'PETG Port & Kutu',
-          detailCam: 'Port & Ayak'
-        },
-        earZ: 232,
-        earLabel: 'Beyma Ekseni Barı (Z = 232 mm)',
-        earText: 'Beyma 4FR40 Ekseni · Z = 232 mm (28.4 mm üst pay)',
-        flowText: '9.10 L BR Flared Port: Ø39.1 × 122.4 mm (fb = 52 Hz, PETG)',
-        explodeNote: 'PETG port, terminal & 6° ayaklar ayrışır',
-        coordNote: 'CAD Z-UP mm (168×250×320 mm; 6° PETG ayaklar Z=-29..0). 12 mm 9-kat huş + mat grafit PETG.',
-        defaultClip: { x: 84, y: 125, z: 232 },
-        arrows: [
-          { s: [84, 155, 110], e: [84, 130, 56], c: 0x38bdf8 },
-          { s: [84, 130, 56], e: [84, -38, 56], c: 0x34d399 }
-        ],
-        hideOnCutaway: (n) => n.startsWith('P2_RIGHT'),
-        isOuterShell: (n) => /^(P1_LEFT|P2_RIGHT|P3_FRONT|P4_BACK|P5_TOP|P6_BOT)/.test(n),
-        detailView: { pos: [0.46, 0.14, 0.30], target: [0.084, 0.06, -0.09] },
-        upperView: { pos: [0.42, 0.25, 0.10], target: [0.084, 0.22, -0.09] },
-        lowerView: { pos: [0.44, 0.08, 0.02], target: [0.084, 0.055, -0.09] }
-      },
-      mini_m2: {
-        key: 'mini_m2',
-        plyCount: 11,
-        url: 'assets/mini_m2_twin_tc9.glb',
-        drivers: [
-          { ref: 'TC9', qtyPair: '4 ad/çift (4Ω Par)' },
-          { ref: 'JANTZEN_22', qtyPair: '2 ad/çift (ops.)' }
-        ],
-        topbarSub: 'M2 · 2× TC9 MLTL · 15mm (11-kat) + PETG · 196×245×385',
-        topbarBadge: '11.33L MLTL · R15/R30 Scoop',
-        hudTitle: 'M2 · 2× TC9 MLTL',
-        hudPill: '15mm 11-Kat + PETG',
-        hudStats: [
-          ['Ölçü', '196×245×385'],
-          ['Kütle', '5.40 kg'],
-          ['Net MLTL', '11.33 L'],
-          ['L_eff', '710.6 mm'],
-          ['Masa Bas', '41.7/39.8 Hz'],
-          ['PETG', '266 g/ad']
-        ],
-        summaryLabel: 'M2 · 2× TC9 Özet (15mm)',
-        summaryChips: [
-          ['Bağlantı', '4 Ω Paralel'],
-          ['Scoop (Üst)', 'R15 / R30 (+2.75)'],
-          ['SPL 60/50/40', '106/110/98 dB'],
-          ['vp @1(10)W', '4.2 (13.4) m/s'],
-          ['Huş + PETG', '4.23 + 0.27 kg'],
-          ['Yeni Plaka', '9.48–11.15k TL']
-        ],
-        presetLabels: {
-          cutaway: 'Sağ Yan Açık',
-          center_x: 'Kesit X=98',
-          plan_z: 'Plan Z=313',
-          upper_cut: '180° Scoop & TC9',
-          lower_cut: 'Geçiş Port & Kutu',
-          detailCam: 'MLTL Kesit'
-        },
-        earZ: 313,
-        earLabel: 'Üst TC9 Ekseni (Z = 313 mm)',
-        earText: 'Peerless TC9 Üst Ekseni · Z = 313 mm (22.2 mm üst pay)',
-        flowText: 'U-MLTL L_eff=710.6 mm · R15/R30 PETG scoop · Ø47.9 geçiş port',
-        explodeNote: 'P7 bölme duvarı merkezde sabit kalır',
-        coordNote: 'CAD Z-UP mm (196×245×385 mm; 6° PETG ayaklar Z=-29..0). 15 mm 11-kat huş + mat grafit PETG.',
-        defaultClip: { x: 98, y: 122, z: 313 },
-        arrows: [
-          { s: [98, 72, 120], e: [98, 72, 315], c: 0x38bdf8 },
-          { s: [98, 72, 325], e: [98, 180, 325], c: 0x7dd3fc },
-          { s: [98, 180, 315], e: [98, 180, 56], c: 0x34d399 },
-          { s: [98, 180, 56], e: [98, -38, 56], c: 0x34d399 }
-        ],
-        hideOnCutaway: (n) => n.startsWith('P2_RIGHT'),
-        isOuterShell: (n) => /^(P1_LEFT|P2_RIGHT|P3_FRONT|P4_BACK|P5_TOP|P6_BOT)/.test(n),
-        detailView: { pos: [0.54, 0.22, 0.34], target: [0.098, 0.16, -0.12] },
-        upperView: { pos: [0.46, 0.35, 0.02], target: [0.098, 0.32, -0.12] },
-        lowerView: { pos: [0.48, 0.10, 0.00], target: [0.098, 0.06, -0.12] }
-      },
-      mini_m3: {
-        key: 'mini_m3',
-        plyCount: 9,
-        url: 'assets/mini_m3_single_tc9.glb',
-        drivers: [{ ref: 'TC9', qtyPair: '2 ad/çift (8Ω)' }],
-        topbarSub: 'M3 · 1× TC9 MLTL · 12mm (9-kat) + PETG · 156×206×310',
-        topbarBadge: '6.17L MLTL · R20/R26 Scoop',
-        hudTitle: 'M3 · 1× TC9 MLTL',
-        hudPill: '12mm 9-Kat + PETG',
-        hudStats: [
-          ['Ölçü', '156×206×310'],
-          ['Kütle', '2.89 kg'],
-          ['Net MLTL', '6.17 L'],
-          ['L_eff', '574.4 mm'],
-          ['Masa Bas', '44.6/42.7 Hz'],
-          ['PETG', '195 g/ad']
-        ],
-        summaryLabel: 'M3 · 1× TC9 Özet (12mm)',
-        summaryChips: [
-          ['Üst Pay', '24.2 mm'],
-          ['Scoop (Üst)', 'R20 / R26 (+2.75)'],
-          ['SPL 60/50/40', '102/104/88 dB'],
-          ['vp @1(10)W', '6.4 (20.1) m/s'],
-          ['Huş + PETG', '2.25 + 0.20 kg'],
-          ['Yeni Plaka', '6.40–7.91k TL']
-        ],
-        presetLabels: {
-          cutaway: 'Sağ Yan Açık',
-          center_x: 'Kesit X=78',
-          plan_z: 'Plan Z=236',
-          upper_cut: '180° Scoop & TC9',
-          lower_cut: 'Geçiş Port & Kutu',
-          detailCam: 'MLTL Kesit'
-        },
-        earZ: 236,
-        earLabel: 'TC9 Ekseni Barı (Z = 236 mm)',
-        earText: 'Peerless TC9 Ekseni · Z = 236 mm (24.2 mm üst pay)',
-        flowText: 'U-MLTL L_eff=574.4 mm · R20/R26 PETG scoop · Ø33.9 geçiş port',
-        explodeNote: 'P7 bölme duvarı merkezde sabit kalır',
-        coordNote: 'CAD Z-UP mm (156×206×310 mm; 6° PETG ayaklar Z=-25..0). 12 mm 9-kat huş + mat grafit PETG.',
-        defaultClip: { x: 78, y: 103, z: 236 },
-        arrows: [
-          { s: [78, 60, 105], e: [78, 60, 252], c: 0x38bdf8 },
-          { s: [78, 60, 260], e: [78, 152, 260], c: 0x7dd3fc },
-          { s: [78, 152, 252], e: [78, 152, 48], c: 0x34d399 },
-          { s: [78, 152, 48], e: [78, -38, 48], c: 0x34d399 }
-        ],
-        hideOnCutaway: (n) => n.startsWith('P2_RIGHT'),
-        isOuterShell: (n) => /^(P1_LEFT|P2_RIGHT|P3_FRONT|P4_BACK|P5_TOP|P6_BOT)/.test(n),
-        detailView: { pos: [0.44, 0.17, 0.28], target: [0.078, 0.13, -0.10] },
-        upperView: { pos: [0.38, 0.28, 0.02], target: [0.078, 0.25, -0.10] },
-        lowerView: { pos: [0.40, 0.08, 0.00], target: [0.078, 0.05, -0.10] }
-      },
-      mini_m4: {
-        key: 'mini_m4',
-        plyCount: 11,
-        url: 'assets/mini_m4_sb16.glb',
-        drivers: [{ ref: 'SB16', qtyPair: '2 ad/çift' }],
-        topbarSub: 'M4 · SB16 12L · 15mm (11-kat) + PETG · 220×265×350',
-        topbarBadge: '13.10L BR · 90° L-Dirsek Port',
-        hudTitle: 'M4 · SB16 12L BR',
-        hudPill: '15mm 11-Kat + PETG',
-        hudStats: [
-          ['Ölçü', '220×265×350'],
-          ['Kütle', '5.37 kg'],
-          ['Net BR', '13.10 L'],
-          ['L-Port', 'Ø50.5×214'],
-          ['Masa Bas', '50.3/42.2 Hz'],
-          ['PETG', '278 g/ad']
-        ],
-        summaryLabel: 'M4 · SB16 Özet (15mm)',
-        summaryChips: [
-          ['Üst Pay', '25.5 mm'],
-          ['GD Pik', '6.8 ms (En Hızlı!)'],
-          ['SPL 60/50/40', '110/110/106 dB'],
-          ['vp @1(10)W', '4.4 (13.8) m/s'],
-          ['Huş + PETG', '3.94 + 0.28 kg'],
-          ['Yeni Plaka', '9.76–11.39k TL']
-        ],
-        presetLabels: {
-          cutaway: 'Sağ Yan Açık',
-          center_x: 'Kesit X=110',
-          plan_z: 'Plan Z=236',
-          upper_cut: 'SB16FRPC25-7',
-          lower_cut: '90° L-Dirsek Port',
-          detailCam: 'L-Dirsek & Ayak'
-        },
-        earZ: 236,
-        earLabel: 'SB16 Ekseni Barı (Z = 236 mm)',
-        earText: 'SB16FRPC25-7 Ekseni · Z = 236 mm (25.5 mm üst pay)',
-        flowText: '90° PETG L-Dirsek Flared Port: Ø50.5 × 213.7 mm (fb = 44 Hz)',
-        explodeNote: '90° PETG dirsek, terminal & ayaklar ayrışır',
-        coordNote: 'CAD Z-UP mm (220×265×350 mm; 6° PETG ayaklar Z=-29..0). 15 mm 11-kat huş + mat grafit PETG.',
-        defaultClip: { x: 110, y: 132, z: 236 },
-        arrows: [
-          { s: [110, 160, 210], e: [110, 160, 118], c: 0x38bdf8 },
-          { s: [110, 160, 82], e: [110, 115, 54], c: 0x7dd3fc },
-          { s: [110, 115, 54], e: [110, -40, 54], c: 0x34d399 }
-        ],
-        hideOnCutaway: (n) => n.startsWith('P2_RIGHT'),
-        isOuterShell: (n) => /^(P1_LEFT|P2_RIGHT|P3_FRONT|P4_BACK|P5_TOP|P6_BOT)/.test(n),
-        detailView: { pos: [0.54, 0.16, 0.34], target: [0.11, 0.08, -0.11] },
-        upperView: { pos: [0.48, 0.28, 0.10], target: [0.11, 0.23, -0.11] },
-        lowerView: { pos: [0.50, 0.11, 0.02], target: [0.11, 0.07, -0.12] }
       }
     };
 
@@ -2396,59 +2092,7 @@
       }
     ];
 
-    const RENDERS_MINI = [
-      {
-        src: 'assets/renders/render_mini_03_m1_m3_12mm_assembly.png',
-        badge: 'PAFTA M1/M3',
-        title: 'Mini Hibrit M1 (Beyma 4FR40) & M3 (1× TC9) — 12mm Huş + PETG',
-        desc: '9-kat 12 mm Baltık Huş + mat grafit CR-10 PETG flared port, R20/R26 180° scoop, terminal cup ve 6° ayaklar.',
-        wide: true
-      },
-      {
-        src: 'assets/renders/render_mini_04_m2_m4_15mm_assembly.png',
-        badge: 'PAFTA M2/M4',
-        title: 'Mini Hibrit M2 (2× TC9) & M4 (SB16 12L) — 15mm Huş + PETG',
-        desc: '11-kat 15 mm Baltık Huş + M2 R15/R30 scoop, geçişli port ve M4 90° L-dirsek flared port kesitleri.',
-        wide: true
-      },
-      {
-        src: 'assets/renders/render_mini_05_cnc_nesting.png',
-        badge: 'CNC M1–M4',
-        title: '6 CNC Yerleşim Paftası (4 Tekli + 12mm & 15mm COMBO Plakalar)',
-        desc: '1250×2500 mm huş; COMBO 12mm (M1+M3 %38.6) ve COMBO 15mm (M2+M4 %53.7) tek plakada çift proje.',
-        wide: true
-      }
-    ];
-
-    const ALL_RENDERS = [...RENDERS_MINI, ...RENDERS_S3, ...RENDERS_D2, ...RENDERS_D2_30L, ...RENDERS_MINIFAST];
-
-    const DOWNLOADS_MINI = [
-      { name: 'Mini Master Spec (JSON · M1–M4)', file: 'mini_master.json', fmt: 'json', size: '22.3 KB' },
-      { name: 'COMBO 12mm CNC (M1 + M3 · 26 parça)', file: 'COMBO_12mm_M1_plus_M3_CNC.dxf', fmt: 'dxf', size: '64.4 KB' },
-      { name: 'COMBO 15mm CNC (M2 + M4 · 26 parça)', file: 'COMBO_15mm_M2_plus_M4_CNC.dxf', fmt: 'dxf', size: '66.1 KB' },
-      { name: 'M1 Beyma 4FR40 · 12mm CNC (DXF)', file: 'M1_Beyma4FR40_12mmBirch_CNC.dxf', fmt: 'dxf', size: '41.5 KB' },
-      { name: 'M2 2× TC9 MLTL · 15mm CNC (DXF)', file: 'M2_TwinTC9_15mmBirch_CNC.dxf', fmt: 'dxf', size: '46.6 KB' },
-      { name: 'M3 1× TC9 MLTL · 12mm CNC (DXF)', file: 'M3_SingleTC9_12mmBirch_CNC.dxf', fmt: 'dxf', size: '44.9 KB' },
-      { name: 'M4 SB16 12L · 15mm CNC (DXF)', file: 'M4_SB16_15mmBirch_CNC.dxf', fmt: 'dxf', size: '41.6 KB' },
-      { name: 'M1 Montaj COLLADA (DAE)', file: 'M1_BirchPETG.dae', fmt: 'dae', size: '602.1 KB' },
-      { name: 'M2 Montaj COLLADA (DAE)', file: 'M2_BirchPETG.dae', fmt: 'dae', size: '974.2 KB' },
-      { name: 'M3 Montaj COLLADA (DAE)', file: 'M3_BirchPETG.dae', fmt: 'dae', size: '666.0 KB' },
-      { name: 'M4 Montaj COLLADA (DAE)', file: 'M4_BirchPETG.dae', fmt: 'dae', size: '954.8 KB' },
-      { name: 'M1 PETG Flared Port (CR-10 STL)', file: 'M1_petg_flared_port.stl', fmt: 'stl', size: '86.4 KB' },
-      { name: 'M1 PETG Terminal Cup (STL)', file: 'M1_petg_terminal_cup.stl', fmt: 'stl', size: '25.9 KB' },
-      { name: 'M1 PETG 6° Ayak (STL)', file: 'M1_petg_wedge_foot.stl', fmt: 'stl', size: '0.7 KB' },
-      { name: 'M2 PETG Flared Port (STL)', file: 'M2_petg_flared_port.stl', fmt: 'stl', size: '86.4 KB' },
-      { name: 'M2 PETG R15/R30 Turn Scoop (STL)', file: 'M2_petg_turn_scoop.stl', fmt: 'stl', size: '6.7 KB' },
-      { name: 'M2 PETG Terminal Cup (STL)', file: 'M2_petg_terminal_cup.stl', fmt: 'stl', size: '25.9 KB' },
-      { name: 'M2 PETG 6° Ayak (STL)', file: 'M2_petg_wedge_foot.stl', fmt: 'stl', size: '0.7 KB' },
-      { name: 'M3 PETG Flared Port (STL)', file: 'M3_petg_flared_port.stl', fmt: 'stl', size: '86.4 KB' },
-      { name: 'M3 PETG R20/R26 Turn Scoop (STL)', file: 'M3_petg_turn_scoop.stl', fmt: 'stl', size: '6.7 KB' },
-      { name: 'M3 PETG Terminal Cup (STL)', file: 'M3_petg_terminal_cup.stl', fmt: 'stl', size: '25.9 KB' },
-      { name: 'M3 PETG 6° Ayak (STL)', file: 'M3_petg_wedge_foot.stl', fmt: 'stl', size: '0.7 KB' },
-      { name: 'M4 PETG 90° L-Dirsek Port (STL)', file: 'M4_petg_flared_port.stl', fmt: 'stl', size: '281.3 KB' },
-      { name: 'M4 PETG Terminal Cup (STL)', file: 'M4_petg_terminal_cup.stl', fmt: 'stl', size: '25.9 KB' },
-      { name: 'M4 PETG 6° Ayak (STL)', file: 'M4_petg_wedge_foot.stl', fmt: 'stl', size: '0.7 KB' }
-    ];
+    const ALL_RENDERS = [...RENDERS_S3, ...RENDERS_D2, ...RENDERS_D2_30L, ...RENDERS_MINIFAST];
 
     const DOWNLOADS_D2_30L = [
       { name: 'Tek Kabin COLLADA (D2-30L)', file: 'Desktop_D2_30L_18mmBirch.dae', fmt: 'dae', size: '581.5 KB' },
@@ -2506,11 +2150,10 @@
       });
     }
 
-    populateGallery('gallery-grid-mini', RENDERS_MINI, 0);
-    populateGallery('gallery-grid-s3', RENDERS_S3, RENDERS_MINI.length);
-    populateGallery('gallery-grid-d2', RENDERS_D2, RENDERS_MINI.length + RENDERS_S3.length);
-    populateGallery('gallery-grid-d2-30l', RENDERS_D2_30L, RENDERS_MINI.length + RENDERS_S3.length + RENDERS_D2.length);
-    populateGallery('gallery-grid-minifast', RENDERS_MINIFAST, RENDERS_MINI.length + RENDERS_S3.length + RENDERS_D2.length + RENDERS_D2_30L.length);
+    populateGallery('gallery-grid-s3', RENDERS_S3, 0);
+    populateGallery('gallery-grid-d2', RENDERS_D2, RENDERS_S3.length);
+    populateGallery('gallery-grid-d2-30l', RENDERS_D2_30L, RENDERS_S3.length + RENDERS_D2.length);
+    populateGallery('gallery-grid-minifast', RENDERS_MINIFAST, RENDERS_S3.length + RENDERS_D2.length + RENDERS_D2_30L.length);
 
     function populateDownloads(elId, items) {
       const root = document.getElementById(elId);
@@ -2532,7 +2175,6 @@
     populateDownloads('dl-grid-d2', DOWNLOADS_D2);
     populateDownloads('dl-grid-d2-30l', DOWNLOADS_D2_30L);
     populateDownloads('dl-grid-minifast', DOWNLOADS_MINIFAST);
-    populateDownloads('dl-grid-mini', DOWNLOADS_MINI);
 
     /* ── Lightbox State ── */
     let lbIndex = 0;
@@ -2759,37 +2401,6 @@
       return { map, bumpMap };
     }
 
-    function makePETGGraphitePBR(maxAniso = 8) {
-      const W = 256, H = 256;
-      const albC = document.createElement('canvas'); albC.width = W; albC.height = H;
-      const bmpC = document.createElement('canvas'); bmpC.width = W; bmpC.height = H;
-      const aCtx = albC.getContext('2d');
-      const bCtx = bmpC.getContext('2d');
-      aCtx.fillStyle = '#2b3340';
-      aCtx.fillRect(0, 0, W, H);
-      bCtx.fillStyle = 'rgb(128,128,128)';
-      bCtx.fillRect(0, 0, W, H);
-      // Subtle 0.20 mm FDM PETG layer-line micro-texture
-      for (let y = 0; y < H; y += 3) {
-        aCtx.fillStyle = (y % 6 === 0) ? '#323c4b' : '#252c38';
-        aCtx.globalAlpha = 0.48;
-        aCtx.fillRect(0, y, W, 1.5);
-        bCtx.fillStyle = (y % 6 === 0) ? 'rgb(144,144,144)' : 'rgb(112,112,112)';
-        bCtx.fillRect(0, y, W, 1.5);
-      }
-      aCtx.globalAlpha = 1;
-      const map = new THREE.CanvasTexture(albC);
-      map.colorSpace = THREE.SRGBColorSpace;
-      map.wrapS = map.wrapT = THREE.RepeatWrapping;
-      map.repeat.set(3, 3);
-      map.anisotropy = maxAniso;
-      const bumpMap = new THREE.CanvasTexture(bmpC);
-      bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
-      bumpMap.repeat.set(3, 3);
-      bumpMap.anisotropy = maxAniso;
-      return { map, bumpMap };
-    }
-
     function makeSimpleBirchColor(baseHex, grainHex) {
       const c = document.createElement('canvas'); c.width = 256; c.height = 256;
       const ctx = c.getContext('2d');
@@ -2807,7 +2418,7 @@
     }
 
     // Textures initialized right after renderer creation so maxAnisotropy is known
-    let birchFacePBR, birchInternalPBR, birchPlinthPBR, birchEdgePBRMap = {}, petgGraphitePBR;
+    let birchFacePBR, birchInternalPBR, birchPlinthPBR, birchEdgePBRMap = {};
     let simpleBirchFaceTex, simpleBirchInternalTex, simpleBirchPlinthTex;
 
     /* ── Panel Geometry Builder: Optional 2-Group Face vs 13-Ply Edge Split + Creased Normals ── */
@@ -2961,8 +2572,6 @@
     function classifyBirchTone(nodeName) {
       const n = stripPairPrefix(nodeName);
       if (
-        n.startsWith('P1_LEFT') || n.startsWith('P2_RIGHT') ||
-        n.startsWith('P3_FRONT') || n.startsWith('P4_BACK') ||
         n.startsWith('P1_SIDE_OUTER') || n.startsWith('P2_SIDE_INNER') ||
         n.startsWith('P1_SIDE_LEFT') || n.startsWith('P2_SIDE_RIGHT') ||
         n.startsWith('P3_FRONT_Flat90') || n.startsWith('P4_REAR') ||
@@ -2973,7 +2582,6 @@
         n.startsWith('R1_RISER_') || n.startsWith('R2_RISER_')
       ) return { tone: 'plinth', splitEdge: true };
       if (
-        n.startsWith('P7_DIVIDER') ||
         n.startsWith('P7_CHAMBER_FLOOR') || n.startsWith('P8_UDIV') || n.startsWith('P9_PORT_SHELF') ||
         n.startsWith('P7_BRACE') || n.startsWith('P8_PORT_SHELF') || n.startsWith('P10_TERM_RING') ||
         n.startsWith('P10_HATCH_RING') || n.startsWith('P10_BRACE_R1') ||
@@ -3048,17 +2656,6 @@
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xc22a2d, roughness: 0.40, metalness: 0.12 });
       } else if (n.includes('Post_Black') || n.includes('Binding_Post_Black') || n.includes('BindingPost_Black')) {
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x16181c, roughness: 0.84, metalness: 0.03 });
-      } else if (n.startsWith('PETG_')) {
-        // Matte dark-graphite CR-10 Smart Pro PETG 3D-printed parts
-        mat = new THREE.MeshStandardMaterial({
-          ...baseOpts,
-          color: 0xffffff,
-          map: petgGraphitePBR.map,
-          bumpMap: petgGraphitePBR.bumpMap,
-          bumpScale: 0.0018,
-          roughness: 0.62,
-          metalness: 0.06
-        });
       } else if (n.includes('IronCore')) {
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x525a66, roughness: 0.42, metalness: 0.86 });
       } else if (n.includes('Caps_100uF_47uF')) {
@@ -3131,19 +2728,6 @@
       if (n.startsWith('Sorbothane_Pads_4x')) return [0, 0, -90];
       if (n.startsWith('Riser_Sorbothane_Pads_4x')) return [0, 0, -180];
       if (n.startsWith('P7_BRACE')) return [0, 0, 0]; // anchored center
-
-      // Mini Hibrit M1–M4 (12/15mm Birch + CR-10 PETG)
-      if (n.startsWith('P1_LEFT')) return [-135, 0, 0];
-      if (n.startsWith('P2_RIGHT')) return [135, 0, 0];
-      if (n.startsWith('P3_FRONT')) return [0, -110, 0];
-      if (n.startsWith('P4_BACK')) return [0, 110, 0];
-      if (n.startsWith('DRV_')) return [0, -210, 0];
-      if (n.startsWith('PETG_FLARED_PORT')) return [0, -165, -20];
-      if (n.startsWith('PETG_TURN_SCOOP')) return [0, 0, 75];
-      if (n.startsWith('PETG_TERMINAL_CUP')) return [0, 200, 0];
-      if (n.startsWith('PETG_WEDGE_FOOT_L')) return [-65, 0, -75];
-      if (n.startsWith('PETG_WEDGE_FOOT_R')) return [65, 0, -75];
-      if (n.startsWith('P7_DIVIDER')) return [0, 0, 0];
       return [0, 0, 0];
     }
 
@@ -3165,10 +2749,7 @@
     birchFacePBR = makeBirchFacePBR('face', maxAniso);
     birchInternalPBR = makeBirchFacePBR('internal', maxAniso);
     birchPlinthPBR = makeBirchFacePBR('plinth', maxAniso);
-    birchEdgePBRMap[9] = makeBirchEdgePlyPBR(9, maxAniso);
-    birchEdgePBRMap[11] = makeBirchEdgePlyPBR(11, maxAniso);
     birchEdgePBRMap[13] = makeBirchEdgePlyPBR(13, maxAniso);
-    petgGraphitePBR = makePETGGraphitePBR(maxAniso);
     simpleBirchFaceTex = makeSimpleBirchColor('#dcc093', '#a67f4d');
     simpleBirchInternalTex = makeSimpleBirchColor('#cfa977', '#8f6638');
     simpleBirchPlinthTex = makeSimpleBirchColor('#b78f5c', '#734f2a');
@@ -3549,7 +3130,7 @@
       sx.max = Math.ceil(rig.cadMax.x + 10);
       sy.min = Math.floor(rig.cadMin.y - 10);
       sy.max = Math.ceil(rig.cadMax.y + 10);
-      sz.min = Math.floor(Math.min(0, rig.cadMin.z - 5));
+      sz.min = 0;
       sz.max = Math.ceil(rig.cadMax.z + 10);
 
       // Dynamic helper plane sizes from Box3
