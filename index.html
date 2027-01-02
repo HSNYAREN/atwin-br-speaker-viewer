@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hoparlör 3D &amp; Kesit İnceleyici — Salon S3, BLH &amp; Masaüstü (6 Model)</title>
-  <meta name="description" content="Salon S3 Alt 3B, BLH Salon B4 (SB17C), BLH Masaüstü B3 (SB15C), Masaüstü Mini-FAST, D2-30L ve D2 (15/18mm Baltık Huş) için interaktif 3D model, canlı kesit, 11/13-kat huş PBR, canlı Extreme Audio sürücü linkleri ve CNC/CAD indirme merkezi." />
+  <title>Hoparlör 3D &amp; Kesit İnceleyici — Salon S3, BLH &amp; Masaüstü (8 Model)</title>
+  <meta name="description" content="Salon S3 Alt 3B, BLH Salon B4 (SB17C), BLH DB7 (SB16PFC+BC25), BLH B3 (SB15C), BLH DB2 (HDS+SB21), Masaüstü Mini-FAST, D2-30L ve D2 (15/18mm Baltık Huş) için interaktif 3D model, canlı kesit, 11/13-kat huş PBR, canlı TR sürücü linkleri ve CNC/CAD indirme merkezi." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -1322,14 +1322,16 @@
   <!-- ── Tab 1: 3D & Live Cross-Section Viewer ── -->
   <main class="view-panel active" id="view-3d">
     <div id="canvas-container">
-      <!-- 6-Tab Model Switcher (strictly largest → smallest) -->
-      <div class="model-bar" role="tablist" aria-label="Model Seçimi">
-        <button class="model-tab-btn active" data-model="s3_left" role="tab" aria-selected="true" type="button">S3 Alt 3B · 122 cm</button>
-        <button class="model-tab-btn" data-model="blh_b4" role="tab" aria-selected="false" type="button">BLH Salon · B4 (116 cm)</button>
+      <!-- 8-Tab Model Switcher (strictly largest → smallest) -->
+      <div class="model-bar" role="tablist" aria-label="Model Seçimi" style="max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none;">
+        <button class="model-tab-btn active" data-model="s3_left" role="tab" aria-selected="true" type="button">S3 Alt 3B · 122</button>
+        <button class="model-tab-btn" data-model="blh_b4" role="tab" aria-selected="false" type="button">BLH B4 · 116</button>
         <span class="model-divider" aria-hidden="true"></span>
-        <button class="model-tab-btn" data-model="blh_b3" role="tab" aria-selected="false" type="button">BLH Masaüstü · B3 (66 cm)</button>
-        <button class="model-tab-btn" data-model="desktop_minifast" role="tab" aria-selected="false" type="button">Mini-FAST · 65 cm</button>
-        <button class="model-tab-btn" data-model="desktop_d2_30l" role="tab" aria-selected="false" type="button">D2-30L · 58 cm</button>
+        <button class="model-tab-btn" data-model="blh_db7" role="tab" aria-selected="false" type="button">BLH DB7 · 70</button>
+        <button class="model-tab-btn" data-model="blh_b3" role="tab" aria-selected="false" type="button">BLH B3 · 66</button>
+        <button class="model-tab-btn" data-model="blh_db2" role="tab" aria-selected="false" type="button">BLH DB2 · 66</button>
+        <button class="model-tab-btn" data-model="desktop_minifast" role="tab" aria-selected="false" type="button">Mini-FAST · 65</button>
+        <button class="model-tab-btn" data-model="desktop_d2_30l" role="tab" aria-selected="false" type="button">D2-30L · 58</button>
         <button class="model-tab-btn" data-model="desktop_d2" role="tab" aria-selected="false" type="button">D2 · 19L (+6°)</button>
       </div>
 
@@ -1388,7 +1390,7 @@
         <div class="arch-mini" id="drawer-summary-grid"></div>
       </section>
 
-      <!-- Live TR Driver Store Links (Mandatory on all 6 models) -->
+      <!-- Live TR Driver Store Links (Mandatory on all 8 models) -->
       <section class="section-card" id="driver-links-card">
         <div class="section-head">
           <span class="section-label">Kullanılan Sürücü &amp; Canlı Mağaza Linkleri</span>
@@ -1539,10 +1541,10 @@
             <h1>2D Kesit &amp; CNC Pafta Galerisi</h1>
             <p>Tam çözünürlükte incelemek için herhangi bir paftaya tıklayın (klavye: ← / → / Esc).</p>
           </div>
-          <span class="repo-badge">10 Teknik Pafta · 6 Model</span>
+          <span class="repo-badge">12 Teknik Pafta · 8 Model</span>
         </div>
 
-        <h2 class="group-heading first">BLH Salon B4 (SB17C · 116 cm) &amp; BLH Masaüstü B3 (SB15C · 66 cm) <span class="pill-inline">Rev 2 Monotonik Horn · 0 3D Port</span></h2>
+        <h2 class="group-heading first">BLH Salon B4 (116 cm), B3 (66 cm) &amp; 2-Yollu Bütçe DB7 (70 cm) / DB2 (66 cm) <span class="pill-inline">Monotonik Saf Huş Horn · 0 3D Port</span></h2>
         <div class="gallery-grid" id="gallery-grid-blh"></div>
 
         <h2 class="group-heading">Salon S3 FAST — Alt 3B (220×424×1220 mm) <span class="pill-inline">2 Plaka Ayna Çift</span></h2>
@@ -1603,6 +1605,22 @@
                 <td class="mono">3.35 L · 1.57 m · 342 cm²</td>
                 <td class="ok">Desk: 44.6 / 40.2 Hz (2π 50.6) · 38.4 dB</td>
                 <td class="mono">12.74 kg · 27,334 – 31,834 TL</td>
+              </tr>
+              <tr>
+                <td><strong>DB7</strong> · SB16PFC + BC25</td>
+                <td class="mono">15mm (11-kat) · 1 Plaka</td>
+                <td class="mono">230×400×700 mm</td>
+                <td class="mono">4.74 L · 1.39 m · 392 cm²</td>
+                <td class="ok">Desk: 46.6 / 41.6 Hz (2π 53.4) · 23.4 dB</td>
+                <td class="mono">14.31 kg · 15,195 – 19,195 TL</td>
+              </tr>
+              <tr>
+                <td><strong>DB2</strong> · HDS-P830933 + SB21</td>
+                <td class="mono">15mm (11-kat) · 1 Plaka</td>
+                <td class="mono">210×380×660 mm</td>
+                <td class="mono">3.23 L · 1.41 m · 335 cm²</td>
+                <td class="ok">Desk: 48.5 / 44.4 Hz (2π 54.3) · 33.1 dB</td>
+                <td class="mono">12.69 kg · 18,771 – 22,771 TL</td>
               </tr>
             </tbody>
           </table>
@@ -1860,7 +1878,7 @@
      *   • Z slice at val_mm: flip=false → (0,-1,0), +val*0.001 | flip=true → (0,+1,0), -val*0.001
      * ========================================================================= */
 
-    /* ── Verified Live TR Driver Store Links (shared across all 6 models) ── */
+    /* ── Verified Live TR Driver Store Links (shared across all 8 models) ── */
     const DRIVER_CATALOG = {
       SB16: {
         name: 'SB Acoustics SB16FRPC25-7',
@@ -1892,6 +1910,38 @@
         stock: 'Stok: qty=8 (2-yol XO)',
         store: 'Extreme Audio',
         url: 'https://extreme-audio.com/sb-acoustic-5-sb15bac30-8-coax-aluminum-driver',
+        optional: false
+      },
+      SB16PFC: {
+        name: 'SB Acoustics SB16PFCR25-4',
+        price: '2.168,40 TL/ad',
+        stock: 'InStock (tel. ≥2 teyit)',
+        store: 'Dükkan Hi-Fi',
+        url: 'https://dukkanhifi.com/sb-acoustics-sb16pfcr25-4',
+        optional: false
+      },
+      BC25: {
+        name: 'Peerless BC25SC55-04 (1" Silk)',
+        price: '1.286,83 TL/ad',
+        stock: 'Stok: 22 ad (7–10 iş g.)',
+        store: 'e-komponent',
+        url: 'https://www.e-komponent.com/bc25sc55-04-peerless-by-tymphany-tweeter-speaker',
+        optional: false
+      },
+      HDS525: {
+        name: 'Peerless HDS-P830933 (5.25")',
+        price: '2.451,89 TL/ad',
+        stock: 'Stok: 57 ad (7–10 iş g.)',
+        store: 'e-komponent',
+        url: 'https://www.e-komponent.com/woofer-speaker-hds-p830933',
+        optional: false
+      },
+      SB21: {
+        name: 'SB Acoustics SB21SDCN-C000-4',
+        price: '2.791,74 TL/ad',
+        stock: 'Stok: qty=10',
+        store: 'Extreme Audio',
+        url: 'https://extreme-audio.com/sb-acoustic-sb21sdcn-c000-4-fabric-tweeter',
         optional: false
       }
     };
@@ -2217,6 +2267,120 @@
         detailView: { pos: [0.78, 0.34, 0.52], target: [0.105, 0.24, -0.19] },
         upperView: { pos: [0.62, 0.58, 0.12], target: [0.105, 0.52, -0.17] },
         lowerView: { pos: [0.68, 0.18, 0.10], target: [0.105, 0.12, -0.19] }
+      },
+      blh_db7: {
+        key: 'blh_db7',
+        plyCount: 11,
+        url: 'assets/blh_db7_sb16pfc_bc25.glb',
+        drivers: [
+          { ref: 'SB16PFC', qtyPair: '2 ad/çift' },
+          { ref: 'BC25', qtyPair: '2 ad/çift' }
+        ],
+        topbarSub: 'BLH DB7 · SB16PFC + BC25 · 230×400×700 · 15mm (11-kat)',
+        topbarBadge: '2-Yol Monotonik BLH · 1.39 m · 1 Plaka',
+        hudTitle: 'BLH DB7 · SB16PFC+BC25',
+        hudPill: '15mm 11-Kat · En Ekonomik 2-Yol',
+        hudStats: [
+          ['Ölçü', '230×400×700'],
+          ['Kütle', '14.31 kg'],
+          ['V_c / St', '4.74 L / 50.0 cm²'],
+          ['L_h / Ağız', '1.39 m / 392 cm²'],
+          ['Masa Bas', '46.6/41.6 Hz'],
+          ['Honk', '23.4 dB']
+        ],
+        summaryLabel: 'BLH DB7 · 2-Yollu Bütçe (15mm)',
+        summaryChips: [
+          ['Sürücüler', 'SB16PFC + BC25'],
+          ['2π f3 / f6', '53.4 / 47.9 Hz'],
+          ['SPL 60/50/40', '116/111/100 dB'],
+          ['2-Yol XO', '≥2.8–3.0 kHz HPF'],
+          ['Genişleme', '25→196 mm (15/15)'],
+          ['Çift Bütçe', '15.2–19.2k TL']
+        ],
+        presetLabels: {
+          cutaway: 'Sağ Yan Açık',
+          center_x: 'Kesit X=115',
+          plan_z: 'Plan Z=490',
+          upper_cut: 'SB16PFC & BC25',
+          lower_cut: 'Horn Ağzı & XO',
+          detailCam: 'Horn Kesit'
+        },
+        earZ: 632,
+        earLabel: 'BC25 Tweeter Barı (Z = 632 mm)',
+        earText: 'Peerless BC25SC55-04 · Z = 632 mm (SB16PFC Z = 490 mm)',
+        flowText: 'Monotonik BLH: 25→196 mm (0 daralma) · Vc=4.74 L · Lh=1.394 m · Sm=392.0 cm²',
+        explodeNote: 'P9/P10/P12 eğimli horn bölmeleri & 2-yollu sürücüler ayrışır',
+        coordNote: 'CAD Z-UP mm (230×400×700 mm, 15 mm 11-kat huş). 70×70 mm kesik kare BC25 + 6" SB16PFC.',
+        defaultClip: { x: 115, y: 200, z: 490 },
+        arrows: [
+          { s: [115, 100, 420], e: [115, 362, 424], c: 0x38bdf8 },
+          { s: [115, 362, 374], e: [115, 349, 133], c: 0x7dd3fc },
+          { s: [115, 290, 95], e: [115, 243, 245], c: 0x34d399 },
+          { s: [115, 110, 245], e: [115, 102, 112], c: 0x34d399 },
+          { s: [115, 102, 112], e: [115, -45, 112], c: 0x34d399 }
+        ],
+        hideOnCutaway: (n) => n.startsWith('P2_RIGHT'),
+        isOuterShell: (n) => /^(P1_LEFT|P2_RIGHT|P3_FRONT|P4_BACK|P5_TOP|P6_BOT)/.test(n),
+        detailView: { pos: [0.84, 0.36, 0.56], target: [0.115, 0.25, -0.20] },
+        upperView: { pos: [0.64, 0.62, 0.16], target: [0.115, 0.55, -0.18] },
+        lowerView: { pos: [0.72, 0.19, 0.12], target: [0.115, 0.12, -0.20] }
+      },
+      blh_db2: {
+        key: 'blh_db2',
+        plyCount: 11,
+        url: 'assets/blh_db2_hds_sb21.glb',
+        drivers: [
+          { ref: 'HDS525', qtyPair: '2 ad/çift' },
+          { ref: 'SB21', qtyPair: '2 ad/çift' }
+        ],
+        topbarSub: 'BLH DB2 · HDS-P830933 + SB21 · 210×380×660 · 15mm (11-kat)',
+        topbarBadge: '2-Yol Monotonik BLH · 1.41 m · Hazır Stok',
+        hudTitle: 'BLH DB2 · HDS+SB21',
+        hudPill: '15mm 11-Kat · EK57 + EA10',
+        hudStats: [
+          ['Ölçü', '210×380×660'],
+          ['Kütle', '12.69 kg'],
+          ['V_c / St', '3.23 L / 39.6 cm²'],
+          ['L_h / Ağız', '1.41 m / 335 cm²'],
+          ['Masa Bas', '48.5/44.4 Hz'],
+          ['Honk', '33.1 dB']
+        ],
+        summaryLabel: 'BLH DB2 · Hazır Stok 2-Yol (15mm)',
+        summaryChips: [
+          ['Sürücüler', 'HDS-P830933 + SB21'],
+          ['2π f3 / f6', '54.3 / 49.6 Hz'],
+          ['SPL 60/50/40', '117/109/98 dB'],
+          ['2-Yol XO', '2.2–2.5 kHz LR2/4'],
+          ['Genişleme', '22→186 mm (15/15)'],
+          ['Çift Bütçe', '18.8–22.8k TL']
+        ],
+        presetLabels: {
+          cutaway: 'Sağ Yan Açık',
+          center_x: 'Kesit X=105',
+          plan_z: 'Plan Z=486',
+          upper_cut: 'HDS & SB21',
+          lower_cut: 'Horn Ağzı & XO',
+          detailCam: 'Horn Kesit'
+        },
+        earZ: 602,
+        earLabel: 'SB21 Tweeter Barı (Z = 602 mm)',
+        earText: 'SB21SDCN-C000-4 · Z = 602 mm (HDS-P830933 Z = 486 mm)',
+        flowText: 'Monotonik BLH: 22→186 mm (0 daralma) · Vc=3.23 L · Lh=1.408 m · Sm=334.8 cm²',
+        explodeNote: 'P9/P10/P12 eğimli horn bölmeleri & 6-delikli HDS+SB21 ayrışır',
+        coordNote: 'CAD Z-UP mm (210×380×660 mm, 15 mm 11-kat huş). 6-cıvatalı 5.25" HDS + yuvarlak SB21 dome.',
+        defaultClip: { x: 105, y: 190, z: 486 },
+        arrows: [
+          { s: [105, 95, 428], e: [105, 344, 432], c: 0x38bdf8 },
+          { s: [105, 345, 384], e: [105, 332, 127], c: 0x7dd3fc },
+          { s: [105, 276, 95], e: [105, 234, 255], c: 0x34d399 },
+          { s: [105, 100, 255], e: [105, 96, 108], c: 0x34d399 },
+          { s: [105, 96, 108], e: [105, -45, 108], c: 0x34d399 }
+        ],
+        hideOnCutaway: (n) => n.startsWith('P2_RIGHT'),
+        isOuterShell: (n) => /^(P1_LEFT|P2_RIGHT|P3_FRONT|P4_BACK|P5_TOP|P6_BOT)/.test(n),
+        detailView: { pos: [0.78, 0.34, 0.52], target: [0.105, 0.24, -0.19] },
+        upperView: { pos: [0.62, 0.58, 0.14], target: [0.105, 0.53, -0.17] },
+        lowerView: { pos: [0.68, 0.18, 0.10], target: [0.105, 0.12, -0.19] }
       }
     };
 
@@ -2303,6 +2467,20 @@
         title: 'BLH CNC Yerleşimi — B4 (2 Plaka 18 mm) & B3 (1 Plaka 15 mm)',
         desc: '1250×2500 mm huş; P1/P2 iç yüzlerde aynalı 0.5 mm DADO izleri ve eğimli P9/P10/P11/P12 gönye etiketleri, 20 mm boşluk, 0 çakışma.',
         wide: true
+      },
+      {
+        src: 'assets/renders/render_blh_05_db7_db2_assembly_and_section.png',
+        badge: 'PAFTA DB7/DB2',
+        title: '2-Yollu Bütçe BLH DB7 (70 cm) & DB2 (66 cm) — Saf Huş Kesit',
+        desc: '15 mm (11-kat) monotonik katlı horn (DB7: 25→196 mm, DB2: 22→186 mm), ayrı woofer + dome tweeter kesitleri ve S_actual(s) grafiği.',
+        wide: true
+      },
+      {
+        src: 'assets/renders/render_blh_06_db7_db2_cnc_nesting.png',
+        badge: 'CNC DB7/DB2',
+        title: '1-Plaka 15 mm CNC Yerleşimi — DB7 (SOL+SAĞ) & DB2 (SOL+SAĞ)',
+        desc: 'Tek plakada 26 parça; çift sürücülü P3_FRONT (DB7: 4+4, DB2: 6+4 delik), aynalı DADO izleri ve P11 altı +4.79 mm temiz XO kapağı.',
+        wide: true
       }
     ];
 
@@ -2310,11 +2488,16 @@
 
     const DOWNLOADS_BLH = [
       { name: 'BLH Master Spec (JSON · B4 + B3 · Rev 2)', file: 'blh_master.json', fmt: 'json', size: '26.1 KB' },
+      { name: '2-Yol BLH Master Spec (JSON · DB7 + DB2)', file: 'db_blh_master.json', fmt: 'json', size: '27.4 KB' },
       { name: 'B4 Salon CNC Plaka 1 (18mm DXF)', file: 'B4_Salon_SB17C_BLH_18mmBirch_Sheet1_CNC.dxf', fmt: 'dxf', size: '42.1 KB' },
       { name: 'B4 Salon CNC Plaka 2 (18mm DXF)', file: 'B4_Salon_SB17C_BLH_18mmBirch_Sheet2_CNC.dxf', fmt: 'dxf', size: '39.5 KB' },
       { name: 'B4 Salon COLLADA (18mm DAE)', file: 'B4_Salon_SB17C_BLH_18mmBirch.dae', fmt: 'dae', size: '487.4 KB' },
       { name: 'B3 Masaüstü CNC Tek Plaka (15mm DXF)', file: 'B3_Desktop_SB15C_BLH_15mmBirch_CNC.dxf', fmt: 'dxf', size: '60.2 KB' },
-      { name: 'B3 Masaüstü COLLADA (15mm DAE)', file: 'B3_Desktop_SB15C_BLH_15mmBirch.dae', fmt: 'dae', size: '482.7 KB' }
+      { name: 'B3 Masaüstü COLLADA (15mm DAE)', file: 'B3_Desktop_SB15C_BLH_15mmBirch.dae', fmt: 'dae', size: '482.7 KB' },
+      { name: 'DB7 Bütçe 2-Yol CNC Tek Plaka (15mm DXF)', file: 'DB7_Desktop_SB16PFC_BC25_BLH_15mmBirch_CNC.dxf', fmt: 'dxf', size: '61.7 KB' },
+      { name: 'DB7 Bütçe 2-Yol COLLADA (15mm DAE)', file: 'DB7_Desktop_SB16PFC_BC25_BLH_15mmBirch.dae', fmt: 'dae', size: '635.5 KB' },
+      { name: 'DB2 Hazır Stok 2-Yol CNC Tek Plaka (15mm DXF)', file: 'DB2_Desktop_HDS_SB21_BLH_15mmBirch_CNC.dxf', fmt: 'dxf', size: '62.2 KB' },
+      { name: 'DB2 Hazır Stok 2-Yol COLLADA (15mm DAE)', file: 'DB2_Desktop_HDS_SB21_BLH_15mmBirch.dae', fmt: 'dae', size: '642.0 KB' }
     ];
 
     const DOWNLOADS_D2_30L = [
@@ -2948,10 +3131,14 @@
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xcfd5dd, roughness: 0.28, metalness: 0.78 });
       } else if (n.includes('Coax_TrimRing')) {
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x2a2f38, roughness: 0.32, metalness: 0.72 });
-      } else if (n.includes('Coax_Waveguide')) {
+      } else if (n.includes('Coax_Waveguide') || n.includes('Waveguide')) {
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x1a1d23, roughness: 0.44, metalness: 0.32 });
-      } else if (n.includes('Coax_Dome')) {
-        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x16181e, roughness: 0.56, metalness: 0.08 });
+      } else if (n.includes('Coax_Dome') || n.includes('Silk_Dome')) {
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x181b22, roughness: 0.50, metalness: 0.10 });
+      } else if (n.includes('Faceplate')) {
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x20242c, roughness: 0.38, metalness: 0.58 });
+      } else if (n.includes('Magnet_Cup')) {
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x2a2f38, roughness: 0.48, metalness: 0.65 });
       } else if (n.includes('SteelPlates')) {
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x3b414c, roughness: 0.36, metalness: 0.84 });
       } else if (n.includes('Magnet')) {

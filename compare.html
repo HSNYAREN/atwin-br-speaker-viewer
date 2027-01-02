@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tüm Alternatifler — Büyükten Küçüğe 1:1 3D Ölçek &amp; Karşılaştırma</title>
-  <meta name="description" content="Salon S3 Alt 3B (122 cm), BLH Salon B4 (116 cm), BLH Masaüstü B3 (66 cm), Masaüstü Mini-FAST (65 cm), D2-30L (58 cm) ve D2 (44.5 cm) hoparlörlerinin 1:1 mm ölçekli 3D yan yana karşılaştırması." />
+  <meta name="description" content="Salon S3 Alt 3B (122 cm), BLH B4 (116 cm), BLH DB7 (70 cm), BLH B3 (66 cm), BLH DB2 (66 cm), Mini-FAST (65 cm), D2-30L (58 cm) ve D2 (44.5 cm) hoparlörlerinin 1:1 mm ölçekli 3D yan yana karşılaştırması." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -395,8 +395,8 @@
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 13px;
       margin-bottom: 30px;
     }
 
@@ -624,7 +624,7 @@
     table.cmp-table a.tbl-link { color: var(--accent); text-decoration: none; font-weight: 600; }
     table.cmp-table a.tbl-link:hover { text-decoration: underline; }
 
-    @media (max-width: 1080px) {
+    @media (max-width: 1280px) {
       .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
@@ -644,7 +644,7 @@
       <div class="brand-mark">1:1</div>
       <div class="brand-text">
         <span class="brand-title">Tüm Alternatifler — Büyükten Küçüğe 3D Kıyaslama</span>
-        <span class="brand-sub">6 Model · Ortak Zemin &amp; Ön Düzlem · 1:1 mm Gerçek Ölçek</span>
+        <span class="brand-sub">8 Model · Ortak Zemin &amp; Ön Düzlem · 1:1 mm Gerçek Ölçek</span>
       </div>
     </div>
     <div class="topbar-right">
@@ -660,13 +660,13 @@
 
     <div class="stage-title-hud">
       <h1>1:1 Gerçek Ölçek Dizilimi (122 → 44.5 cm)</h1>
-      <p>Tüm 6 kabin ortak zemin (Z=0) ve ön düzlem (Y=0) üzerinde 140 mm aralıkla dizilmiştir. İç kesit kontrolleriyle U-MLTL, 3-geçişli BLH horn ve BR yapılarını birlikte inceleyin.</p>
+      <p>Tüm 8 kabin ortak zemin (Z=0) ve ön düzlem (Y=0) üzerinde 110 mm aralıkla dizilmiştir. İç kesit kontrolleriyle U-MLTL, monotonik BLH horn ve BR yapılarını birlikte inceleyin.</p>
     </div>
 
     <div id="loader-overlay">
       <div class="spinner"></div>
-      <div class="loader-title">6 Adet 3D Model Yükleniyor...</div>
-      <div class="loader-sub" id="loader-sub">0 / 6 hazır</div>
+      <div class="loader-title">8 Adet 3D Model Yükleniyor...</div>
+      <div class="loader-sub" id="loader-sub">0 / 8 hazır</div>
     </div>
   </section>
 
@@ -706,8 +706,8 @@
   <main class="content-inner">
     <div class="section-head-row">
       <div>
-        <h2>Büyükten Küçüğe Sıralı Karşılaştırma (1 → 6)</h2>
-        <p>Her kart gerçek GLB geometrisine ve doğrulanmış Extreme Audio TR mağaza fiyat/stok verisine dayanır. Kabinleri tekil patlatılmış görünüm &amp; tam kesit için <strong>3D İncele →</strong> ile açın.</p>
+        <h2>Büyükten Küçüğe Sıralı Karşılaştırma (1 → 8)</h2>
+        <p>Her kart gerçek GLB geometrisine ve doğrulanmış Extreme Audio / Dükkan Hi-Fi / e-komponent TR mağaza fiyat/stok verisine dayanır. Tekil patlatılmış görünüm &amp; tam kesit için <strong>3D İncele →</strong> ile açın.</p>
       </div>
     </div>
 
@@ -777,6 +777,34 @@
         stock: 'qty=8',
         store: 'Extreme Audio',
         url: 'https://extreme-audio.com/sb-acoustic-5-sb15bac30-8-coax-aluminum-driver'
+      },
+      SB16PFC: {
+        name: 'SB16PFCR25-4',
+        price: '2.168,40 TL/ad',
+        stock: 'InStock (tel. ≥2)',
+        store: 'Dükkan Hi-Fi',
+        url: 'https://dukkanhifi.com/sb-acoustics-sb16pfcr25-4'
+      },
+      BC25: {
+        name: 'BC25SC55-04',
+        price: '1.286,83 TL/ad',
+        stock: '22 ad',
+        store: 'e-komponent',
+        url: 'https://www.e-komponent.com/bc25sc55-04-peerless-by-tymphany-tweeter-speaker'
+      },
+      HDS525: {
+        name: 'HDS-P830933',
+        price: '2.451,89 TL/ad',
+        stock: '57 ad',
+        store: 'e-komponent',
+        url: 'https://www.e-komponent.com/woofer-speaker-hds-p830933'
+      },
+      SB21: {
+        name: 'SB21SDCN-C000-4',
+        price: '2.791,74 TL/ad',
+        stock: 'qty=10',
+        store: 'Extreme Audio',
+        url: 'https://extreme-audio.com/sb-acoustic-sb21sdcn-c000-4-fabric-tweeter'
       }
     };
 
@@ -832,10 +860,34 @@
       },
       {
         rank: 3,
+        key: 'blh_db7',
+        url: 'assets/blh_db7_sb16pfc_bc25.glb',
+        title: 'BLH DB7 · SB16PFC+BC25',
+        shortLabel: '3. BLH DB7',
+        heightPill: '70 cm',
+        dimsCm: '23.0 × 40.0 × 70.0',
+        birch: '15 mm (11-kat)',
+        plyCount: 11,
+        sheets: '1 plaka',
+        topology: '2-Yol Monotonik BLH',
+        isBLH: true,
+        estBas: 'Desk: 46.6 / 41.6 Hz',
+        bas2pi: '2π: 53.4 / 47.9 Hz',
+        character: 'En ekonomik 2-yol BLH! 25→196 mm (0 daralma) · 23.4 dB honk.',
+        charShort: 'Honk 23.4 dB · En bütçe 2-yol',
+        weight: '14.31 kg',
+        budget: '15.195 – 19.195 TL',
+        budgetShort: '15.2–19.2k TL',
+        drivers: ['SB16PFC', 'BC25'],
+        hideSide: (n) => n.startsWith('P2_RIGHT'),
+        isOuterShell: (n) => /^(P1_LEFT|P2_RIGHT|P3_FRONT|P4_BACK|P5_TOP|P6_BOT)/.test(n)
+      },
+      {
+        rank: 4,
         key: 'blh_b3',
         url: 'assets/blh_b3_desktop_sb15c.glb',
         title: 'BLH Masaüstü · B3 (SB15C)',
-        shortLabel: '3. BLH B3',
+        shortLabel: '4. BLH B3',
         heightPill: '66 cm',
         dimsCm: '21.0 × 38.0 × 66.0',
         birch: '15 mm (11-kat)',
@@ -855,11 +907,35 @@
         isOuterShell: (n) => /^(P1_LEFT|P2_RIGHT|P3_FRONT|P4_BACK|P5_TOP|P6_BOT)/.test(n)
       },
       {
-        rank: 4,
+        rank: 5,
+        key: 'blh_db2',
+        url: 'assets/blh_db2_hds_sb21.glb',
+        title: 'BLH DB2 · HDS+SB21',
+        shortLabel: '5. BLH DB2',
+        heightPill: '66 cm',
+        dimsCm: '21.0 × 38.0 × 66.0',
+        birch: '15 mm (11-kat)',
+        plyCount: 11,
+        sheets: '1 plaka',
+        topology: '2-Yol Monotonik BLH',
+        isBLH: true,
+        estBas: 'Desk: 48.5 / 44.4 Hz',
+        bas2pi: '2π: 54.3 / 49.6 Hz',
+        character: 'Hazır stok (EK57 + EA10)! 22→186 mm (0 daralma) · 33.1 dB honk.',
+        charShort: 'Honk 33.1 dB · Sıfır stok riski',
+        weight: '12.69 kg',
+        budget: '18.771 – 22.771 TL',
+        budgetShort: '18.8–22.8k TL',
+        drivers: ['HDS525', 'SB21'],
+        hideSide: (n) => n.startsWith('P2_RIGHT'),
+        isOuterShell: (n) => /^(P1_LEFT|P2_RIGHT|P3_FRONT|P4_BACK|P5_TOP|P6_BOT)/.test(n)
+      },
+      {
+        rank: 6,
         key: 'desktop_minifast',
         url: 'assets/desktop_minifast_left.glb',
         title: 'Masaüstü Mini-FAST',
-        shortLabel: '4. Mini-FAST',
+        shortLabel: '6. Mini-FAST',
         heightPill: '65 cm',
         dimsCm: '22.0 × 40.0 × 65.0',
         birch: '18 mm (13-kat)',
@@ -879,11 +955,11 @@
         isOuterShell: (n) => /^(P1_SIDE_OUTER|P2_SIDE_INNER|P3_FRONT_Flat90|P4_REAR|P5_TOP|P6_BOT)/.test(n)
       },
       {
-        rank: 5,
+        rank: 7,
         key: 'desktop_d2_30l',
         url: 'assets/desktop_d2_30l.glb',
         title: 'Masaüstü D2-30L · 30L',
-        shortLabel: '5. D2-30L',
+        shortLabel: '7. D2-30L',
         heightPill: '58 cm',
         dimsCm: '22.0 × 36.0 × 58.0',
         birch: '18 mm (13-kat)',
@@ -903,11 +979,11 @@
         isOuterShell: (n) => /^(P1_SIDE_LEFT|P2_SIDE_RIGHT|P3_FRONT_Flat90|P4_REAR|P5_TOP|P6_BOT)/.test(n)
       },
       {
-        rank: 6,
+        rank: 8,
         key: 'desktop_d2',
         url: 'assets/desktop_d2.glb',
         title: 'Masaüstü D2 · 19L (+6°)',
-        shortLabel: '6. D2 (+6°)',
+        shortLabel: '8. D2 (+6°)',
         heightPill: '44.5 cm*',
         dimsCm: '22.0 × 31.5 × 44.5 (+6°)',
         birch: '18 mm (13-kat)',
@@ -1289,14 +1365,14 @@
     scene.environmentIntensity = 0.68;
 
     const camera = new THREE.PerspectiveCamera(34, (container.clientWidth || 1) / (container.clientHeight || 1), 0.05, 30);
-    camera.position.set(0, 0.72, 3.6);
+    camera.position.set(0, 0.78, 4.45);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
     controls.minDistance = 0.6;
-    controls.maxDistance = 10.0;
-    controls.target.set(0, 0.56, -0.18);
+    controls.maxDistance = 12.0;
+    controls.target.set(0, 0.50, -0.18);
 
     // Warm studio 3-point lighting
     scene.add(new THREE.HemisphereLight(0xf3f6fc, 0x262c38, 0.85));
@@ -1304,7 +1380,7 @@
     keyLight.position.set(2.4, 3.2, 3.1);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
-    keyLight.shadow.camera.left = -2.2; keyLight.shadow.camera.right = 2.2;
+    keyLight.shadow.camera.left = -2.8; keyLight.shadow.camera.right = 2.8;
     keyLight.shadow.camera.top = 2.0; keyLight.shadow.camera.bottom = -1.0;
     keyLight.shadow.bias = -0.0005;
     scene.add(keyLight);
@@ -1370,8 +1446,10 @@
       else if (n.includes('Res_Standoffs') || n.includes('M4_Bolts') || n.includes('Bolts') || n.includes('Screws') || n.includes('Terminals')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xc2c8d2, roughness: 0.30, metalness: 0.90 });
       else if (n.includes('Al_Cone')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xcfd5dd, roughness: 0.28, metalness: 0.78 });
       else if (n.includes('Coax_TrimRing')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x2a2f38, roughness: 0.32, metalness: 0.72 });
-      else if (n.includes('Coax_Waveguide')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x1a1d23, roughness: 0.44, metalness: 0.32 });
-      else if (n.includes('Coax_Dome')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x16181e, roughness: 0.56, metalness: 0.08 });
+      else if (n.includes('Coax_Waveguide') || n.includes('Waveguide')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x1a1d23, roughness: 0.44, metalness: 0.32 });
+      else if (n.includes('Coax_Dome') || n.includes('Silk_Dome')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x181b22, roughness: 0.50, metalness: 0.10 });
+      else if (n.includes('Faceplate')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x20242c, roughness: 0.38, metalness: 0.58 });
+      else if (n.includes('Magnet_Cup')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x2a2f38, roughness: 0.48, metalness: 0.65 });
       else if (n.includes('SteelPlates')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x3b414c, roughness: 0.36, metalness: 0.84 });
       else if (n.includes('Magnet')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x23262d, roughness: 0.62, metalness: 0.32 });
       else if (n.includes('PhasePlug')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x282c34, roughness: 0.28, metalness: 0.68 });
@@ -1465,13 +1543,13 @@
     }
 
     function applyCamPreset(key) {
-      if (key === 'front') flyCam([0, 0.72, 3.65], [0, 0.54, -0.18]);
-      else if (key === 'iso') flyCam([2.15, 1.38, 2.85], [0, 0.52, -0.18]);
-      else if (key === 'side') flyCam([2.65, 0.68, 0.55], [0.15, 0.52, -0.18]);
-      else if (key === 'top') flyCam([0, 3.85, 0.35], [0, 0.15, -0.22]);
+      if (key === 'front') flyCam([0, 0.78, 4.45], [0, 0.50, -0.18]);
+      else if (key === 'iso') flyCam([2.55, 1.50, 3.45], [0, 0.48, -0.18]);
+      else if (key === 'side') flyCam([3.10, 0.72, 0.65], [0.15, 0.48, -0.18]);
+      else if (key === 'top') flyCam([0, 4.65, 0.35], [0, 0.15, -0.22]);
     }
 
-    // Load ALL 6 GLBs in parallel, then arrange strictly largest → smallest on shared floor & front plane
+    // Load ALL 8 GLBs in parallel, then arrange strictly largest → smallest on shared floor & front plane
     let loadedCount = 0;
     Promise.all(LINEUP.map((cfg) => new Promise((resolve, reject) => {
       loader.load(cfg.url, (gltf) => {
@@ -1480,7 +1558,7 @@
         resolve({ cfg, gltf });
       }, undefined, reject);
     }))).then((results) => {
-      const GAP_M = 0.14; // 140 mm gap between adjacent cabinets
+      const GAP_M = 0.11; // 110 mm gap between adjacent cabinets
       const tempRigs = results.map(({ cfg, gltf }) => {
         const localXPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 10);
         const clipPlanes = [localXPlane, globalYPlane];
