@@ -1,0 +1,769 @@
+{
+  "project": "blh_production_b4_b3",
+  "coordinate_system": "mm, origin front-left-bottom outer corner; X=width, Y=depth, Z=height",
+  "no_round_3d_ports": true,
+  "verified_urls": {
+    "SB17BAC35-8-COAX": "https://extreme-audio.com/sb-acoustic-6-sb17bac35-8-coax-aluminum-driver",
+    "SB15BAC30-8-COAX": "https://extreme-audio.com/sb-acoustic-5-sb15bac30-8-coax-aluminum-driver"
+  },
+  "models": {
+    "B4": {
+      "id": "B4",
+      "folder": "b4_salon_sb17c",
+      "name": "BLH Salon · SB17C (18 mm)",
+      "topology": "3-Pass Folded Expanding BLH (pure Baltic Birch)",
+      "birch_thickness_mm": 18,
+      "ply_count": 13,
+      "sheets_per_pair": 2,
+      "outer_mm": {
+        "W": 250.0,
+        "D": 440.0,
+        "H": 1140.0
+      },
+      "inner_mm": {
+        "W": 214.0,
+        "D": 404.0,
+        "H": 1104.0
+      },
+      "outer_panels_mm": {
+        "P3_FRONT": [
+          0.0,
+          250.0,
+          0.0,
+          18.0,
+          345.0,
+          1140.0
+        ],
+        "P4_BACK": [
+          0.0,
+          250.0,
+          422.0,
+          440.0,
+          0.0,
+          1140.0
+        ],
+        "P1_LEFT": [
+          0.0,
+          18.0,
+          18.0,
+          422.0,
+          0.0,
+          1140.0
+        ],
+        "P2_RIGHT": [
+          232.0,
+          250.0,
+          18.0,
+          422.0,
+          0.0,
+          1140.0
+        ],
+        "P5_TOP": [
+          18.0,
+          232.0,
+          18.0,
+          422.0,
+          1122.0,
+          1140.0
+        ],
+        "P6_BOT": [
+          18.0,
+          232.0,
+          18.0,
+          422.0,
+          0.0,
+          18.0
+        ]
+      },
+      "internal_baffles_yz": [
+        {
+          "name": "P7_CHAMBER_FLOOR",
+          "yz_poly": [
+            [
+              18.0,
+              924.0
+            ],
+            [
+              395.0,
+              924.0
+            ],
+            [
+              395.0,
+              942.0
+            ],
+            [
+              18.0,
+              942.0
+            ]
+          ],
+          "thickness_mm": 18.0,
+          "width_mm": 214.0,
+          "rect_length_mm": 377.0,
+          "angle_deg": 0.0,
+          "bevel_deg_start": 0.0,
+          "bevel_deg_end": 0.0,
+          "yz_area_mm2": 6786.0
+        },
+        {
+          "name": "P8_CHAMBER_BACK",
+          "yz_poly": [
+            [
+              166.0,
+              987.0
+            ],
+            [
+              166.0,
+              1122.0
+            ],
+            [
+              148.0,
+              1122.0
+            ],
+            [
+              148.0,
+              987.0
+            ]
+          ],
+          "thickness_mm": 18.0,
+          "width_mm": 214.0,
+          "rect_length_mm": 135.0,
+          "angle_deg": 90.0,
+          "bevel_deg_start": 0.0,
+          "bevel_deg_end": 0.0,
+          "yz_area_mm2": 2430.0
+        },
+        {
+          "name": "P9_HORN_DIV1",
+          "yz_poly": [
+            [
+              376.731,
+              924.0
+            ],
+            [
+              247.265,
+              178.078
+            ],
+            [
+              265.0,
+              175.0
+            ],
+            [
+              395.0,
+              924.0
+            ]
+          ],
+          "thickness_mm": 18.0,
+          "width_mm": 214.0,
+          "rect_length_mm": 760.2,
+          "angle_deg": -99.85,
+          "bevel_deg_start": 9.8,
+          "bevel_deg_end": 9.8,
+          "yz_area_mm2": 13655.5
+        },
+        {
+          "name": "P10_HORN_DIV2",
+          "yz_poly": [
+            [
+              137.014,
+              769.282
+            ],
+            [
+              166.986,
+              18.0
+            ],
+            [
+              185.0,
+              18.0
+            ],
+            [
+              155.0,
+              770.0
+            ]
+          ],
+          "thickness_mm": 18.0,
+          "width_mm": 214.0,
+          "rect_length_mm": 752.6,
+          "angle_deg": -87.72,
+          "bevel_deg_start": 2.3,
+          "bevel_deg_end": 2.3,
+          "yz_area_mm2": 13540.3
+        },
+        {
+          "name": "P11_XO_REFLECTOR",
+          "yz_poly": [
+            [
+              322.456,
+              18.0
+            ],
+            [
+              422.0,
+              117.544
+            ],
+            [
+              422.0,
+              143.0
+            ],
+            [
+              297.0,
+              18.0
+            ]
+          ],
+          "thickness_mm": 18.0,
+          "width_mm": 214.0,
+          "rect_length_mm": 176.78,
+          "angle_deg": 45.0,
+          "bevel_deg_start": 45.0,
+          "bevel_deg_end": 45.0,
+          "yz_area_mm2": 2858.0
+        },
+        {
+          "name": "P12_THROAT_LID",
+          "yz_poly": [
+            [
+              148.0,
+              969.0
+            ],
+            [
+              422.0,
+              969.0
+            ],
+            [
+              422.0,
+              987.0
+            ],
+            [
+              148.0,
+              987.0
+            ]
+          ],
+          "thickness_mm": 18.0,
+          "width_mm": 214.0,
+          "rect_length_mm": 274.0,
+          "angle_deg": 0.0,
+          "bevel_deg_start": 0.0,
+          "bevel_deg_end": 0.0,
+          "yz_area_mm2": 4932.0
+        }
+      ],
+      "xo_hatch": {
+        "name": "P_XO_HATCH",
+        "cutout_xz_mm": [
+          125.0,
+          70.0
+        ],
+        "width_mm": 184.0,
+        "height_mm": 72.0,
+        "thickness_mm": 18.0,
+        "box_mm": [
+          33.0,
+          217.0,
+          422.0,
+          440.0,
+          34.0,
+          106.0
+        ]
+      },
+      "mouth_opening_mm": {
+        "y": 0.0,
+        "x0": 18.0,
+        "x1": 232.0,
+        "z0": 18.0,
+        "z1": 345.0,
+        "width": 214.0,
+        "height": 327.0
+      },
+      "horn_geometry": {
+        "Vc_net_l": 4.46,
+        "Vc_gross_l": 5.01,
+        "g_throat_mm": 27.0,
+        "St_cm2": 57.8,
+        "St_over_Sd": 0.54,
+        "Sm_cm2": 699.8,
+        "Sm_over_Sd": 6.48,
+        "L_h_m": 2.774,
+        "fc_exp_hz": 24.5,
+        "horn_air_vol_l": 71.4,
+        "pass_breakdown_mm": {
+          "throat_duct": 260.5,
+          "pass1_down": 839.8,
+          "turn1": 137.0,
+          "pass2_up": 753.7,
+          "turn2": 188.5,
+          "pass3_down_mouth": 594.8
+        }
+      },
+      "clearances_mm": {
+        "top_solid_lip": 38.0,
+        "side_cheek": 39.0,
+        "rear_magnet_clearance": 38.1,
+        "rabbet_backing_wood": 13.5
+      },
+      "driver": {
+        "model": "SB17BAC35-8-COAX",
+        "qty_per_pair": 2,
+        "wiring": "2-way coax (8Ω LF / 4Ω HF, ext XO)",
+        "unit_price_tl": 11057.48,
+        "store": "Extreme Audio",
+        "stock_note": "qty=4",
+        "url": "https://extreme-audio.com/sb-acoustic-6-sb17bac35-8-coax-aluminum-driver",
+        "od_mm": 171.0,
+        "rabbet_dia_mm": 172.0,
+        "rabbet_depth_mm": 4.5,
+        "cutout_dia_mm": 145.9,
+        "depth_mm": 96.4,
+        "pcd_mm": 159.0,
+        "holes": 4,
+        "hole_dia_mm": 4.3,
+        "magnet_dia_mm": 100.0,
+        "qts": 0.33,
+        "fs_hz": 35.2,
+        "ebp_hz": 97.8,
+        "position_xz_mm": [
+          125.0,
+          1016.0
+        ]
+      },
+      "xo_factory_bom": {
+        "parts_per_channel": 8,
+        "tweeter_branch": [
+          "R1: 4.7 Ω seri (10 W MOX)",
+          "C1: 4.7 µF seri (MKP film)",
+          "L1: 0.15 mH paralel (hava nüveli)",
+          "C2: 18 µF seri (MKP film)",
+          "R2: 12 Ω paralel (10 W MOX)"
+        ],
+        "woofer_branch": [
+          "L2: 1.5 mH seri (düşük Rdc)",
+          "L3: 0.27 mH seri",
+          "C3: 15 µF paralel (MKP film)"
+        ],
+        "pair_cost_tl_est": [
+          3500.0,
+          6500.0
+        ],
+        "note": "Fabrika referans şeması (baffle-step'siz); oda/yerleşime göre tweeter R1/R2 ince ayarı önerilir."
+      },
+      "acoustics": {
+        "est_type": "RoomEst",
+        "dist_m": 3.0,
+        "f3_2pi_hz": 38.0,
+        "f6_2pi_hz": 34.0,
+        "f3_est_hz": 33.3,
+        "f6_est_hz": 29.1,
+        "honk_60_400_db": 26.3,
+        "m60_db": 101.5,
+        "m60_lim": "Xmax",
+        "m50_db": 100.1,
+        "m50_lim": "Xmax",
+        "m40_db": 102.1,
+        "m40_lim": "Power",
+        "damping_np_m": 0.06
+      },
+      "weights_kg": {
+        "birch_per_cab": 25.54,
+        "driver_per_cab": 1.85,
+        "xo_hw_per_cab": 0.55,
+        "total_per_cab": 27.94
+      },
+      "bom_pair_tl": {
+        "drivers": 22114.96,
+        "birch_sheets": 7619.26,
+        "cnc_fee": [
+          1800.0,
+          3600.0
+        ],
+        "coax_xo": [
+          3500.0,
+          6500.0
+        ],
+        "hardware": [
+          600.0,
+          1200.0
+        ],
+        "total": [
+          35634.0,
+          41034.0
+        ]
+      }
+    },
+    "B3": {
+      "id": "B3",
+      "folder": "b3_desktop_sb15c",
+      "name": "BLH Masaüstü · SB15C (15 mm)",
+      "topology": "3-Pass Folded Expanding BLH (pure Baltic Birch)",
+      "birch_thickness_mm": 15,
+      "ply_count": 11,
+      "sheets_per_pair": 1,
+      "outer_mm": {
+        "W": 210.0,
+        "D": 360.0,
+        "H": 660.0
+      },
+      "inner_mm": {
+        "W": 180.0,
+        "D": 330.0,
+        "H": 630.0
+      },
+      "outer_panels_mm": {
+        "P3_FRONT": [
+          0.0,
+          210.0,
+          0.0,
+          15.0,
+          204.0,
+          660.0
+        ],
+        "P4_BACK": [
+          0.0,
+          210.0,
+          345.0,
+          360.0,
+          0.0,
+          660.0
+        ],
+        "P1_LEFT": [
+          0.0,
+          15.0,
+          15.0,
+          345.0,
+          0.0,
+          660.0
+        ],
+        "P2_RIGHT": [
+          195.0,
+          210.0,
+          15.0,
+          345.0,
+          0.0,
+          660.0
+        ],
+        "P5_TOP": [
+          15.0,
+          195.0,
+          15.0,
+          345.0,
+          645.0,
+          660.0
+        ],
+        "P6_BOT": [
+          15.0,
+          195.0,
+          15.0,
+          345.0,
+          0.0,
+          15.0
+        ]
+      },
+      "internal_baffles_yz": [
+        {
+          "name": "P7_CHAMBER_FLOOR",
+          "yz_poly": [
+            [
+              15.0,
+              455.0
+            ],
+            [
+              322.0,
+              455.0
+            ],
+            [
+              322.0,
+              470.0
+            ],
+            [
+              15.0,
+              470.0
+            ]
+          ],
+          "thickness_mm": 15.0,
+          "width_mm": 180.0,
+          "rect_length_mm": 307.0,
+          "angle_deg": 0.0,
+          "bevel_deg_start": 0.0,
+          "bevel_deg_end": 0.0,
+          "yz_area_mm2": 4605.0
+        },
+        {
+          "name": "P8_CHAMBER_BACK",
+          "yz_poly": [
+            [
+              157.0,
+              508.0
+            ],
+            [
+              157.0,
+              645.0
+            ],
+            [
+              142.0,
+              645.0
+            ],
+            [
+              142.0,
+              508.0
+            ]
+          ],
+          "thickness_mm": 15.0,
+          "width_mm": 180.0,
+          "rect_length_mm": 137.0,
+          "angle_deg": 90.0,
+          "bevel_deg_start": 0.0,
+          "bevel_deg_end": 0.0,
+          "yz_area_mm2": 2055.0
+        },
+        {
+          "name": "P9_HORN_DIV1",
+          "yz_poly": [
+            [
+              306.442,
+              455.0
+            ],
+            [
+              217.538,
+              131.98
+            ],
+            [
+              232.0,
+              128.0
+            ],
+            [
+              322.0,
+              455.0
+            ]
+          ],
+          "thickness_mm": 15.0,
+          "width_mm": 180.0,
+          "rect_length_mm": 339.16,
+          "angle_deg": -105.39,
+          "bevel_deg_start": 15.4,
+          "bevel_deg_end": 15.4,
+          "yz_area_mm2": 5056.4
+        },
+        {
+          "name": "P10_HORN_DIV2",
+          "yz_poly": [
+            [
+              133.013,
+              354.383
+            ],
+            [
+              146.987,
+              15.0
+            ],
+            [
+              162.0,
+              15.0
+            ],
+            [
+              148.0,
+              355.0
+            ]
+          ],
+          "thickness_mm": 15.0,
+          "width_mm": 180.0,
+          "rect_length_mm": 340.29,
+          "angle_deg": -87.64,
+          "bevel_deg_start": 2.4,
+          "bevel_deg_end": 2.4,
+          "yz_area_mm2": 5099.7
+        },
+        {
+          "name": "P11_XO_REFLECTOR",
+          "yz_poly": [
+            [
+              270.213,
+              15.0
+            ],
+            [
+              345.0,
+              89.787
+            ],
+            [
+              345.0,
+              111.0
+            ],
+            [
+              249.0,
+              15.0
+            ]
+          ],
+          "thickness_mm": 15.0,
+          "width_mm": 180.0,
+          "rect_length_mm": 135.76,
+          "angle_deg": 45.0,
+          "bevel_deg_start": 45.0,
+          "bevel_deg_end": 45.0,
+          "yz_area_mm2": 1811.5
+        },
+        {
+          "name": "P12_THROAT_LID",
+          "yz_poly": [
+            [
+              142.0,
+              493.0
+            ],
+            [
+              345.0,
+              493.0
+            ],
+            [
+              345.0,
+              508.0
+            ],
+            [
+              142.0,
+              508.0
+            ]
+          ],
+          "thickness_mm": 15.0,
+          "width_mm": 180.0,
+          "rect_length_mm": 203.0,
+          "angle_deg": 0.0,
+          "bevel_deg_start": 0.0,
+          "bevel_deg_end": 0.0,
+          "yz_area_mm2": 3045.0
+        }
+      ],
+      "xo_hatch": {
+        "name": "P_XO_HATCH",
+        "cutout_xz_mm": [
+          105.0,
+          59.0
+        ],
+        "width_mm": 150.0,
+        "height_mm": 56.0,
+        "thickness_mm": 15.0,
+        "box_mm": [
+          30.0,
+          180.0,
+          345.0,
+          360.0,
+          31.0,
+          87.0
+        ]
+      },
+      "mouth_opening_mm": {
+        "y": 0.0,
+        "x0": 15.0,
+        "x1": 195.0,
+        "z0": 15.0,
+        "z1": 204.0,
+        "width": 180.0,
+        "height": 189.0
+      },
+      "horn_geometry": {
+        "Vc_net_l": 3.58,
+        "Vc_gross_l": 4.0,
+        "g_throat_mm": 23.0,
+        "St_cm2": 41.4,
+        "St_over_Sd": 0.52,
+        "Sm_cm2": 340.2,
+        "Sm_over_Sd": 4.25,
+        "L_h_m": 1.441,
+        "fc_exp_hz": 39.9,
+        "horn_air_vol_l": 20.4,
+        "pass_breakdown_mm": {
+          "throat_duct": 191.5,
+          "pass1_down": 389.8,
+          "turn1": 105.6,
+          "pass2_up": 342.1,
+          "turn2": 153.5,
+          "pass3_down_mouth": 258.7
+        }
+      },
+      "clearances_mm": {
+        "top_solid_lip": 32.5,
+        "side_cheek": 29.5,
+        "rear_magnet_clearance": 35.4,
+        "rabbet_backing_wood": 10.5
+      },
+      "driver": {
+        "model": "SB15BAC30-8-COAX",
+        "qty_per_pair": 2,
+        "wiring": "2-way coax (8Ω LF / 4Ω HF, ext XO)",
+        "unit_price_tl": 9524.76,
+        "store": "Extreme Audio",
+        "stock_note": "qty=8",
+        "url": "https://extreme-audio.com/sb-acoustic-5-sb15bac30-8-coax-aluminum-driver",
+        "od_mm": 150.0,
+        "rabbet_dia_mm": 151.0,
+        "rabbet_depth_mm": 4.5,
+        "cutout_dia_mm": 121.0,
+        "depth_mm": 96.1,
+        "pcd_mm": 138.0,
+        "holes": 4,
+        "hole_dia_mm": 4.3,
+        "magnet_dia_mm": 88.0,
+        "qts": 0.36,
+        "fs_hz": 43.0,
+        "ebp_hz": 110.3,
+        "position_xz_mm": [
+          105.0,
+          552.0
+        ]
+      },
+      "xo_factory_bom": {
+        "parts_per_channel": 8,
+        "tweeter_branch": [
+          "R1: 4.7 Ω seri (10 W MOX)",
+          "C1: 4.7 µF seri (MKP film)",
+          "L1: 0.15 mH paralel (hava nüveli)",
+          "C2: 18 µF seri (MKP film)",
+          "R2: 12 Ω paralel (10 W MOX)"
+        ],
+        "woofer_branch": [
+          "L2: 1.5 mH seri (düşük Rdc)",
+          "L3: 0.27 mH seri",
+          "C3: 15 µF paralel (MKP film)"
+        ],
+        "pair_cost_tl_est": [
+          3500.0,
+          6500.0
+        ],
+        "note": "Fabrika referans şeması (baffle-step'siz); oda/yerleşime göre tweeter R1/R2 ince ayarı önerilir."
+      },
+      "acoustics": {
+        "est_type": "DeskEst",
+        "dist_m": 0.75,
+        "f3_2pi_hz": 54.1,
+        "f6_2pi_hz": 48.3,
+        "f3_est_hz": 47.0,
+        "f6_est_hz": 41.8,
+        "honk_60_400_db": 35.3,
+        "m60_db": 115.3,
+        "m60_lim": "Power",
+        "m50_db": 107.2,
+        "m50_lim": "Xmax",
+        "m40_db": 94.1,
+        "m40_lim": "Xmax",
+        "damping_np_m": 0.06
+      },
+      "weights_kg": {
+        "birch_per_cab": 10.58,
+        "driver_per_cab": 1.35,
+        "xo_hw_per_cab": 0.55,
+        "total_per_cab": 12.48
+      },
+      "bom_pair_tl": {
+        "drivers": 19049.52,
+        "birch_sheets": 3284.17,
+        "cnc_fee": [
+          900.0,
+          1800.0
+        ],
+        "coax_xo": [
+          3500.0,
+          6500.0
+        ],
+        "hardware": [
+          600.0,
+          1200.0
+        ],
+        "total": [
+          27334.0,
+          31834.0
+        ]
+      }
+    }
+  }
+}

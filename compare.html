@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tüm Alternatifler — Büyükten Küçüğe 1:1 3D Ölçek &amp; Karşılaştırma</title>
+  <meta name="description" content="Salon S3 Alt 3B (122 cm), BLH Salon B4 (114 cm), BLH Masaüstü B3 (66 cm), Masaüstü Mini-FAST (65 cm), D2-30L (58 cm) ve D2 (44.5 cm) hoparlörlerinin 1:1 mm ölçekli 3D yan yana karşılaştırması." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0e13;
+      --bg-panel: #11151d;
+      --bg-card: #161b25;
+      --bg-card-hover: #1c2330;
+      --border: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #eef1f5;
+      --text-sec: #9aa3b2;
+      --text-dim: #687283;
+      --birch: #d9a45b;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --nav-h: 58px;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Topbar ── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 18px;
+      background: rgba(11, 14, 19, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #ecc07c 0%, #c28840 100%);
+      color: #0b0e13;
+      font-weight: 800;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-sec);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0b0e13;
+      background: linear-gradient(135deg, #ecc07c 0%, #d9a45b 100%);
+      padding: 7px 13px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(217, 164, 91, 0.28);
+      transition: filter 0.14s ease, transform 0.14s ease;
+    }
+
+    .back-btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+
+    .repo-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-sec);
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.025);
+      white-space: nowrap;
+    }
+
+    /* ── 3D Comparison Stage ── */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      height: 62vh;
+      min-height: 460px;
+      max-height: 680px;
+      background: radial-gradient(circle at 50% 42%, #1d2431 0%, #10141c 58%, #090c11 100%);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    #compare-canvas {
+      position: absolute;
+      inset: 0;
+    }
+
+    #compare-canvas canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+      cursor: grab;
+    }
+
+    #compare-canvas canvas:active { cursor: grabbing; }
+
+    #labels-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 6;
+    }
+
+    .spk-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: auto;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(11, 14, 19, 0.80);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      color: var(--text);
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .spk-label:hover {
+      border-color: var(--birch);
+      background: rgba(22, 27, 37, 0.96);
+    }
+
+    .spk-label .lbl-h {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--birch);
+      font-weight: 600;
+    }
+
+    .stage-title-hud {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      z-index: 10;
+      background: rgba(14, 18, 25, 0.82);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      border-radius: 9px;
+      padding: 9px 12px;
+      max-width: 300px;
+    }
+
+    .stage-title-hud h1 {
+      margin: 0 0 3px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .stage-title-hud p {
+      margin: 0;
+      font-size: 10.5px;
+      color: var(--text-sec);
+      line-height: 1.4;
+    }
+
+    /* ── Stage Control Bar ── */
+    .stage-controls {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding: 11px 18px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ctrl-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-label {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      margin-right: 4px;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-sec);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--bg-card-hover);
+    }
+
+    .ctrl-btn.active {
+      color: #0b0e13;
+      background: linear-gradient(135deg, #ecc07c 0%, #d9a45b 100%);
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .ctrl-btn.active-blue {
+      color: #0b0e13;
+      background: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 100%);
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .slider-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 10px;
+    }
+
+    .slider-inline input[type="range"] {
+      width: 120px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .slider-val {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--accent);
+      min-width: 52px;
+      text-align: right;
+    }
+
+    /* ── Loading Overlay ── */
+    #loader-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background: rgba(11, 14, 19, 0.88);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: opacity 0.25s ease;
+    }
+
+    #loader-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.12);
+      border-top-color: var(--birch);
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loader-title { font-size: 13px; font-weight: 700; }
+    .loader-sub { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-sec); }
+
+    /* ── Cards & Master Table ── */
+    .content-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 26px 20px 64px;
+    }
+
+    .section-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-head-row h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head-row p {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--text-sec);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .cmp-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .cmp-card:hover {
+      border-color: rgba(217, 164, 91, 0.42);
+      transform: translateY(-2px);
+    }
+
+    .cmp-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: rgba(217, 164, 91, 0.14);
+      color: var(--birch);
+      border: 1px solid rgba(217, 164, 91, 0.28);
+      margin-bottom: 5px;
+    }
+
+    .rank-badge.blh {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.30);
+    }
+
+    .cmp-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .cmp-topo {
+      font-size: 11px;
+      color: var(--text-sec);
+      margin: 2px 0 0;
+    }
+
+    .height-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-strong);
+      white-space: nowrap;
+      color: var(--text);
+    }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .kv-box {
+      background: rgba(11, 14, 19, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 9px;
+    }
+
+    .kv-k {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kv-v {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .kv-v.ok { color: var(--green); }
+    .kv-v.warn { color: var(--amber); }
+
+    .cmp-char {
+      font-size: 11.5px;
+      color: var(--text-sec);
+      line-height: 1.48;
+      margin: 0;
+    }
+
+    .cmp-drivers {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .drv-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(52, 211, 153, 0.06);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 10.5px;
+    }
+
+    .drv-link-row a {
+      color: var(--green);
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .drv-link-row a:hover { text-decoration: underline; }
+
+    .drv-link-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .drv-link-meta strong { font-size: 10.5px; color: var(--text); }
+    .drv-link-meta span { font-family: var(--font-mono); font-size: 9.5px; color: var(--text-sec); }
+
+    .cmp-card-foot {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .budget-val {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--birch);
+    }
+
+    .budget-lbl {
+      display: block;
+      font-size: 9px;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+    }
+
+    .inspect-btn {
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0b0e13;
+      background: linear-gradient(135deg, #ecc07c 0%, #d9a45b 100%);
+      padding: 7px 12px;
+      border-radius: 7px;
+      white-space: nowrap;
+      transition: filter 0.14s ease;
+    }
+
+    .inspect-btn:hover { filter: brightness(1.08); }
+
+    /* ── Master Comparison Table ── */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table.cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 960px;
+      font-size: 11.5px;
+    }
+
+    table.cmp-table th {
+      text-align: left;
+      padding: 11px 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-sec);
+      white-space: nowrap;
+    }
+
+    table.cmp-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    table.cmp-table tr:last-child td { border-bottom: none; }
+    table.cmp-table tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    table.cmp-table .mono { font-family: var(--font-mono); white-space: nowrap; }
+    table.cmp-table .ok { color: var(--green); font-family: var(--font-mono); font-weight: 600; white-space: nowrap; }
+    table.cmp-table a.tbl-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+    table.cmp-table a.tbl-link:hover { text-decoration: underline; }
+
+    @media (max-width: 1080px) {
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .stage-wrap { height: 52vh; min-height: 380px; }
+      .stage-title-hud { display: none; }
+      .repo-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Topbar ── -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">1:1</div>
+      <div class="brand-text">
+        <span class="brand-title">Tüm Alternatifler — Büyükten Küçüğe 3D Kıyaslama</span>
+        <span class="brand-sub">6 Model · Ortak Zemin &amp; Ön Düzlem · 1:1 mm Gerçek Ölçek</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="repo-badge">15 / 18 mm Baltık Huş</span>
+      <a class="back-btn" href="index.html">← Tekli 3D İnceleyici</a>
+    </div>
+  </header>
+
+  <!-- ── 1:1 Scale 3D Comparison Stage ── -->
+  <section class="stage-wrap" aria-label="1:1 Ölçekli 3D Yan Yana Karşılaştırma">
+    <div id="compare-canvas"></div>
+    <div id="labels-layer"></div>
+
+    <div class="stage-title-hud">
+      <h1>1:1 Gerçek Ölçek Dizilimi (122 → 44.5 cm)</h1>
+      <p>Tüm 6 kabin ortak zemin (Z=0) ve ön düzlem (Y=0) üzerinde 140 mm aralıkla dizilmiştir. İç kesit kontrolleriyle U-MLTL, 3-geçişli BLH horn ve BR yapılarını birlikte inceleyin.</p>
+    </div>
+
+    <div id="loader-overlay">
+      <div class="spinner"></div>
+      <div class="loader-title">6 Adet 3D Model Yükleniyor...</div>
+      <div class="loader-sub" id="loader-sub">0 / 6 hazır</div>
+    </div>
+  </section>
+
+  <!-- ── Global Interactive Cross-Section & Camera Controls ── -->
+  <div class="stage-controls">
+    <div class="ctrl-group" role="group" aria-label="İç Kesit Modu">
+      <span class="ctrl-label">Görünüm:</span>
+      <button class="ctrl-btn active" data-mode="exterior" type="button">Dış Görünüm</button>
+      <button class="ctrl-btn" data-mode="sidecut" type="button">Yan İç Kesit</button>
+      <button class="ctrl-btn" data-mode="center_x" type="button">Merkez Kesit (X)</button>
+      <button class="ctrl-btn" data-mode="xray" type="button">Şeffaf X-Ray</button>
+    </div>
+
+    <div class="ctrl-group">
+      <span class="ctrl-label">Derinlik Kesiti (Y):</span>
+      <label class="slider-inline">
+        <input id="global-y-slider" type="range" min="0" max="460" step="2" value="460" />
+        <span class="slider-val" id="global-y-val">Kapalı</span>
+      </label>
+      <button class="ctrl-btn" id="btn-reset-y" type="button">Sıfırla</button>
+    </div>
+
+    <div class="ctrl-group" role="group" aria-label="Kamera Açıları">
+      <span class="ctrl-label">Kamera:</span>
+      <button class="ctrl-btn active-blue" data-cam="front" type="button">Ön Ölçek</button>
+      <button class="ctrl-btn" data-cam="iso" type="button">İzometrik</button>
+      <button class="ctrl-btn" data-cam="side" type="button">Yan İç Kesit</button>
+      <button class="ctrl-btn" data-cam="top" type="button">Üstten</button>
+    </div>
+
+    <div class="ctrl-group">
+      <button class="ctrl-btn active" id="btn-pbr-toggle" type="button">Gerçekçi Huş PBR</button>
+    </div>
+  </div>
+
+  <!-- ── Cards & Master Table ── -->
+  <main class="content-inner">
+    <div class="section-head-row">
+      <div>
+        <h2>Büyükten Küçüğe Sıralı Karşılaştırma (1 → 6)</h2>
+        <p>Her kart gerçek GLB geometrisine ve doğrulanmış Extreme Audio TR mağaza fiyat/stok verisine dayanır. Kabinleri tekil patlatılmış görünüm &amp; tam kesit için <strong>3D İncele →</strong> ile açın.</p>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="cards-grid"></div>
+
+    <div class="section-head-row" style="margin-top: 8px;">
+      <div>
+        <h2>Özet Teknik Karşılaştırma Tablosu</h2>
+        <p>2π anekoik ve oda/masa kazançlı (RoomEst / DeskEst) alt frekanslar ayrı verilmiştir; çift kabin bütçeleri KDV %20 dahildir.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Model</th>
+            <th>Ölçü (G×D×Y cm)</th>
+            <th>Huş / Kat</th>
+            <th>Topoloji</th>
+            <th>Est f3 / f6 (2π)</th>
+            <th>Karakter / Dip · Honk</th>
+            <th>Kütle</th>
+            <th>Sürücü Linki (TR)</th>
+            <th>Çift Bütçe</th>
+            <th>3D</th>
+          </tr>
+        </thead>
+        <tbody id="cmp-table-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    /* ── Verified Live Extreme Audio Links (all 4 SKUs) ── */
+    const DRIVER_CATALOG = {
+      SB16: {
+        name: 'SB16FRPC25-7',
+        price: '2.518,04 TL/ad',
+        stock: 'qty=6',
+        store: 'Extreme Audio',
+        url: 'https://extreme-audio.com/sb-acoustic-sb16frpc25-7-fullrange-'
+      },
+      SB20: {
+        name: 'SB20PFCR30-8',
+        price: '2.791,18 TL/ad',
+        stock: 'qty=11',
+        store: 'Extreme Audio',
+        url: 'https://extreme-audio.com/sb-acoustics-sb20pfcr30-8-kagit-woofer'
+      },
+      SB17C: {
+        name: 'SB17BAC35-8-COAX',
+        price: '11.057,48 TL/ad',
+        stock: 'qty=4',
+        store: 'Extreme Audio',
+        url: 'https://extreme-audio.com/sb-acoustic-6-sb17bac35-8-coax-aluminum-driver'
+      },
+      SB15C: {
+        name: 'SB15BAC30-8-COAX',
+        price: '9.524,76 TL/ad',
+        stock: 'qty=8',
+        store: 'Extreme Audio',
+        url: 'https://extreme-audio.com/sb-acoustic-5-sb15bac30-8-coax-aluminum-driver'
+      }
+    };
+
+    /* ── Strictly Largest → Smallest Lineup (verified GLB Z_max mm) ── */
+    const LINEUP = [
+      {
+        rank: 1,
+        key: 's3_left',
+        url: 'assets/s3_alt3b_left.glb',
+        title: 'S3 Alt 3B · Salon',
+        shortLabel: '1. S3 Alt 3B',
+        heightPill: '122 cm',
+        dimsCm: '22.0 × 42.4 × 122.0',
+        birch: '18 mm (13-kat)',
+        plyCount: 13,
+        sheets: '2 plaka',
+        topology: 'Konik U-MLTL (FAST)',
+        isBLH: false,
+        estBas: 'Room: 31.5 / 25.0 Hz',
+        bas2pi: '2π: 44.8 / 33.3 Hz',
+        character: 'Dip 2.6 dB · std 1.73 dB · GD 12.1 ms · En düz & en derin bas!',
+        charShort: 'Dip 2.6 dB (en düz)',
+        weight: '27.50 kg',
+        budget: '27.439 – 33.173 TL',
+        budgetShort: '27.4–33.2k TL',
+        drivers: ['SB16', 'SB20'],
+        hideSide: (n) => n.startsWith('P2_SIDE_INNER'),
+        isOuterShell: (n) => /^(P1_SIDE_OUTER|P2_SIDE_INNER|P3_FRONT_Flat90|P4_REAR|P5_TOP|P6_BOT)/.test(n)
+      },
+      {
+        rank: 2,
+        key: 'blh_b4',
+        url: 'assets/blh_b4_salon_sb17c.glb',
+        title: 'BLH Salon · B4 (SB17C)',
+        shortLabel: '2. BLH B4',
+        heightPill: '114 cm',
+        dimsCm: '25.0 × 44.0 × 114.0',
+        birch: '18 mm (13-kat)',
+        plyCount: 13,
+        sheets: '2 plaka',
+        topology: '3-Geçişli Katlı BLH',
+        isBLH: true,
+        estBas: 'Room: 33.3 / 29.1 Hz',
+        bas2pi: '2π: 38.0 / 34.0 Hz',
+        character: 'Saf huş 2.77 m horn · 700 cm² ağız · 26.3 dB honk (2-yol XO şart).',
+        charShort: 'Honk 26.3 dB · 2-yol XO',
+        weight: '27.94 kg',
+        budget: '35.634 – 41.034 TL',
+        budgetShort: '35.6–41.0k TL',
+        drivers: ['SB17C'],
+        hideSide: (n) => n.startsWith('P2_RIGHT'),
+        isOuterShell: (n) => /^(P1_LEFT|P2_RIGHT|P3_FRONT|P4_BACK|P5_TOP|P6_BOT)/.test(n)
+      },
+      {
+        rank: 3,
+        key: 'blh_b3',
+        url: 'assets/blh_b3_desktop_sb15c.glb',
+        title: 'BLH Masaüstü · B3 (SB15C)',
+        shortLabel: '3. BLH B3',
+        heightPill: '66 cm',
+        dimsCm: '21.0 × 36.0 × 66.0',
+        birch: '15 mm (11-kat)',
+        plyCount: 11,
+        sheets: '1 plaka',
+        topology: '3-Geçişli Katlı BLH',
+        isBLH: true,
+        estBas: 'Desk: 47.0 / 41.8 Hz',
+        bas2pi: '2π: 54.1 / 48.3 Hz',
+        character: 'Saf huş 1.44 m horn · 340 cm² ağız · 35.3 dB honk (2-yol XO şart).',
+        charShort: 'Honk 35.3 dB · 2-yol XO',
+        weight: '12.48 kg',
+        budget: '27.334 – 31.834 TL',
+        budgetShort: '27.3–31.8k TL',
+        drivers: ['SB15C'],
+        hideSide: (n) => n.startsWith('P2_RIGHT'),
+        isOuterShell: (n) => /^(P1_LEFT|P2_RIGHT|P3_FRONT|P4_BACK|P5_TOP|P6_BOT)/.test(n)
+      },
+      {
+        rank: 4,
+        key: 'desktop_minifast',
+        url: 'assets/desktop_minifast_left.glb',
+        title: 'Masaüstü Mini-FAST',
+        shortLabel: '4. Mini-FAST',
+        heightPill: '65 cm',
+        dimsCm: '22.0 × 40.0 × 65.0',
+        birch: '18 mm (13-kat)',
+        plyCount: 13,
+        sheets: '1 plaka',
+        topology: 'Kapalı + Slot BR (FAST)',
+        isBLH: false,
+        estBas: 'Desk: 39.5 / 33.2 Hz',
+        bas2pi: '2π: 51.0 / 41.5 Hz',
+        character: 'SB16 + SB20 ayna çift · 11.74 L + 25.71 L · XO-B4★ 4.26 Ω güvenli.',
+        charShort: 'XO-B4★ 4.26 Ω (SAFE)',
+        weight: '16.36 kg',
+        budget: '22.040 – 25.847 TL',
+        budgetShort: '22.0–25.8k TL',
+        drivers: ['SB16', 'SB20'],
+        hideSide: (n) => n.startsWith('P2_SIDE_INNER'),
+        isOuterShell: (n) => /^(P1_SIDE_OUTER|P2_SIDE_INNER|P3_FRONT_Flat90|P4_REAR|P5_TOP|P6_BOT)/.test(n)
+      },
+      {
+        rank: 5,
+        key: 'desktop_d2_30l',
+        url: 'assets/desktop_d2_30l.glb',
+        title: 'Masaüstü D2-30L · 30L',
+        shortLabel: '5. D2-30L',
+        heightPill: '58 cm',
+        dimsCm: '22.0 × 36.0 × 58.0',
+        birch: '18 mm (13-kat)',
+        plyCount: 13,
+        sheets: '1 plaka',
+        topology: 'Ön Slot BR (Tek Sürücü)',
+        isBLH: false,
+        estBas: 'Desk: 33.2 / 29.0 Hz',
+        bas2pi: '2π: 43.8 / 34.9 Hz',
+        character: 'En ekonomik derin masa bası · Rip 3.9 dB · PC DSP 0 TL · kaidesiz.',
+        charShort: 'Rip 3.9 dB · 0 TL DSP',
+        weight: '11.77 kg',
+        budget: '11.334 – 13.804 TL',
+        budgetShort: '11.3–13.8k TL',
+        drivers: ['SB16'],
+        hideSide: (n) => n.startsWith('P2_SIDE_RIGHT'),
+        isOuterShell: (n) => /^(P1_SIDE_LEFT|P2_SIDE_RIGHT|P3_FRONT_Flat90|P4_REAR|P5_TOP|P6_BOT)/.test(n)
+      },
+      {
+        rank: 6,
+        key: 'desktop_d2',
+        url: 'assets/desktop_d2.glb',
+        title: 'Masaüstü D2 · 19L (+6°)',
+        shortLabel: '6. D2 (+6°)',
+        heightPill: '44.5 cm*',
+        dimsCm: '22.0 × 31.5 × 44.5 (+6°)',
+        birch: '18 mm (13-kat)',
+        plyCount: 13,
+        sheets: '1 plaka',
+        topology: 'Ön Slot BR + 6° Kaide',
+        isBLH: false,
+        estBas: 'Desk: 41.1 / 35.2 Hz',
+        bas2pi: '2π: 51.4 / 42.9 Hz',
+        character: 'En kompakt! 6° kaide (49.7 cm pik) · Rip 4.4 dB · GD 9.9 ms hızlı.',
+        charShort: 'Rip 4.4 dB · 6° kaide',
+        weight: '9.60 kg',
+        budget: '11.284 – 13.704 TL',
+        budgetShort: '11.3–13.7k TL',
+        drivers: ['SB16'],
+        hideSide: (n) => n.startsWith('P2_SIDE_RIGHT') || n.startsWith('R1_RISER_RIGHT'),
+        isOuterShell: (n) => /^(P1_SIDE_LEFT|P2_SIDE_RIGHT|P3_FRONT_Flat90|P4_REAR|P5_TOP|P6_BOT)/.test(n)
+      }
+    ];
+
+    /* ── Render Cards & Master Table ── */
+    const cardsGrid = document.getElementById('cards-grid');
+    const tableBody = document.getElementById('cmp-table-body');
+
+    cardsGrid.innerHTML = LINEUP.map((m) => {
+      const drvRows = m.drivers.map((dk) => {
+        const d = DRIVER_CATALOG[dk];
+        return `
+          <div class="drv-link-row">
+            <div class="drv-link-meta">
+              <strong>${d.name}</strong>
+              <span>${d.price} · ${d.stock}</span>
+            </div>
+            <a href="${d.url}" target="_blank" rel="noopener noreferrer">${d.store} ↗</a>
+          </div>`;
+      }).join('');
+      return `
+        <article class="cmp-card">
+          <div class="cmp-card-top">
+            <div>
+              <span class="rank-badge ${m.isBLH ? 'blh' : ''}">#${m.rank} · ${m.isBLH ? 'BLH HORN' : 'BASS REFLEX / MLTL'}</span>
+              <h3 class="cmp-title">${m.title}</h3>
+              <p class="cmp-topo">${m.topology} · ${m.sheets}</p>
+            </div>
+            <span class="height-pill">${m.heightPill}</span>
+          </div>
+          <div class="kv-grid">
+            <div class="kv-box"><div class="kv-k">Ölçü (G×D×Y cm)</div><div class="kv-v">${m.dimsCm}</div></div>
+            <div class="kv-box"><div class="kv-k">Huş / Kütle</div><div class="kv-v">${m.birch} · ${m.weight}</div></div>
+            <div class="kv-box"><div class="kv-k">Est f3 / f6</div><div class="kv-v ok">${m.estBas}</div></div>
+            <div class="kv-box"><div class="kv-k">Anekoik (2π)</div><div class="kv-v">${m.bas2pi}</div></div>
+          </div>
+          <p class="cmp-char">${m.character}</p>
+          <div class="cmp-drivers">${drvRows}</div>
+          <div class="cmp-card-foot">
+            <div>
+              <span class="budget-lbl">Çift Bütçe (KDV %20)</span>
+              <span class="budget-val">${m.budget}</span>
+            </div>
+            <a class="inspect-btn" href="index.html?model=${m.key}">3D İncele →</a>
+          </div>
+        </article>`;
+    }).join('');
+
+    tableBody.innerHTML = LINEUP.map((m) => {
+      const drvLinks = m.drivers.map((dk) => {
+        const d = DRIVER_CATALOG[dk];
+        return `<a class="tbl-link" href="${d.url}" target="_blank" rel="noopener noreferrer">${d.name} ↗</a>`;
+      }).join('<br/>');
+      return `
+        <tr>
+          <td class="mono"><strong>${m.rank}</strong></td>
+          <td><strong>${m.title}</strong></td>
+          <td class="mono">${m.dimsCm}</td>
+          <td class="mono">${m.birch}</td>
+          <td>${m.topology}</td>
+          <td class="ok">${m.estBas}<br/><span style="color:var(--text-dim);font-weight:400;">${m.bas2pi}</span></td>
+          <td>${m.charShort}</td>
+          <td class="mono">${m.weight}</td>
+          <td>${drvLinks}</td>
+          <td class="mono" style="color:var(--birch);font-weight:600;">${m.budgetShort}</td>
+          <td><a class="tbl-link" href="index.html?model=${m.key}">Aç →</a></td>
+        </tr>`;
+    }).join('');
+
+    /* ── Procedural Baltic Birch PBR (shared with index.html) ── */
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return () => {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function makeBirchFacePBR(variant = 'face', maxAniso = 8) {
+      const S = 512;
+      const rand = mulberry32(variant === 'plinth' ? 9137 : (variant === 'internal' ? 5417 : 2027));
+      const base = variant === 'plinth' ? [184, 144, 93] : (variant === 'internal' ? [208, 170, 118] : [224, 194, 146]);
+      const dark = variant === 'plinth' ? [126, 88, 48] : (variant === 'internal' ? [150, 112, 66] : [170, 134, 84]);
+      const albC = document.createElement('canvas'); albC.width = S; albC.height = S;
+      const bmpC = document.createElement('canvas'); bmpC.width = S; bmpC.height = S;
+      const rghC = document.createElement('canvas'); rghC.width = S; rghC.height = S;
+      const aCtx = albC.getContext('2d');
+      const bCtx = bmpC.getContext('2d');
+      const rCtx = rghC.getContext('2d');
+      aCtx.fillStyle = `rgb(${base[0]},${base[1]},${base[2]})`;
+      aCtx.fillRect(0, 0, S, S);
+      bCtx.fillStyle = 'rgb(128,128,128)';
+      bCtx.fillRect(0, 0, S, S);
+      rCtx.fillStyle = 'rgb(148,148,148)';
+      rCtx.fillRect(0, 0, S, S);
+      for (let i = 0; i < 420; i++) {
+        const x = rand() * S;
+        const w = 1 + rand() * 3.2;
+        const alpha = 0.04 + rand() * 0.14;
+        const shade = rand() > 0.35 ? dark : [Math.min(255, base[0] + 18), Math.min(255, base[1] + 14), Math.min(255, base[2] + 10)];
+        aCtx.strokeStyle = `rgba(${shade[0]},${shade[1]},${shade[2]},${alpha.toFixed(3)})`;
+        aCtx.lineWidth = w;
+        aCtx.beginPath();
+        const phase = rand() * Math.PI * 2;
+        const amp = 1.5 + rand() * 5.0;
+        for (let y = 0; y <= S; y += 24) {
+          const px = x + Math.sin(y * 0.014 + phase) * amp;
+          if (y === 0) aCtx.moveTo(px, y); else aCtx.lineTo(px, y);
+        }
+        aCtx.stroke();
+        bCtx.strokeStyle = `rgba(98,98,98,${(alpha * 1.4).toFixed(3)})`;
+        bCtx.lineWidth = w;
+        bCtx.beginPath();
+        for (let y = 0; y <= S; y += 24) {
+          const px = x + Math.sin(y * 0.014 + phase) * amp;
+          if (y === 0) bCtx.moveTo(px, y); else bCtx.lineTo(px, y);
+        }
+        bCtx.stroke();
+      }
+      const mk = (c, isColor) => {
+        const t = new THREE.CanvasTexture(c);
+        if (isColor) t.colorSpace = THREE.SRGBColorSpace;
+        t.wrapS = t.wrapT = THREE.RepeatWrapping;
+        t.anisotropy = maxAniso;
+        return t;
+      };
+      return { map: mk(albC, true), bumpMap: mk(bmpC, false), roughnessMap: mk(rghC, false) };
+    }
+
+    function makeBirchEdgePlyPBR(plies = 13, maxAniso = 8) {
+      const W = 512, H = 512;
+      const rand = mulberry32(7717 + plies * 31);
+      const albC = document.createElement('canvas'); albC.width = W; albC.height = H;
+      const bmpC = document.createElement('canvas'); bmpC.width = W; bmpC.height = H;
+      const aCtx = albC.getContext('2d');
+      const bCtx = bmpC.getContext('2d');
+      const plyH = H / plies;
+      for (let p = 0; p < plies; p++) {
+        const y0 = p * plyH;
+        const isPale = p % 2 === 0;
+        aCtx.fillStyle = isPale ? '#e4cca3' : '#bd9362';
+        aCtx.fillRect(0, y0, W, plyH + 0.5);
+        bCtx.fillStyle = isPale ? 'rgb(142,142,142)' : 'rgb(112,112,112)';
+        bCtx.fillRect(0, y0, W, plyH + 0.5);
+        if (p > 0) {
+          aCtx.fillStyle = '#684726'; aCtx.globalAlpha = 0.88;
+          aCtx.fillRect(0, y0 - 1.2, W, 2.4); aCtx.globalAlpha = 1;
+          bCtx.fillStyle = 'rgb(70,70,70)';
+          bCtx.fillRect(0, y0 - 1.2, W, 2.4);
+        }
+      }
+      const map = new THREE.CanvasTexture(albC);
+      map.colorSpace = THREE.SRGBColorSpace;
+      map.wrapS = THREE.RepeatWrapping; map.wrapT = THREE.ClampToEdgeWrapping;
+      map.anisotropy = maxAniso;
+      const bumpMap = new THREE.CanvasTexture(bmpC);
+      bumpMap.wrapS = THREE.RepeatWrapping; bumpMap.wrapT = THREE.ClampToEdgeWrapping;
+      bumpMap.anisotropy = maxAniso;
+      return { map, bumpMap };
+    }
+
+    function makeSimpleTex(hex) {
+      const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = hex; ctx.fillRect(0, 0, 64, 64);
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      return t;
+    }
+
+    /* ── Area-weighted dominant normal pair (±nFace) builder for straight & angled BLH panels ── */
+    function buildPanelGeometry(geometry, splitBirchEdge = false, creaseAngleRad = 0.58) {
+      const nonIdx = geometry.index ? geometry.toNonIndexed() : geometry.clone();
+      const posAttr = nonIdx.attributes.position;
+      const count = posAttr.count;
+      const triCount = Math.floor(count / 3);
+      const cosLimit = Math.cos(creaseAngleRad);
+      const faceNormals = new Float32Array(triCount * 3);
+      const vA = new THREE.Vector3(), vB = new THREE.Vector3(), vC = new THREE.Vector3();
+      const cb = new THREE.Vector3(), ab = new THREE.Vector3();
+      const clusters = [];
+
+      for (let t = 0; t < triCount; t++) {
+        const i = t * 3;
+        vA.fromBufferAttribute(posAttr, i);
+        vB.fromBufferAttribute(posAttr, i + 1);
+        vC.fromBufferAttribute(posAttr, i + 2);
+        cb.subVectors(vC, vB); ab.subVectors(vA, vB);
+        cb.cross(ab);
+        const dA = cb.length();
+        const inv = dA > 1e-12 ? 1 / dA : 0;
+        const nx = cb.x * inv, ny = cb.y * inv, nz = cb.z * inv;
+        faceNormals[i] = nx; faceNormals[i + 1] = ny; faceNormals[i + 2] = nz;
+        if (dA > 1e-8) {
+          let hit = null;
+          for (let c = 0; c < clusters.length; c++) {
+            const cl = clusters[c];
+            const dot = nx * cl.nx + ny * cl.ny + nz * cl.nz;
+            if (Math.abs(dot) >= 0.985) { hit = { cl, s: dot >= 0 ? 1 : -1 }; break; }
+          }
+          if (hit) {
+            hit.cl.sx += nx * hit.s * dA; hit.cl.sy += ny * hit.s * dA; hit.cl.sz += nz * hit.s * dA;
+            hit.cl.area += dA;
+            const l = Math.hypot(hit.cl.sx, hit.cl.sy, hit.cl.sz) || 1;
+            hit.cl.nx = hit.cl.sx / l; hit.cl.ny = hit.cl.sy / l; hit.cl.nz = hit.cl.sz / l;
+          } else {
+            clusters.push({ nx, ny, nz, sx: nx * dA, sy: ny * dA, sz: nz * dA, area: dA });
+          }
+        }
+      }
+
+      const buckets = new Map();
+      const keys = new Array(count);
+      for (let i = 0; i < count; i++) {
+        const key = `${Math.round(posAttr.getX(i) * 100)},${Math.round(posAttr.getY(i) * 100)},${Math.round(posAttr.getZ(i) * 100)}`;
+        keys[i] = key;
+        let list = buckets.get(key);
+        if (!list) { list = []; buckets.set(key, list); }
+        list.push(Math.floor(i / 3));
+      }
+      const rawNormals = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        const ts = Math.floor(i / 3);
+        const nx0 = faceNormals[ts * 3], ny0 = faceNormals[ts * 3 + 1], nz0 = faceNormals[ts * 3 + 2];
+        let sx = 0, sy = 0, sz = 0;
+        const adj = buckets.get(keys[i]);
+        for (let j = 0; j < adj.length; j++) {
+          const ta = adj[j];
+          const nx = faceNormals[ta * 3], ny = faceNormals[ta * 3 + 1], nz = faceNormals[ta * 3 + 2];
+          if (nx * nx0 + ny * ny0 + nz * nz0 >= cosLimit) { sx += nx; sy += ny; sz += nz; }
+        }
+        const len = Math.hypot(sx, sy, sz) || 1;
+        rawNormals[i * 3] = sx / len; rawNormals[i * 3 + 1] = sy / len; rawNormals[i * 3 + 2] = sz / len;
+      }
+
+      let dom = clusters[0] || { nx: 1, ny: 0, nz: 0, area: 0 };
+      for (let c = 1; c < clusters.length; c++) if (clusters[c].area > dom.area) dom = clusters[c];
+      const nFace = new THREE.Vector3(dom.nx, dom.ny, dom.nz).normalize();
+      let tMin = Infinity, tMax = -Infinity;
+      for (let i = 0; i < count; i++) {
+        const pr = posAttr.getX(i) * nFace.x + posAttr.getY(i) * nFace.y + posAttr.getZ(i) * nFace.z;
+        if (pr < tMin) tMin = pr; if (pr > tMax) tMax = pr;
+      }
+      const tSpan = tMax - tMin;
+      if (!splitBirchEdge || tSpan < 6 || tSpan > 28) {
+        nonIdx.setAttribute('normal', new THREE.BufferAttribute(rawNormals, 3));
+        if (nonIdx.attributes.color) nonIdx.deleteAttribute('color');
+        return { geo: nonIdx, isSplit: false };
+      }
+
+      const isHoriz = Math.abs(nFace.z) >= 0.85;
+      const refUp = isHoriz ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 0, 1);
+      const uAxis = new THREE.Vector3().crossVectors(refUp, nFace).normalize();
+      const vAxis = new THREE.Vector3().crossVectors(nFace, uAxis).normalize();
+      const faceTris = [], edgeTris = [];
+      for (let t = 0; t < triCount; t++) {
+        const d = Math.abs(faceNormals[t * 3] * nFace.x + faceNormals[t * 3 + 1] * nFace.y + faceNormals[t * 3 + 2] * nFace.z);
+        if (d > 0.72) faceTris.push(t); else edgeTris.push(t);
+      }
+
+      const oPos = new Float32Array(count * 3), oNrm = new Float32Array(count * 3), oUv = new Float32Array(count * 2);
+      const safeSpan = Math.max(tSpan, 1);
+      const tN = new THREE.Vector3(), eT = new THREE.Vector3(), pV = new THREE.Vector3();
+      let ov = 0;
+      const writeTri = (t, isEdge) => {
+        if (isEdge) {
+          tN.set(faceNormals[t * 3], faceNormals[t * 3 + 1], faceNormals[t * 3 + 2]);
+          eT.crossVectors(nFace, tN);
+          if (eT.lengthSq() < 1e-6) eT.copy(uAxis); else eT.normalize();
+        }
+        for (let k = 0; k < 3; k++) {
+          const sv = t * 3 + k;
+          pV.set(posAttr.getX(sv), posAttr.getY(sv), posAttr.getZ(sv));
+          oPos[ov * 3] = pV.x; oPos[ov * 3 + 1] = pV.y; oPos[ov * 3 + 2] = pV.z;
+          oNrm[ov * 3] = rawNormals[sv * 3]; oNrm[ov * 3 + 1] = rawNormals[sv * 3 + 1]; oNrm[ov * 3 + 2] = rawNormals[sv * 3 + 2];
+          if (!isEdge) {
+            oUv[ov * 2] = pV.dot(uAxis) / 460;
+            oUv[ov * 2 + 1] = pV.dot(vAxis) / (isHoriz ? 460 : 920);
+          } else {
+            oUv[ov * 2] = pV.dot(eT) / 260;
+            oUv[ov * 2 + 1] = Math.max(0, Math.min(1, (pV.dot(nFace) - tMin) / safeSpan));
+          }
+          ov++;
+        }
+      };
+      faceTris.forEach((t) => writeTri(t, false));
+      edgeTris.forEach((t) => writeTri(t, true));
+      const out = new THREE.BufferGeometry();
+      out.setAttribute('position', new THREE.BufferAttribute(oPos, 3));
+      out.setAttribute('normal', new THREE.BufferAttribute(oNrm, 3));
+      out.setAttribute('uv', new THREE.BufferAttribute(oUv, 2));
+      out.clearGroups();
+      if (faceTris.length) out.addGroup(0, faceTris.length * 3, 0);
+      if (edgeTris.length) out.addGroup(faceTris.length * 3, edgeTris.length * 3, 1);
+      nonIdx.dispose();
+      return { geo: out, isSplit: true };
+    }
+
+    function stripPairPrefix(name) {
+      return name.replace(/^(SOL_|SAG_)/, '');
+    }
+
+    function classifyBirchTone(nodeName) {
+      const n = stripPairPrefix(nodeName);
+      if (n.includes('Bolts') || n.includes('Screws')) return null;
+      if (
+        n.startsWith('P1_LEFT') || n.startsWith('P2_RIGHT') ||
+        n.startsWith('P3_FRONT') || n.startsWith('P4_BACK') || n.startsWith('P_XO_HATCH') ||
+        n.startsWith('P1_SIDE_OUTER') || n.startsWith('P2_SIDE_INNER') ||
+        n.startsWith('P1_SIDE_LEFT') || n.startsWith('P2_SIDE_RIGHT') ||
+        n.startsWith('P3_FRONT_Flat90') || n.startsWith('P4_REAR') ||
+        n.startsWith('P5_TOP') || n.startsWith('P6_BOT') ||
+        n.includes('P11_XO_HATCH') || n.includes('P9_XO_HATCH') || n.includes('P9_TERM_PLATE')
+      ) return 'face';
+      if (n.startsWith('R1_RISER_') || n.startsWith('R2_RISER_')) return 'plinth';
+      if (
+        n.startsWith('P7_CHAMBER_FLOOR') || n.startsWith('P8_CHAMBER_BACK') ||
+        n.startsWith('P9_HORN_DIV1') || n.startsWith('P10_HORN_DIV2') ||
+        n.startsWith('P11_XO_REFLECTOR') || n.startsWith('P12_THROAT_LID') ||
+        n.startsWith('P8_UDIV') || n.startsWith('P9_PORT_SHELF') ||
+        n.startsWith('P7_BRACE') || n.startsWith('P8_PORT_SHELF') ||
+        n.startsWith('P10_TERM_RING') || n.startsWith('P10_HATCH_RING') ||
+        n.startsWith('P10_BRACE_R1') || n.startsWith('P12_HATCH_RING') || n.startsWith('P13_TIE_RIB_L2')
+      ) return 'internal';
+      return null;
+    }
+
+    /* ── Three.js Scene Setup ── */
+    const container = document.getElementById('compare-canvas');
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(container.clientWidth || window.innerWidth, container.clientHeight || 520);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.localClippingEnabled = true;
+    container.appendChild(renderer.domElement);
+
+    const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy() || 4, 16);
+    const birchFacePBR = makeBirchFacePBR('face', maxAniso);
+    const birchInternalPBR = makeBirchFacePBR('internal', maxAniso);
+    const birchPlinthPBR = makeBirchFacePBR('plinth', maxAniso);
+    const birchEdgePBRMap = {
+      11: makeBirchEdgePlyPBR(11, maxAniso),
+      13: makeBirchEdgePlyPBR(13, maxAniso)
+    };
+    const simpleFaceTex = makeSimpleTex('#e6cda4');
+    const simpleIntTex = makeSimpleTex('#cfac7c');
+    const simplePlinthTex = makeSimpleTex('#b88f5c');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0f131a);
+    scene.fog = new THREE.Fog(0x0f131a, 5.5, 14.0);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const roomEnv = new RoomEnvironment();
+    scene.environment = pmrem.fromScene(roomEnv, 0.04).texture;
+    roomEnv.dispose(); pmrem.dispose();
+    scene.environmentIntensity = 0.68;
+
+    const camera = new THREE.PerspectiveCamera(34, (container.clientWidth || 1) / (container.clientHeight || 1), 0.05, 30);
+    camera.position.set(0, 0.72, 3.6);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.minDistance = 0.6;
+    controls.maxDistance = 10.0;
+    controls.target.set(0, 0.56, -0.18);
+
+    // Warm studio 3-point lighting
+    scene.add(new THREE.HemisphereLight(0xf3f6fc, 0x262c38, 0.85));
+    const keyLight = new THREE.DirectionalLight(0xfff1dc, 2.0);
+    keyLight.position.set(2.4, 3.2, 3.1);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.left = -2.2; keyLight.shadow.camera.right = 2.2;
+    keyLight.shadow.camera.top = 2.0; keyLight.shadow.camera.bottom = -1.0;
+    keyLight.shadow.bias = -0.0005;
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xc2d9f8, 0.85);
+    fillLight.position.set(-2.6, 1.8, 1.8);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0xffdca8, 0.75);
+    rimLight.position.set(0.4, 1.9, -2.8);
+    scene.add(rimLight);
+
+    // Floor & subtle cm height grid
+    const floorMat = new THREE.MeshStandardMaterial({ color: 0x10141c, roughness: 0.92, metalness: 0.05 });
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 10), floorMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -0.0008;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    const grid = new THREE.GridHelper(6, 30, 0x2a3342, 0x1a202b);
+    grid.position.y = 0;
+    scene.add(grid);
+
+    // Shared Y-depth clip plane (slices ALL 6 models from front to rear together!)
+    const globalYPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 10);
+
+    function createMatBundle(nodeName, clipPlanes, cfg) {
+      const n = stripPairPrefix(nodeName);
+      const isOuter = cfg.isOuterShell(nodeName);
+      const tone = classifyBirchTone(nodeName);
+      const baseOpts = { side: THREE.DoubleSide, clipShadows: true, clippingPlanes: clipPlanes };
+      if (tone) {
+        const pbr = tone === 'plinth' ? birchPlinthPBR : (tone === 'internal' ? birchInternalPBR : birchFacePBR);
+        const edgePbr = birchEdgePBRMap[cfg.plyCount] || birchEdgePBRMap[13];
+        const sTex = tone === 'plinth' ? simplePlinthTex : (tone === 'internal' ? simpleIntTex : simpleFaceTex);
+        const faceMat = new THREE.MeshStandardMaterial({
+          ...baseOpts, color: 0xffffff, map: pbr.map, bumpMap: pbr.bumpMap,
+          bumpScale: 0.0022, roughnessMap: pbr.roughnessMap, roughness: 1.0, metalness: 0.02
+        });
+        faceMat.userData = { isOuterWall: isOuter };
+        const edgeMat = new THREE.MeshStandardMaterial({
+          ...baseOpts, color: 0xffffff, map: edgePbr.map, bumpMap: edgePbr.bumpMap,
+          bumpScale: 0.0030, roughness: 0.68, metalness: 0.02
+        });
+        edgeMat.userData = { isOuterWall: isOuter };
+        const simpleMat = new THREE.MeshStandardMaterial({
+          ...baseOpts, color: tone === 'plinth' ? 0xd9bf96 : (tone === 'internal' ? 0xe6cda6 : 0xf0dbb7),
+          map: sTex, roughness: 0.60, metalness: 0.02
+        });
+        simpleMat.userData = { isOuterWall: isOuter };
+        return { isBirch: true, splitEdge: true, pbrMats: [faceMat, edgeMat], simpleMat, allMats: [faceMat, edgeMat, simpleMat] };
+      }
+
+      let mat;
+      if (n.includes('Brass') || n.includes('Feet_Brass')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xd9ab48, roughness: 0.25, metalness: 0.90 });
+      else if (n.includes('Copper') || n.includes('OptBSC_Coil')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xd46c37, roughness: 0.26, metalness: 0.90 });
+      else if (n.includes('Post_Red') || n.includes('Binding_Post_Red') || n.includes('BindingPost_Red')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xc22a2d, roughness: 0.40, metalness: 0.12 });
+      else if (n.includes('Post_Black') || n.includes('Binding_Post_Black') || n.includes('BindingPost_Black')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x16181c, roughness: 0.84, metalness: 0.03 });
+      else if (n.includes('IronCore')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x525a66, roughness: 0.42, metalness: 0.86 });
+      else if (n.includes('Caps_100uF_47uF')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x265694, roughness: 0.44, metalness: 0.14 });
+      else if (n.includes('Res_22Ohm_20W')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xe5e7eb, roughness: 0.78, metalness: 0.04 });
+      else if (n.includes('Res_Standoffs') || n.includes('M4_Bolts') || n.includes('Bolts') || n.includes('Screws') || n.includes('Terminals')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xc2c8d2, roughness: 0.30, metalness: 0.90 });
+      else if (n.includes('Al_Cone')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xcfd5dd, roughness: 0.28, metalness: 0.78 });
+      else if (n.includes('Coax_TrimRing')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x2a2f38, roughness: 0.32, metalness: 0.72 });
+      else if (n.includes('Coax_Waveguide')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x1a1d23, roughness: 0.44, metalness: 0.32 });
+      else if (n.includes('Coax_Dome')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x16181e, roughness: 0.56, metalness: 0.08 });
+      else if (n.includes('SteelPlates')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x3b414c, roughness: 0.36, metalness: 0.84 });
+      else if (n.includes('Magnet')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x23262d, roughness: 0.62, metalness: 0.32 });
+      else if (n.includes('PhasePlug')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x282c34, roughness: 0.28, metalness: 0.68 });
+      else if (n.includes('DustCap')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x202227, roughness: 0.88, metalness: 0.03 });
+      else if (n.includes('Surround') || n.includes('Rubber') || n.includes('Sorbothane')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x16181c, roughness: 0.84, metalness: 0.03 });
+      else if (n.includes('Whizzer')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x4f4a44, roughness: 0.92, metalness: 0.01 });
+      else if (n.includes('Cone')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x36332f, roughness: 0.90, metalness: 0.02 });
+      else if (n.includes('Flange_Basket') || n.includes('Basket_Rear') || n.includes('Flange') || n.includes('Frame') || n.includes('Terminal_Cup_Plate')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x1c1f24, roughness: 0.42, metalness: 0.62 });
+      else if (n.includes('Crossover_PCB')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x2c5a39, roughness: 0.62, metalness: 0.08 });
+      else if (n.includes('Coil_Bobbin_Flanges')) mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x1e2127, roughness: 0.65, metalness: 0.05 });
+      else mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x9aa2b0, roughness: 0.55, metalness: 0.15 });
+      mat.userData = { isOuterWall: isOuter };
+      return { isBirch: false, splitEdge: false, pbrMats: mat, simpleMat: mat, allMats: [mat] };
+    }
+
+    function addHeightRuler(totalWidth) {
+      const group = new THREE.Group();
+      const halfW = totalWidth * 0.5 + 0.16;
+      const zBack = -0.52;
+      const marks = [0, 25, 50, 75, 100, 125];
+      marks.forEach((cm) => {
+        const y = cm * 0.01;
+        const pts = [new THREE.Vector3(-halfW, y, zBack), new THREE.Vector3(halfW, y, zBack)];
+        const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
+        const lineMat = new THREE.LineBasicMaterial({ color: cm === 100 || cm === 50 ? 0x3b4d66 : 0x202a38, transparent: true, opacity: 0.75 });
+        group.add(new THREE.Line(lineGeo, lineMat));
+
+        const c = document.createElement('canvas'); c.width = 160; c.height = 48;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#9aa3b2';
+        ctx.font = '600 26px JetBrains Mono, monospace';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${cm} cm`, 148, 24);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+        sp.scale.set(0.18, 0.054, 1);
+        sp.position.set(-halfW - 0.10, y, zBack);
+        group.add(sp);
+      });
+      scene.add(group);
+    }
+
+    const loader = new GLTFLoader();
+    const rigs = [];
+    const labelsLayer = document.getElementById('labels-layer');
+    const loaderOverlay = document.getElementById('loader-overlay');
+    const loaderSub = document.getElementById('loader-sub');
+
+    const state = {
+      mode: 'exterior',
+      yMm: 460,
+      birchPBR: true
+    };
+
+    function applyState() {
+      const isSideCut = state.mode === 'sidecut';
+      const isCenterX = state.mode === 'center_x';
+      const isXray = state.mode === 'xray';
+      const yActive = state.yMm < 458;
+
+      globalYPlane.constant = yActive ? (-state.yMm * 0.001) : 10;
+
+      rigs.forEach((rig) => {
+        // Per-speaker local X centerline clip when Center X mode is active
+        rig.localXPlane.constant = isCenterX ? rig.centerWorldX : 10;
+        rig.meshes.forEach((m) => {
+          m.visible = !(isSideCut && rig.cfg.hideSide(m.userData.nodeName));
+          m.material = state.birchPBR ? m.userData.pbrMat : m.userData.simpleMat;
+        });
+        rig.outerMats.forEach((mat) => {
+          mat.transparent = isXray;
+          mat.opacity = isXray ? 0.20 : 1.0;
+          mat.depthWrite = !isXray;
+          mat.needsUpdate = true;
+        });
+      });
+    }
+
+    let camAnim = null;
+    function flyCam(pos, target, dur = 480) {
+      camAnim = {
+        fromPos: camera.position.clone(),
+        toPos: new THREE.Vector3(...pos),
+        fromTarget: controls.target.clone(),
+        toTarget: new THREE.Vector3(...target),
+        start: performance.now(),
+        dur
+      };
+    }
+
+    function applyCamPreset(key) {
+      if (key === 'front') flyCam([0, 0.72, 3.65], [0, 0.54, -0.18]);
+      else if (key === 'iso') flyCam([2.15, 1.38, 2.85], [0, 0.52, -0.18]);
+      else if (key === 'side') flyCam([2.65, 0.68, 0.55], [0.15, 0.52, -0.18]);
+      else if (key === 'top') flyCam([0, 3.85, 0.35], [0, 0.15, -0.22]);
+    }
+
+    // Load ALL 6 GLBs in parallel, then arrange strictly largest → smallest on shared floor & front plane
+    let loadedCount = 0;
+    Promise.all(LINEUP.map((cfg) => new Promise((resolve, reject) => {
+      loader.load(cfg.url, (gltf) => {
+        loadedCount++;
+        loaderSub.textContent = `${loadedCount} / ${LINEUP.length} hazır (${cfg.shortLabel})`;
+        resolve({ cfg, gltf });
+      }, undefined, reject);
+    }))).then((results) => {
+      const GAP_M = 0.14; // 140 mm gap between adjacent cabinets
+      const tempRigs = results.map(({ cfg, gltf }) => {
+        const localXPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 10);
+        const clipPlanes = [localXPlane, globalYPlane];
+        const root = gltf.scene;
+        root.rotation.x = -Math.PI / 2;
+        root.scale.setScalar(0.001);
+        root.updateMatrixWorld(true);
+
+        const meshes = [];
+        const outerMats = [];
+        root.traverse((obj) => {
+          if (!obj.isMesh) return;
+          const name = obj.name || (obj.parent ? obj.parent.name : '');
+          const bundle = createMatBundle(name, clipPlanes, cfg);
+          const oldGeo = obj.geometry;
+          const built = buildPanelGeometry(oldGeo, bundle.splitEdge, 0.58);
+          obj.geometry = built.geo;
+          if (oldGeo && oldGeo !== obj.geometry) oldGeo.dispose();
+          if (obj.material) {
+            if (Array.isArray(obj.material)) obj.material.forEach((m) => m.dispose());
+            else obj.material.dispose();
+          }
+          obj.userData.nodeName = name;
+          obj.userData.pbrMat = built.isSplit ? bundle.pbrMats : (Array.isArray(bundle.pbrMats) ? bundle.pbrMats[0] : bundle.pbrMats);
+          obj.userData.simpleMat = bundle.simpleMat;
+          obj.material = obj.userData.pbrMat;
+          obj.castShadow = true;
+          obj.receiveShadow = true;
+          meshes.push(obj);
+          bundle.allMats.forEach((mat) => {
+            if (mat.userData.isOuterWall) outerMats.push(mat);
+          });
+        });
+
+        // Compute real Box3 dimensions in world meters
+        const rawBox = new THREE.Box3().setFromObject(root);
+        const wrapper = new THREE.Group();
+        wrapper.add(root);
+        // Align cabinet floor to Y=0 and front plane (max Z in Three.js after Rx(-90°)) to Z=0
+        root.position.y -= rawBox.min.y;
+        root.position.z -= rawBox.max.z;
+        root.position.x -= rawBox.min.x;
+        const size = new THREE.Vector3();
+        rawBox.getSize(size);
+        return { cfg, wrapper, size, localXPlane, meshes, outerMats };
+      });
+
+      // Compute centered total span across all 6 cabinets
+      const totalW = tempRigs.reduce((acc, r) => acc + r.size.x, 0) + GAP_M * (tempRigs.length - 1);
+      let cursorX = -totalW * 0.5;
+
+      tempRigs.forEach((r) => {
+        r.wrapper.position.x = cursorX;
+        r.centerWorldX = cursorX + r.size.x * 0.5;
+        scene.add(r.wrapper);
+
+        const el = document.createElement('a');
+        el.className = 'spk-label';
+        el.href = `index.html?model=${r.cfg.key}`;
+        el.innerHTML = `<span>${r.cfg.shortLabel}</span><span class="lbl-h">${r.cfg.heightPill}</span>`;
+        labelsLayer.appendChild(el);
+
+        r.labelEl = el;
+        r.anchorTop = new THREE.Vector3(r.centerWorldX, r.size.y + 0.05, -0.02);
+        rigs.push(r);
+        cursorX += r.size.x + GAP_M;
+      });
+
+      addHeightRuler(totalW);
+      applyState();
+      loaderOverlay.classList.add('hidden');
+    }).catch((err) => {
+      console.error('compare.html GLB load failed:', err);
+      loaderSub.textContent = 'Yükleme hatası: Lütfen yerel sunucu veya GitHub Pages üzerinden açın.';
+    });
+
+    /* ── Controls Wiring ── */
+    document.querySelectorAll('[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+        applyState();
+        if (state.mode === 'sidecut' || state.mode === 'center_x') applyCamPreset('iso');
+      });
+    });
+
+    const ySlider = document.getElementById('global-y-slider');
+    const yVal = document.getElementById('global-y-val');
+    ySlider.addEventListener('input', () => {
+      state.yMm = Number(ySlider.value);
+      yVal.textContent = state.yMm >= 458 ? 'Kapalı' : `${state.yMm} mm`;
+      applyState();
+    });
+    document.getElementById('btn-reset-y').addEventListener('click', () => {
+      ySlider.value = '460';
+      state.yMm = 460;
+      yVal.textContent = 'Kapalı';
+      applyState();
+    });
+
+    document.querySelectorAll('[data-cam]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-cam]').forEach((b) => b.classList.toggle('active-blue', b === btn));
+        applyCamPreset(btn.dataset.cam);
+      });
+    });
+
+    const pbrBtn = document.getElementById('btn-pbr-toggle');
+    pbrBtn.addEventListener('click', () => {
+      state.birchPBR = !state.birchPBR;
+      pbrBtn.classList.toggle('active', state.birchPBR);
+      applyState();
+    });
+
+    controls.addEventListener('start', () => { camAnim = null; });
+
+    function handleResize() {
+      const w = container.clientWidth || window.innerWidth;
+      const h = container.clientHeight || 500;
+      camera.aspect = w / Math.max(h, 1);
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+    window.addEventListener('resize', handleResize);
+    if (window.ResizeObserver) new ResizeObserver(handleResize).observe(container);
+
+    const projVec = new THREE.Vector3();
+    function updateLabels() {
+      const w = container.clientWidth || window.innerWidth;
+      const h = container.clientHeight || 500;
+      rigs.forEach((r) => {
+        projVec.copy(r.anchorTop).project(camera);
+        if (projVec.z > 1 || projVec.z < -1) {
+          r.labelEl.style.display = 'none';
+          return;
+        }
+        const x = (projVec.x * 0.5 + 0.5) * w;
+        const y = (-projVec.y * 0.5 + 0.5) * h;
+        r.labelEl.style.display = 'flex';
+        r.labelEl.style.left = `${x}px`;
+        r.labelEl.style.top = `${y}px`;
+      });
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (camAnim) {
+        const u = Math.min((performance.now() - camAnim.start) / camAnim.dur, 1);
+        const e = 1 - Math.pow(1 - u, 3);
+        camera.position.lerpVectors(camAnim.fromPos, camAnim.toPos, e);
+        controls.target.lerpVectors(camAnim.fromTarget, camAnim.toTarget, e);
+        if (u >= 1) camAnim = null;
+      }
+      controls.update();
+      renderer.render(scene, camera);
+      updateLabels();
+    }
+    animate();
+  </script>
+</body>
+</html>

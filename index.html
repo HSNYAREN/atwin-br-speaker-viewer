@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hoparlör 3D &amp; Kesit İnceleyici — Salon S3 &amp; Masaüstü (4 Model)</title>
-  <meta name="description" content="Salon S3 Alt 3B, Masaüstü D2, D2-30L ve Mini-FAST (18mm 13-kat Baltık Huş) için interaktif 3D model, canlı kesit, gerçekçi 13-kat huş PBR, canlı TR sürücü mağaza linkleri ve CNC/CAD indirme merkezi." />
+  <title>Hoparlör 3D &amp; Kesit İnceleyici — Salon S3, BLH &amp; Masaüstü (6 Model)</title>
+  <meta name="description" content="Salon S3 Alt 3B, BLH Salon B4 (SB17C), BLH Masaüstü B3 (SB15C), Masaüstü Mini-FAST, D2-30L ve D2 (15/18mm Baltık Huş) için interaktif 3D model, canlı kesit, 11/13-kat huş PBR, canlı Extreme Audio sürücü linkleri ve CNC/CAD indirme merkezi." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -194,6 +194,36 @@
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.025);
       white-space: nowrap;
+    }
+
+    .compare-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      color: #0b0e13;
+      background: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 100%);
+      padding: 6px 11px;
+      border-radius: 7px;
+      white-space: nowrap;
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.28);
+      transition: filter 0.14s ease, transform 0.14s ease;
+    }
+
+    .compare-link-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .model-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border-strong);
+      margin: 0 2px;
+      flex-shrink: 0;
     }
 
     /* ── Main App Views ── */
@@ -1281,6 +1311,7 @@
     </nav>
 
     <div class="topbar-right">
+      <a class="compare-link-btn" href="compare.html">Tümünü Kıyasla (Büyük → Küçük) ↗</a>
       <span class="repo-badge" id="topbar-badge">18 mm Huş · Düz 90° Kenar</span>
       <button class="drawer-toggle" id="btn-drawer-toggle" type="button" aria-label="Kontrol Panelini Aç/Kapat">
         <span>Kontroller</span>
@@ -1291,12 +1322,15 @@
   <!-- ── Tab 1: 3D & Live Cross-Section Viewer ── -->
   <main class="view-panel active" id="view-3d">
     <div id="canvas-container">
-      <!-- 4-Tab Model Switcher -->
+      <!-- 6-Tab Model Switcher (strictly largest → smallest) -->
       <div class="model-bar" role="tablist" aria-label="Model Seçimi">
-        <button class="model-tab-btn active" data-model="s3_left" role="tab" aria-selected="true" type="button">S3 Alt 3B · Salon</button>
-        <button class="model-tab-btn" data-model="desktop_d2" role="tab" aria-selected="false" type="button">Masaüstü D2 · 19L</button>
-        <button class="model-tab-btn" data-model="desktop_d2_30l" role="tab" aria-selected="false" type="button">Masaüstü D2-30L · 30L</button>
-        <button class="model-tab-btn" data-model="desktop_minifast" role="tab" aria-selected="false" type="button">Masaüstü Mini-FAST</button>
+        <button class="model-tab-btn active" data-model="s3_left" role="tab" aria-selected="true" type="button">S3 Alt 3B · 122 cm</button>
+        <button class="model-tab-btn" data-model="blh_b4" role="tab" aria-selected="false" type="button">BLH Salon · B4 (114 cm)</button>
+        <span class="model-divider" aria-hidden="true"></span>
+        <button class="model-tab-btn" data-model="blh_b3" role="tab" aria-selected="false" type="button">BLH Masaüstü · B3 (66 cm)</button>
+        <button class="model-tab-btn" data-model="desktop_minifast" role="tab" aria-selected="false" type="button">Mini-FAST · 65 cm</button>
+        <button class="model-tab-btn" data-model="desktop_d2_30l" role="tab" aria-selected="false" type="button">D2-30L · 58 cm</button>
+        <button class="model-tab-btn" data-model="desktop_d2" role="tab" aria-selected="false" type="button">D2 · 19L (+6°)</button>
       </div>
 
       <!-- Loading Overlay -->
@@ -1354,7 +1388,7 @@
         <div class="arch-mini" id="drawer-summary-grid"></div>
       </section>
 
-      <!-- Live TR Driver Store Links (Mandatory on all 4 models) -->
+      <!-- Live TR Driver Store Links (Mandatory on all 6 models) -->
       <section class="section-card" id="driver-links-card">
         <div class="section-head">
           <span class="section-label">Kullanılan Sürücü &amp; Canlı Mağaza Linkleri</span>
@@ -1469,7 +1503,7 @@
           <span class="section-label">Sahne Yardımcıları</span>
         </div>
         <label class="toggle-row">
-          <span>Gerçekçi Baltık Huş (13-Kat)</span>
+          <span>Gerçekçi Baltık Huş (11/13-Kat)</span>
           <input type="checkbox" id="toggle-birch-pbr" checked />
         </label>
         <label class="toggle-row">
@@ -1505,10 +1539,13 @@
             <h1>2D Kesit &amp; CNC Pafta Galerisi</h1>
             <p>Tam çözünürlükte incelemek için herhangi bir paftaya tıklayın (klavye: ← / → / Esc).</p>
           </div>
-          <span class="repo-badge">8 Teknik Pafta · 4 Model</span>
+          <span class="repo-badge">10 Teknik Pafta · 6 Model</span>
         </div>
 
-        <h2 class="group-heading first">Salon S3 FAST — Alt 3B (220×424×1220 mm) <span class="pill-inline">2 Plaka Ayna Çift</span></h2>
+        <h2 class="group-heading first">BLH Salon B4 (SB17C · 114 cm) &amp; BLH Masaüstü B3 (SB15C · 66 cm) <span class="pill-inline">3-Geçişli Saf Huş Horn · 0 3D Port</span></h2>
+        <div class="gallery-grid" id="gallery-grid-blh"></div>
+
+        <h2 class="group-heading">Salon S3 FAST — Alt 3B (220×424×1220 mm) <span class="pill-inline">2 Plaka Ayna Çift</span></h2>
         <div class="gallery-grid" id="gallery-grid-s3"></div>
 
         <h2 class="group-heading">Masaüstü D2★ — SB16FRPC25-7 (220×315×445 mm + 6° Kaide) <span class="pill-inline">1 Plaka · 28 Parça</span></h2>
@@ -1535,7 +1572,43 @@
           <span class="repo-badge">Doğrulanmış Dosya Boyutları</span>
         </div>
 
-        <h2 class="group-heading first">Salon S3 FAST — Alt 3B (220×424×1220 mm) <span class="pill-inline">27,439–33,173 TL / Çift · 2 Plaka</span></h2>
+        <h2 class="group-heading first">Back-Loaded Horn (BLH) — B4 Salon (SB17C · 18 mm) &amp; B3 Masaüstü (SB15C · 15 mm) <span class="pill-inline">Saf Huş Katlı Horn · 2-Yol Koaks</span></h2>
+        <div class="dl-grid" id="dl-grid-blh"></div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Model (BLH)</th>
+                <th>Huş / Plaka</th>
+                <th>Dış Ölçü (G×D×Y)</th>
+                <th>V_c / L_h / Ağız</th>
+                <th>2π &amp; Est f3/f6 · Honk</th>
+                <th>Kütle / Çift Bütçe (KDV %20)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>B4</strong> · SB17BAC35-8-COAX</td>
+                <td class="mono">18mm (13-kat) · 2 Plaka</td>
+                <td class="mono">250×440×1140 mm</td>
+                <td class="mono">4.46 L · 2.77 m · 700 cm²</td>
+                <td class="ok">Room: 33.3 / 29.1 Hz (2π 38.0) · 26.3 dB</td>
+                <td class="mono">27.94 kg · 35,634 – 41,034 TL</td>
+              </tr>
+              <tr>
+                <td><strong>B3</strong> · SB15BAC30-8-COAX</td>
+                <td class="mono">15mm (11-kat) · 1 Plaka</td>
+                <td class="mono">210×360×660 mm</td>
+                <td class="mono">3.58 L · 1.44 m · 340 cm²</td>
+                <td class="ok">Desk: 47.0 / 41.8 Hz (2π 54.1) · 35.3 dB</td>
+                <td class="mono">12.48 kg · 27,334 – 31,834 TL</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="group-heading">Salon S3 FAST — Alt 3B (220×424×1220 mm) <span class="pill-inline">27,439–33,173 TL / Çift · 2 Plaka</span></h2>
         <div class="dl-grid" id="dl-grid-s3"></div>
 
         <div class="spec-table-wrap">
@@ -1787,7 +1860,7 @@
      *   • Z slice at val_mm: flip=false → (0,-1,0), +val*0.001 | flip=true → (0,+1,0), -val*0.001
      * ========================================================================= */
 
-    /* ── Verified Live TR Driver Store Links (shared across all 4 models) ── */
+    /* ── Verified Live TR Driver Store Links (shared across all 6 models) ── */
     const DRIVER_CATALOG = {
       SB16: {
         name: 'SB Acoustics SB16FRPC25-7',
@@ -1803,6 +1876,22 @@
         stock: 'Stok: qty=11',
         store: 'Extreme Audio',
         url: 'https://extreme-audio.com/sb-acoustics-sb20pfcr30-8-kagit-woofer',
+        optional: false
+      },
+      SB17C: {
+        name: 'SB Acoustics SB17BAC35-8-COAX',
+        price: '11.057,48 TL/ad',
+        stock: 'Stok: qty=4 (2-yol XO)',
+        store: 'Extreme Audio',
+        url: 'https://extreme-audio.com/sb-acoustic-6-sb17bac35-8-coax-aluminum-driver',
+        optional: false
+      },
+      SB15C: {
+        name: 'SB Acoustics SB15BAC30-8-COAX',
+        price: '9.524,76 TL/ad',
+        stock: 'Stok: qty=8 (2-yol XO)',
+        store: 'Extreme Audio',
+        url: 'https://extreme-audio.com/sb-acoustic-5-sb15bac30-8-coax-aluminum-driver',
         optional: false
       }
     };
@@ -2020,6 +2109,114 @@
         detailView: { pos: [0.68, 0.28, 0.42], target: [0.11, 0.16, -0.20] },
         upperView: { pos: [0.62, 0.56, 0.10], target: [0.11, 0.52, -0.19] },
         lowerView: { pos: [0.68, 0.18, 0.02], target: [0.11, 0.10, -0.20] }
+      },
+      blh_b4: {
+        key: 'blh_b4',
+        plyCount: 13,
+        url: 'assets/blh_b4_salon_sb17c.glb',
+        drivers: [{ ref: 'SB17C', qtyPair: '2 ad/çift' }],
+        topbarSub: 'BLH Salon B4 · SB17C · 250×440×1140 · 18mm (13-kat)',
+        topbarBadge: '3-Geçişli Huş Horn · 2.77 m · 2 Plaka',
+        hudTitle: 'BLH Salon · B4 (SB17C)',
+        hudPill: '18mm 13-Kat · 0 Port',
+        hudStats: [
+          ['Ölçü', '250×440×1140'],
+          ['Kütle', '27.94 kg'],
+          ['V_c / St', '4.46 L / 57.8 cm²'],
+          ['L_h / Ağız', '2.77 m / 700 cm²'],
+          ['Oda Bas', '33.3/29.1 Hz'],
+          ['Honk', '26.3 dB']
+        ],
+        summaryLabel: 'BLH Salon B4 · SB17C (18mm)',
+        summaryChips: [
+          ['Sürücü', 'SB17BAC35-8-COAX'],
+          ['2π f3 / f6', '38.0 / 34.0 Hz'],
+          ['SPL 60/50/40', '102/100/102 dB'],
+          ['Üst / Arka Pay', '38.0 / 38.1 mm'],
+          ['2 Plaka CNC', '26 parça (SOL+SAĞ)'],
+          ['Çift Bütçe', '35.6–41.0k TL']
+        ],
+        presetLabels: {
+          cutaway: 'Sağ Yan Açık',
+          center_x: 'Kesit X=125',
+          plan_z: 'Plan Z=1016',
+          upper_cut: 'SB17C & Boğaz',
+          lower_cut: 'Horn Ağzı & XO',
+          detailCam: 'Horn Kesit'
+        },
+        earZ: 1016,
+        earLabel: 'SB17C Ekseni Barı (Z = 1016 mm)',
+        earText: 'SB17BAC35-8-COAX Ekseni · Z = 1016 mm (38 mm üst pay)',
+        flowText: '3-Geçişli Saf Huş BLH: Vc=4.46 L → St=57.8 cm² → Lh=2.774 m → Sm=699.8 cm²',
+        explodeNote: 'P9/P10 eğimli horn bölmeleri & P11 45° reflektör ayrışır',
+        coordNote: 'CAD Z-UP mm (250×440×1140 mm, 18 mm 13-kat huş). Eğimli horn bölmeleri yerel normal ekseninde 13-kat kenarlıdır.',
+        defaultClip: { x: 125, y: 220, z: 1016 },
+        arrows: [
+          { s: [125, 110, 960], e: [125, 398, 955], c: 0x38bdf8 },
+          { s: [125, 398, 920], e: [125, 290, 140], c: 0x7dd3fc },
+          { s: [125, 240, 110], e: [125, 185, 840], c: 0x34d399 },
+          { s: [125, 130, 820], e: [125, 100, 175], c: 0x34d399 },
+          { s: [125, 100, 175], e: [125, -45, 175], c: 0x34d399 }
+        ],
+        hideOnCutaway: (n) => n.startsWith('P2_RIGHT'),
+        isOuterShell: (n) => /^(P1_LEFT|P2_RIGHT|P3_FRONT|P4_BACK|P5_TOP|P6_BOT)/.test(n),
+        detailView: { pos: [1.05, 0.45, 0.72], target: [0.125, 0.34, -0.22] },
+        upperView: { pos: [0.78, 1.02, 0.14], target: [0.125, 0.96, -0.20] },
+        lowerView: { pos: [0.92, 0.28, 0.16], target: [0.125, 0.19, -0.20] }
+      },
+      blh_b3: {
+        key: 'blh_b3',
+        plyCount: 11,
+        url: 'assets/blh_b3_desktop_sb15c.glb',
+        drivers: [{ ref: 'SB15C', qtyPair: '2 ad/çift' }],
+        topbarSub: 'BLH Masaüstü B3 · SB15C · 210×360×660 · 15mm (11-kat)',
+        topbarBadge: '3-Geçişli Huş Horn · 1.44 m · 1 Plaka',
+        hudTitle: 'BLH Masaüstü · B3 (SB15C)',
+        hudPill: '15mm 11-Kat · 0 Port',
+        hudStats: [
+          ['Ölçü', '210×360×660'],
+          ['Kütle', '12.48 kg'],
+          ['V_c / St', '3.58 L / 41.4 cm²'],
+          ['L_h / Ağız', '1.44 m / 340 cm²'],
+          ['Masa Bas', '47.0/41.8 Hz'],
+          ['Honk', '35.3 dB']
+        ],
+        summaryLabel: 'BLH Masaüstü B3 · SB15C (15mm)',
+        summaryChips: [
+          ['Sürücü', 'SB15BAC30-8-COAX'],
+          ['2π f3 / f6', '54.1 / 48.3 Hz'],
+          ['SPL 60/50/40', '115/107/94 dB'],
+          ['Üst / Arka Pay', '32.5 / 35.4 mm'],
+          ['1 Plaka CNC', '26 parça (%67.9)'],
+          ['Çift Bütçe', '27.3–31.8k TL']
+        ],
+        presetLabels: {
+          cutaway: 'Sağ Yan Açık',
+          center_x: 'Kesit X=105',
+          plan_z: 'Plan Z=552',
+          upper_cut: 'SB15C & Boğaz',
+          lower_cut: 'Horn Ağzı & XO',
+          detailCam: 'Horn Kesit'
+        },
+        earZ: 552,
+        earLabel: 'SB15C Ekseni Barı (Z = 552 mm)',
+        earText: 'SB15BAC30-8-COAX Ekseni · Z = 552 mm (32.5 mm üst pay)',
+        flowText: '3-Geçişli Saf Huş BLH: Vc=3.58 L → St=41.4 cm² → Lh=1.441 m → Sm=340.2 cm²',
+        explodeNote: 'P9/P10 eğimli horn bölmeleri & P11 45° reflektör ayrışır',
+        coordNote: 'CAD Z-UP mm (210×360×660 mm, 15 mm 11-kat huş). Eğimli horn bölmeleri yerel normal ekseninde 11-kat kenarlıdır.',
+        defaultClip: { x: 105, y: 180, z: 552 },
+        arrows: [
+          { s: [105, 95, 488], e: [105, 326, 480], c: 0x38bdf8 },
+          { s: [105, 326, 445], e: [105, 240, 105], c: 0x7dd3fc },
+          { s: [105, 195, 90], e: [105, 155, 395], c: 0x34d399 },
+          { s: [105, 105, 395], e: [105, 82, 110], c: 0x34d399 },
+          { s: [105, 82, 110], e: [105, -45, 110], c: 0x34d399 }
+        ],
+        hideOnCutaway: (n) => n.startsWith('P2_RIGHT'),
+        isOuterShell: (n) => /^(P1_LEFT|P2_RIGHT|P3_FRONT|P4_BACK|P5_TOP|P6_BOT)/.test(n),
+        detailView: { pos: [0.76, 0.34, 0.50], target: [0.105, 0.24, -0.18] },
+        upperView: { pos: [0.60, 0.58, 0.12], target: [0.105, 0.52, -0.16] },
+        lowerView: { pos: [0.66, 0.18, 0.10], target: [0.105, 0.12, -0.18] }
       }
     };
 
@@ -2092,7 +2289,33 @@
       }
     ];
 
-    const ALL_RENDERS = [...RENDERS_S3, ...RENDERS_D2, ...RENDERS_D2_30L, ...RENDERS_MINIFAST];
+    const RENDERS_BLH = [
+      {
+        src: 'assets/renders/render_blh_02_b4_b3_assembly_and_section.png',
+        badge: 'PAFTA BLH-02',
+        title: 'BLH Salon B4 (SB17C · 114 cm) & Masaüstü B3 (SB15C · 66 cm) — Saf Huş Kesit',
+        desc: '18 mm (13-kat) ve 15 mm (11-kat) 3-geçişli katlı genişleyen horn bölmeleri, sızdırmaz arka oda, dikdörtgen ön horn ağzı ve XO kapağı.',
+        wide: true
+      },
+      {
+        src: 'assets/renders/render_blh_03_cnc_nesting.png',
+        badge: 'CNC BLH-03',
+        title: 'BLH CNC Yerleşimi — B4 (2 Plaka 18 mm) & B3 (1 Plaka 15 mm)',
+        desc: '1250×2500 mm huş; P1/P2 iç yüzlerde aynalı 0.5 mm DADO kılavuz izleri ve P9/P10/P11 eğim/gönye etiketleri, 20 mm boşluk, 0 çakışma.',
+        wide: true
+      }
+    ];
+
+    const ALL_RENDERS = [...RENDERS_BLH, ...RENDERS_S3, ...RENDERS_D2, ...RENDERS_D2_30L, ...RENDERS_MINIFAST];
+
+    const DOWNLOADS_BLH = [
+      { name: 'BLH Master Spec (JSON · B4 + B3)', file: 'blh_master.json', fmt: 'json', size: '17.6 KB' },
+      { name: 'B4 Salon CNC Plaka 1 (18mm DXF)', file: 'B4_Salon_SB17C_BLH_18mmBirch_Sheet1_CNC.dxf', fmt: 'dxf', size: '41.9 KB' },
+      { name: 'B4 Salon CNC Plaka 2 (18mm DXF)', file: 'B4_Salon_SB17C_BLH_18mmBirch_Sheet2_CNC.dxf', fmt: 'dxf', size: '39.2 KB' },
+      { name: 'B4 Salon COLLADA (18mm DAE)', file: 'B4_Salon_SB17C_BLH_18mmBirch.dae', fmt: 'dae', size: '486.8 KB' },
+      { name: 'B3 Masaüstü CNC Tek Plaka (15mm DXF)', file: 'B3_Desktop_SB15C_BLH_15mmBirch_CNC.dxf', fmt: 'dxf', size: '59.9 KB' },
+      { name: 'B3 Masaüstü COLLADA (15mm DAE)', file: 'B3_Desktop_SB15C_BLH_15mmBirch.dae', fmt: 'dae', size: '482.7 KB' }
+    ];
 
     const DOWNLOADS_D2_30L = [
       { name: 'Tek Kabin COLLADA (D2-30L)', file: 'Desktop_D2_30L_18mmBirch.dae', fmt: 'dae', size: '581.5 KB' },
@@ -2150,10 +2373,11 @@
       });
     }
 
-    populateGallery('gallery-grid-s3', RENDERS_S3, 0);
-    populateGallery('gallery-grid-d2', RENDERS_D2, RENDERS_S3.length);
-    populateGallery('gallery-grid-d2-30l', RENDERS_D2_30L, RENDERS_S3.length + RENDERS_D2.length);
-    populateGallery('gallery-grid-minifast', RENDERS_MINIFAST, RENDERS_S3.length + RENDERS_D2.length + RENDERS_D2_30L.length);
+    populateGallery('gallery-grid-blh', RENDERS_BLH, 0);
+    populateGallery('gallery-grid-s3', RENDERS_S3, RENDERS_BLH.length);
+    populateGallery('gallery-grid-d2', RENDERS_D2, RENDERS_BLH.length + RENDERS_S3.length);
+    populateGallery('gallery-grid-d2-30l', RENDERS_D2_30L, RENDERS_BLH.length + RENDERS_S3.length + RENDERS_D2.length);
+    populateGallery('gallery-grid-minifast', RENDERS_MINIFAST, RENDERS_BLH.length + RENDERS_S3.length + RENDERS_D2.length + RENDERS_D2_30L.length);
 
     function populateDownloads(elId, items) {
       const root = document.getElementById(elId);
@@ -2171,6 +2395,7 @@
         </div>`).join('');
     }
 
+    populateDownloads('dl-grid-blh', DOWNLOADS_BLH);
     populateDownloads('dl-grid-s3', DOWNLOADS_S3);
     populateDownloads('dl-grid-d2', DOWNLOADS_D2);
     populateDownloads('dl-grid-d2-30l', DOWNLOADS_D2_30L);
@@ -2442,14 +2667,42 @@
         if (pz < minZ) minZ = pz; if (pz > maxZ) maxZ = pz;
       }
 
+      // Area-weighted dominant normal pair (±nFace) — supports both axis-aligned & angled BLH baffles!
+      const clusters = [];
+      const triAreas = new Float32Array(triCount);
       for (let t = 0; t < triCount; t++) {
         const i = t * 3;
         vA.fromBufferAttribute(posAttr, i);
         vB.fromBufferAttribute(posAttr, i + 1);
         vC.fromBufferAttribute(posAttr, i + 2);
         cb.subVectors(vC, vB); ab.subVectors(vA, vB);
-        cb.cross(ab).normalize();
-        faceNormals[i] = cb.x; faceNormals[i + 1] = cb.y; faceNormals[i + 2] = cb.z;
+        cb.cross(ab);
+        const doubleArea = cb.length();
+        triAreas[t] = doubleArea * 0.5;
+        const invLen = doubleArea > 1e-12 ? (1 / doubleArea) : 0;
+        const nx = cb.x * invLen, ny = cb.y * invLen, nz = cb.z * invLen;
+        faceNormals[i] = nx; faceNormals[i + 1] = ny; faceNormals[i + 2] = nz;
+
+        if (doubleArea > 1e-8) {
+          let matched = null;
+          for (let c = 0; c < clusters.length; c++) {
+            const cl = clusters[c];
+            const dot = nx * cl.nx + ny * cl.ny + nz * cl.nz;
+            if (Math.abs(dot) >= 0.985) { matched = { cl, sign: dot >= 0 ? 1 : -1 }; break; }
+          }
+          if (matched) {
+            matched.cl.sx += nx * matched.sign * doubleArea;
+            matched.cl.sy += ny * matched.sign * doubleArea;
+            matched.cl.sz += nz * matched.sign * doubleArea;
+            matched.cl.area += doubleArea;
+            const l = Math.hypot(matched.cl.sx, matched.cl.sy, matched.cl.sz) || 1;
+            matched.cl.nx = matched.cl.sx / l;
+            matched.cl.ny = matched.cl.sy / l;
+            matched.cl.nz = matched.cl.sz / l;
+          } else {
+            clusters.push({ nx, ny, nz, sx: nx * doubleArea, sy: ny * doubleArea, sz: nz * doubleArea, area: doubleArea });
+          }
+        }
       }
 
       // Compute vertex-position hash for smooth creased normals
@@ -2478,13 +2731,20 @@
         rawNormals[i * 3] = sx / len; rawNormals[i * 3 + 1] = sy / len; rawNormals[i * 3 + 2] = sz / len;
       }
 
-      // Detect thin 18 mm axis for 2-material-group birch face/edge split
-      const dims = [maxX - minX, maxY - minY, maxZ - minZ];
-      const mins = [minX, minY, minZ];
-      let thinAxis = 0;
-      if (dims[1] < dims[thinAxis]) thinAxis = 1;
-      if (dims[2] < dims[thinAxis]) thinAxis = 2;
-      const canSplit = splitBirchEdge && dims[thinAxis] >= 6 && dims[thinAxis] <= 28;
+      // Pick dominant face normal pair (±nFace) and measure exact normal thickness
+      let domCluster = clusters[0] || { nx: 1, ny: 0, nz: 0, area: 0 };
+      for (let c = 1; c < clusters.length; c++) {
+        if (clusters[c].area > domCluster.area) domCluster = clusters[c];
+      }
+      const nFace = new THREE.Vector3(domCluster.nx, domCluster.ny, domCluster.nz).normalize();
+      let tMin = Infinity, tMax = -Infinity;
+      for (let i = 0; i < count; i++) {
+        const proj = posAttr.getX(i) * nFace.x + posAttr.getY(i) * nFace.y + posAttr.getZ(i) * nFace.z;
+        if (proj < tMin) tMin = proj;
+        if (proj > tMax) tMax = proj;
+      }
+      const tSpan = tMax - tMin;
+      const canSplit = splitBirchEdge && tSpan >= 6 && tSpan <= 28;
 
       if (!canSplit) {
         nonIdx.setAttribute('normal', new THREE.BufferAttribute(rawNormals, 3));
@@ -2501,27 +2761,45 @@
         return { geo: nonIdx, isSplit: false };
       }
 
-      // Partition triangles: Group 0 = broad veneer faces, Group 1 = 18 mm cut edges / rabbets / cutouts
+      // Build orthonormal (uAxis, vAxis, nFace) frame for veneer grain & ply-edge UVs
+      const isHorizPanel = Math.abs(nFace.z) >= 0.85;
+      const refUp = isHorizPanel ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 0, 1);
+      const uAxis = new THREE.Vector3().crossVectors(refUp, nFace).normalize();
+      const vAxis = new THREE.Vector3().crossVectors(nFace, uAxis).normalize();
+
+      // Partition triangles: Group 0 = broad veneer faces, Group 1 = 11/13-ply cut edges / bevels / cutouts
       const faceTris = [];
       const edgeTris = [];
       for (let t = 0; t < triCount; t++) {
-        const fnThin = Math.abs(faceNormals[t * 3 + thinAxis]);
-        if (fnThin > 0.72) faceTris.push(t);
+        const fnDot = Math.abs(
+          faceNormals[t * 3] * nFace.x +
+          faceNormals[t * 3 + 1] * nFace.y +
+          faceNormals[t * 3 + 2] * nFace.z
+        );
+        if (fnDot > 0.72) faceTris.push(t);
         else edgeTris.push(t);
       }
 
       const orderedPos = new Float32Array(count * 3);
       const orderedNrm = new Float32Array(count * 3);
       const orderedUv = new Float32Array(count * 2);
-      const tMin = mins[thinAxis];
-      const tSpan = Math.max(dims[thinAxis], 1);
+      const safeSpan = Math.max(tSpan, 1);
+      const tNormVec = new THREE.Vector3();
+      const edgeTan = new THREE.Vector3();
+      const pVec = new THREE.Vector3();
 
       let outVert = 0;
       const writeTri = (t, isEdge) => {
+        if (isEdge) {
+          tNormVec.set(faceNormals[t * 3], faceNormals[t * 3 + 1], faceNormals[t * 3 + 2]);
+          edgeTan.crossVectors(nFace, tNormVec);
+          if (edgeTan.lengthSq() < 1e-6) edgeTan.copy(uAxis);
+          else edgeTan.normalize();
+        }
         for (let k = 0; k < 3; k++) {
           const srcV = t * 3 + k;
           const px = posAttr.getX(srcV), py = posAttr.getY(srcV), pz = posAttr.getZ(srcV);
-          const coords = [px, py, pz];
+          pVec.set(px, py, pz);
           orderedPos[outVert * 3] = px;
           orderedPos[outVert * 3 + 1] = py;
           orderedPos[outVert * 3 + 2] = pz;
@@ -2531,17 +2809,12 @@
 
           let u, v;
           if (!isEdge) {
-            // Broad veneer face: vertical grain aligned along Z whenever panel stands vertically
-            if (thinAxis === 0) { u = py / 460; v = pz / 920; }      // Side panels (X thin)
-            else if (thinAxis === 1) { u = px / 460; v = pz / 920; } // Front/Rear/Divider (Y thin)
-            else { u = px / 460; v = py / 460; }                     // Top/Bot/Shelf/Plinth (Z thin)
+            u = pVec.dot(uAxis) / 460;
+            v = pVec.dot(vAxis) / (isHorizPanel ? 460 : 920);
           } else {
-            // 13-ply laminated edge: V runs EXACTLY across the 18 mm thickness (0..1)
-            v = Math.max(0, Math.min(1, (coords[thinAxis] - tMin) / tSpan));
-            const fn = [Math.abs(faceNormals[t * 3]), Math.abs(faceNormals[t * 3 + 1]), Math.abs(faceNormals[t * 3 + 2])];
-            if (thinAxis === 0) u = (fn[1] >= fn[2] ? pz : py) / 260;
-            else if (thinAxis === 1) u = (fn[0] >= fn[2] ? pz : px) / 260;
-            else u = (fn[0] >= fn[1] ? py : px) / 260;
+            // 11/13-ply laminated edge: V runs EXACTLY across board normal thickness (0..1)
+            v = Math.max(0, Math.min(1, (pVec.dot(nFace) - tMin) / safeSpan));
+            u = pVec.dot(edgeTan) / 260;
           }
           orderedUv[outVert * 2] = u;
           orderedUv[outVert * 2 + 1] = v;
@@ -2571,7 +2844,11 @@
 
     function classifyBirchTone(nodeName) {
       const n = stripPairPrefix(nodeName);
+      if (n.includes('Bolts') || n.includes('Screws')) return null;
       if (
+        n.startsWith('P1_LEFT') || n.startsWith('P2_RIGHT') ||
+        n.startsWith('P3_FRONT') || n.startsWith('P4_BACK') ||
+        n.startsWith('P_XO_HATCH') ||
         n.startsWith('P1_SIDE_OUTER') || n.startsWith('P2_SIDE_INNER') ||
         n.startsWith('P1_SIDE_LEFT') || n.startsWith('P2_SIDE_RIGHT') ||
         n.startsWith('P3_FRONT_Flat90') || n.startsWith('P4_REAR') ||
@@ -2582,7 +2859,10 @@
         n.startsWith('R1_RISER_') || n.startsWith('R2_RISER_')
       ) return { tone: 'plinth', splitEdge: true };
       if (
-        n.startsWith('P7_CHAMBER_FLOOR') || n.startsWith('P8_UDIV') || n.startsWith('P9_PORT_SHELF') ||
+        n.startsWith('P7_CHAMBER_FLOOR') || n.startsWith('P8_CHAMBER_BACK') ||
+        n.startsWith('P9_HORN_DIV1') || n.startsWith('P10_HORN_DIV2') ||
+        n.startsWith('P11_XO_REFLECTOR') || n.startsWith('P12_THROAT_LID') ||
+        n.startsWith('P8_UDIV') || n.startsWith('P9_PORT_SHELF') ||
         n.startsWith('P7_BRACE') || n.startsWith('P8_PORT_SHELF') || n.startsWith('P10_TERM_RING') ||
         n.startsWith('P10_HATCH_RING') || n.startsWith('P10_BRACE_R1') ||
         n.startsWith('P12_HATCH_RING') || n.startsWith('P13_TIE_RIB_L2')
@@ -2662,8 +2942,16 @@
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x265694, roughness: 0.44, metalness: 0.14 });
       } else if (n.includes('Res_22Ohm_20W')) {
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xe5e7eb, roughness: 0.78, metalness: 0.04 });
-      } else if (n.includes('Res_Standoffs') || n.includes('M4_Bolts') || n.includes('Screws') || n.includes('Terminals')) {
+      } else if (n.includes('Res_Standoffs') || n.includes('M4_Bolts') || n.includes('Bolts') || n.includes('Screws') || n.includes('Terminals')) {
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xc2c8d2, roughness: 0.30, metalness: 0.90 });
+      } else if (n.includes('Al_Cone')) {
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0xcfd5dd, roughness: 0.28, metalness: 0.78 });
+      } else if (n.includes('Coax_TrimRing')) {
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x2a2f38, roughness: 0.32, metalness: 0.72 });
+      } else if (n.includes('Coax_Waveguide')) {
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x1a1d23, roughness: 0.44, metalness: 0.32 });
+      } else if (n.includes('Coax_Dome')) {
+        mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x16181e, roughness: 0.56, metalness: 0.08 });
       } else if (n.includes('SteelPlates')) {
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x3b414c, roughness: 0.36, metalness: 0.84 });
       } else if (n.includes('Magnet')) {
@@ -2678,7 +2966,7 @@
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x4f4a44, roughness: 0.92, metalness: 0.01 });
       } else if (n.includes('Cone')) {
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x36332f, roughness: 0.90, metalness: 0.02 });
-      } else if (n.includes('Flange_Basket') || n.includes('Frame') || n.includes('Terminal_Cup_Plate')) {
+      } else if (n.includes('Flange_Basket') || n.includes('Basket_Rear') || n.includes('Flange') || n.includes('Frame') || n.includes('Terminal_Cup_Plate')) {
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x1c1f24, roughness: 0.42, metalness: 0.62 });
       } else if (n.includes('Crossover_PCB')) {
         mat = new THREE.MeshStandardMaterial({ ...baseOpts, color: 0x2c5a39, roughness: 0.62, metalness: 0.08 });
@@ -2728,6 +3016,20 @@
       if (n.startsWith('Sorbothane_Pads_4x')) return [0, 0, -90];
       if (n.startsWith('Riser_Sorbothane_Pads_4x')) return [0, 0, -180];
       if (n.startsWith('P7_BRACE')) return [0, 0, 0]; // anchored center
+
+      // BLH B4 Salon & B3 Masaüstü (pure Baltic birch folded horn)
+      if (n.startsWith('P1_LEFT')) return [-190, 0, 0];
+      if (n.startsWith('P2_RIGHT')) return [190, 0, 0];
+      if (n.startsWith('P3_FRONT')) return [0, -170, 0];
+      if (n.startsWith('P4_BACK')) return [0, 170, 0];
+      if (n.startsWith('P_XO_HATCH')) return [0, 310, 0];
+      if (n.startsWith('TERM_POSTS')) return [0, 330, 0];
+      if (n.startsWith('DRV_')) return [0, -290, 0];
+      if (n.startsWith('P8_CHAMBER_BACK')) return [0, -20, 65];
+      if (n.startsWith('P12_THROAT_LID')) return [0, 45, 55];
+      if (n.startsWith('P9_HORN_DIV1')) return [0, 65, -25];
+      if (n.startsWith('P10_HORN_DIV2')) return [0, -45, -20];
+      if (n.startsWith('P11_XO_REFLECTOR')) return [0, 85, -55];
       return [0, 0, 0];
     }
 
@@ -2749,6 +3051,7 @@
     birchFacePBR = makeBirchFacePBR('face', maxAniso);
     birchInternalPBR = makeBirchFacePBR('internal', maxAniso);
     birchPlinthPBR = makeBirchFacePBR('plinth', maxAniso);
+    birchEdgePBRMap[11] = makeBirchEdgePlyPBR(11, maxAniso);
     birchEdgePBRMap[13] = makeBirchEdgePlyPBR(13, maxAniso);
     simpleBirchFaceTex = makeSimpleBirchColor('#dcc093', '#a67f4d');
     simpleBirchInternalTex = makeSimpleBirchColor('#cfa977', '#8f6638');
@@ -3497,9 +3800,17 @@
       renderer.render(scene, camera);
     }
 
-    /* ── Boot: Default active tab = S3 Alt 3B · Tek Kabin & Kesit ── */
+    /* ── Boot: Respect ?model= URL param (default = S3 Alt 3B) ── */
+    const urlModelParam = new URLSearchParams(window.location.search).get('model');
+    const initialModelKey = (urlModelParam && MODELS[urlModelParam]) ? urlModelParam : 's3_left';
+    document.querySelectorAll('.model-tab-btn').forEach((b) => {
+      const active = b.dataset.model === initialModelKey;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    state.activeModel = initialModelKey;
     animate();
-    ensureModelLoaded('s3_left')
+    ensureModelLoaded(initialModelKey)
       .then((rig) => {
         updateModelUIAndBounds(rig);
         applySceneState();
